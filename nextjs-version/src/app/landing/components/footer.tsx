@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Logo } from '@/components/logo'
-import { Github, Heart } from 'lucide-react'
+import { Heart } from 'lucide-react'
 
 const newsletterSchema = z.object({
   email: z.string().email({
@@ -42,9 +42,7 @@ const footerLinks = {
   ],
 }
 
-const socialLinks = [
-  { name: 'GitHub', href: 'https://github.com/silicondeck/shadcn-dashboard-landing-template', icon: Github },
-]
+const socialLinks: { name: string; href: string; icon: React.ComponentType<{ className?: string }> }[] = []
 
 export function LandingFooter() {
   const form = useForm<z.infer<typeof newsletterSchema>>({

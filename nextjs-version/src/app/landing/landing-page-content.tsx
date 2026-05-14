@@ -10,7 +10,7 @@ import { CTASection } from './components/cta-section'
 import { ContactSection } from './components/contact-section'
 import { FaqSection } from './components/faq-section'
 import { LandingFooter } from './components/footer'
-import { LandingThemeCustomizer, LandingThemeCustomizerTrigger } from './components/landing-theme-customizer'
+import { LandingThemeCustomizer } from './components/landing-theme-customizer'
 import { AboutSection } from './components/about-section'
 
 export function LandingPageContent() {
@@ -19,7 +19,7 @@ export function LandingPageContent() {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <LandingNavbar />
+      <LandingNavbar onSettingsClick={() => setThemeCustomizerOpen(true)} />
 
       {/* Main Content */}
       <main>
@@ -37,7 +37,6 @@ export function LandingPageContent() {
       <LandingFooter />
 
       {/* Theme Customizer */}
-      <LandingThemeCustomizerTrigger onClick={() => setThemeCustomizerOpen(true)} />
       <LandingThemeCustomizer open={themeCustomizerOpen} onOpenChange={setThemeCustomizerOpen} />
     </div>
   )

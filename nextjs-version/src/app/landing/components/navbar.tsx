@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Menu, Github, X, Moon, Sun } from 'lucide-react'
+import { Menu, Settings, X, Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   NavigationMenu,
@@ -42,7 +42,7 @@ const smoothScrollTo = (targetId: string) => {
   }
 }
 
-export function LandingNavbar() {
+export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => void }) {
   const [isOpen, setIsOpen] = useState(false)
   const { setTheme, theme } = useTheme()
 
@@ -81,10 +81,8 @@ export function LandingNavbar() {
         {/* Desktop CTA */}
         <div className="hidden xl:flex items-center space-x-2">
           <ModeToggle variant="ghost" />
-          <Button variant="ghost" size="icon" asChild className="cursor-pointer">
-            <a href="https://github.com/silicondeck/shadcn-dashboard-landing-template" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-              <Github className="h-5 w-5" />
-            </a>
+          <Button variant="ghost" size="icon" onClick={onSettingsClick} className="cursor-pointer">
+            <Settings className="h-5 w-5" />
           </Button>
           <Button asChild className="cursor-pointer">
             <a href="#pricing">
@@ -120,10 +118,8 @@ export function LandingNavbar() {
                       <Moon className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                       <Sun className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                     </Button>
-                    <Button variant="ghost" size="icon" asChild className="cursor-pointer h-8 w-8">
-                      <a href="https://github.com/silicondeck/shadcn-dashboard-landing-template" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-                        <Github className="h-4 w-4" />
-                      </a>
+                    <Button variant="ghost" size="icon" onClick={() => { setIsOpen(false); onSettingsClick?.() }} className="cursor-pointer h-8 w-8">
+                      <Settings className="h-4 w-4" />
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="cursor-pointer h-8 w-8">
                       <X className="h-4 w-4" />
