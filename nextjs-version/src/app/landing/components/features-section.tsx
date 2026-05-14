@@ -56,8 +56,8 @@ const secondaryFeatures = [
   },
   {
     icon: ArrowRightLeft,
-    title: '离页连接器',
-    description: '为选中网络批量添加离页连接器或网络标签。'
+    title: 'Off-Page 连接器',
+    description: '为选中网络批量添加 off-page connector 或网络标签。'
   }
 ]
 
