@@ -24,7 +24,7 @@ import { useTheme } from '@/hooks/use-theme'
 const navigationItems = [
   { name: '首页', href: '#hero' },
   { name: '功能', href: '#features' },
-  { name: '定价', href: '#pricing' },
+  { name: '下载', href: '#pricing' },
   { name: '常见问题', href: '#faq' },
   { name: '联系我', href: '#contact' },
 ]
