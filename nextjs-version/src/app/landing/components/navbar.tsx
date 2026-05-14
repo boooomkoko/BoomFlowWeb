@@ -86,7 +86,7 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
           </Button>
           <Button asChild className="cursor-pointer">
             <a href="#pricing">
-              免费下载
+              下载
             </a>
           </Button>
         </div>
@@ -158,7 +158,7 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
                     e.preventDefault()
                     setTimeout(() => smoothScrollTo('#pricing'), 100)
                   }}>
-                    免费下载
+                    下载
                   </a>
                 </Button>
               </div>

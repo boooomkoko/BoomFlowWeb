@@ -25,9 +25,9 @@ export function CTASection() {
                     15+ 工具
                   </span>
                   <Separator orientation='vertical' className='!h-4' />
-                  <span>1K+ 下载</span>
+                  <span>~5MB 轻量</span>
                   <Separator orientation='vertical' className='!h-4' />
-                  <span>4.8★ 评分</span>
+                  <span>Tauri 驱动</span>
                 </div>
               </div>
 
@@ -55,7 +55,7 @@ export function CTASection() {
                 <Button size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium' asChild>
                   <a href='#pricing'>
                     <Package className='me-2 size-5' />
-                    免费下载
+                    下载
                   </a>
                 </Button>
                 <Button variant='outline' size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium group' asChild>
@@ -70,7 +70,7 @@ export function CTASection() {
               <div className='text-muted-foreground flex flex-wrap items-center justify-center gap-6 text-sm'>
                 <div className='flex items-center gap-2'>
                     <div className='size-2 rounded-full bg-green-600 dark:bg-green-400 me-1' />
-                  <span>免费版可用</span>
+                  <span>支持 OTA 自动更新</span>
                 </div>
                 <div className='flex items-center gap-2'>
                     <div className='size-2 rounded-full bg-blue-600 dark:bg-blue-400 me-1' />

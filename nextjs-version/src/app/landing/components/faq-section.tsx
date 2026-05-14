@@ -20,9 +20,9 @@ const faqItems: FaqItem[] = [
   },
   {
     value: 'item-2',
-    question: '免费版和专业版有什么区别？',
+    question: 'BoomFlow 是免费的吗？',
     answer:
-      '免费版包含基础自动化工具，可以满足日常使用需求。专业版解锁全部工具，包括高级计算功能、批量操作支持、自定义工具配置等，并享有优先技术支持和新功能抢先体验。',
+      '是的，BoomFlow 目前完全免费，所有功能无任何限制。下载安装即可使用全部工具。',
   },
   {
     value: 'item-3',
@@ -44,9 +44,9 @@ const faqItems: FaqItem[] = [
   },
   {
     value: 'item-6',
-    question: '专业版支持退款吗？',
+    question: '支持哪些操作系统？',
     answer:
-      '我提供试用期，建议在订阅前先充分体验免费版功能。如有特殊情况，请联系我协商解决。',
+      '目前支持 Windows 10 和 Windows 11。后续会根据用户需求考虑其他平台的支持。',
   },
 ]
 

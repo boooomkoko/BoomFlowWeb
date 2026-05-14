@@ -1,15 +1,15 @@
 "use client"
 
 import {
-  BarChart3,
-  Zap,
-  Users,
   ArrowRight,
-  Database,
-  Package,
-  Crown,
-  Layout,
-  Palette,
+  Image,
+  Crosshair,
+  Circle,
+  Layers,
+  FileSpreadsheet,
+  Search,
+  Hash,
+  ArrowRightLeft,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -17,22 +17,22 @@ import { Image3D } from '@/components/image-3d'
 
 const mainFeatures = [
   {
-    icon: Package,
+    icon: Image,
     title: '丝印导入工具',
     description: '将丝印文字以 BMP 图形方式导入 Allegro。'
   },
   {
-    icon: Crown,
+    icon: Crosshair,
     title: '自动过孔放置',
     description: '一键为网络自动放置过孔，省去手动操作。'
   },
   {
-    icon: Layout,
+    icon: Circle,
     title: '焊盘创建工具',
     description: '快速创建自定义焊盘定义。'
   },
   {
-    icon: Zap,
+    icon: Layers,
     title: '动态铜皮添加',
     description: '为 PCB 添加动态铜皮形状。'
   }
@@ -40,22 +40,22 @@ const mainFeatures = [
 
 const secondaryFeatures = [
   {
-    icon: BarChart3,
+    icon: FileSpreadsheet,
     title: 'BOM 导出',
     description: '从 OrCAD Capture 读取并导出物料清单。'
   },
   {
-    icon: Palette,
+    icon: Search,
     title: '元件库搜索',
     description: '从共享元件库中搜索并放置元件。'
   },
   {
-    icon: Users,
+    icon: Hash,
     title: '位号重标注',
     description: '按原理图页面重新标注位号。'
   },
   {
-    icon: Database,
+    icon: ArrowRightLeft,
     title: '离页连接器',
     description: '为选中网络批量添加离页连接器或网络标签。'
   }
@@ -113,7 +113,7 @@ export function FeaturesSection() {
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
               <Button size="lg" className="cursor-pointer">
                 <a href="#pricing" className='flex items-center'>
-                  免费下载
+                  下载
                   <ArrowRight className="ms-2 size-4" aria-hidden="true" />
                 </a>
               </Button>
@@ -151,7 +151,7 @@ export function FeaturesSection() {
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
               <Button size="lg" className="cursor-pointer">
                 <a href="#pricing" className='flex items-center'>
-                  免费下载
+                  下载
                   <ArrowRight className="ms-2 size-4" aria-hidden="true" />
                 </a>
               </Button>

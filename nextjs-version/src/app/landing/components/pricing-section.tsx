@@ -11,12 +11,12 @@ export function PricingSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-12">
-          <Badge variant="outline" className="mb-4">免费下载</Badge>
+          <Badge variant="outline" className="mb-4">软件下载</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
             下载 BoomFlow，完全免费
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            所有功能免费使用，无任何限制。下载安装即可开始提升你的 PCB 设计效率。
+            下载安装即可开始提升你的 PCB 设计效率。
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export function PricingSection() {
               <Button size="lg" className="w-full text-base cursor-pointer" asChild>
                 <a href="#">
                   <Download className="mr-2 h-5 w-5" />
-                  免费下载
+                  下载
                 </a>
               </Button>
 

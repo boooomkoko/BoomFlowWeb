@@ -2,9 +2,9 @@
 
 import {
   Package,
-  Download,
-  Users,
-  Star
+  HardDrive,
+  Monitor,
+  Zap
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { DotPattern } from '@/components/dot-pattern'
@@ -18,22 +18,22 @@ const stats = [
     description: '覆盖 Allegro 与 Capture'
   },
   {
-    icon: Download,
-    value: '1K+',
-    label: '下载量',
-    description: 'PCB 设计师的选择'
+    icon: HardDrive,
+    value: '~5MB',
+    label: '轻量安装',
+    description: '秒级下载，即装即用'
   },
   {
-    icon: Users,
-    value: '500+',
-    label: '活跃用户',
-    description: '持续增长的社区'
+    icon: Monitor,
+    value: '2',
+    label: '支持平台',
+    description: 'OrCAD Capture + Allegro'
   },
   {
-    icon: Star,
-    value: '4.8',
-    label: '用户评分',
-    description: '高度好评'
+    icon: Zap,
+    value: 'Tauri',
+    label: '轻量框架',
+    description: '原生性能，资源占用极低'
   }
 ]
 

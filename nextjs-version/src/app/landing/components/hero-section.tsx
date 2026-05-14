@@ -1,6 +1,5 @@
 "use client"
 
-import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Play, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -46,7 +45,7 @@ export function HeroSection() {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <Button size="lg" className="text-base cursor-pointer" asChild>
               <a href="#pricing">
-                免费下载
+                下载
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>

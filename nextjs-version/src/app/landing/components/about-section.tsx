@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { CardDecorator } from '@/components/ui/card-decorator'
-import { Code, Palette, Layout, Crown } from 'lucide-react'
+import { Code, Workflow, Plug, RefreshCw } from 'lucide-react'
 
 const values = [
   {
@@ -13,17 +13,17 @@ const values = [
     description: '每个工具都针对 PCB 设计场景精心打造，深度适配 Cadence 工作流。'
   },
   {
-    icon: Palette,
+    icon: Workflow,
     title: '自动化效率',
     description: '将重复繁琐的操作自动化，让你专注于设计本身，大幅提升工作效率。'
   },
   {
-    icon: Layout,
+    icon: Plug,
     title: '无缝集成',
     description: '通过本地 Bridge 与运行中的 OrCAD Capture 和 Allegro 实例实时通信。'
   },
   {
-    icon: Crown,
+    icon: RefreshCw,
     title: '持续更新',
     description: '工具集持续迭代，新功能定期上线，紧跟 EDA 行业发展需求。'
   }
@@ -72,7 +72,7 @@ export function AboutSection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="cursor-pointer" asChild>
               <a href="#pricing">
-                免费下载
+                下载
               </a>
             </Button>
             <Button size="lg" variant="outline" className="cursor-pointer" asChild>
