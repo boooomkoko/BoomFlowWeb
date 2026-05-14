@@ -58,7 +58,7 @@ export function HeroSection() {
         </div>
 
         {/* Hero Image/Visual */}
-        <div className="mx-auto mt-20 max-w-6xl">
+        <div className="mx-auto mt-20 max-w-3xl">
           <div className="relative group">
             {/* Top background glow effect - positioned above the image */}
             <div className="absolute top-2 lg:-top-8 left-1/2 transform -translate-x-1/2 w-[90%] mx-auto h-24 lg:h-80 bg-primary/50 rounded-full blur-3xl"></div>
@@ -66,7 +66,7 @@ export function HeroSection() {
             <div className="relative rounded-xl border bg-card shadow-2xl">
               {/* Light mode dashboard image */}
               <Image
-                src="/dashboard-light.png"
+                src="/BoomFlow_Light.png"
                 alt="BoomFlow 预览 - 亮色模式"
                 width={1200}
                 height={800}
@@ -76,7 +76,7 @@ export function HeroSection() {
 
               {/* Dark mode dashboard image */}
               <Image
-                src="/dashboard-dark.png"
+                src="/BoomFlow_Dark.png"
                 alt="BoomFlow 预览 - 暗色模式"
                 width={1200}
                 height={800}
@@ -88,7 +88,7 @@ export function HeroSection() {
               <div className="absolute bottom-0 left-0 w-full h-32 md:h-40 lg:h-48 bg-gradient-to-b from-background/0 via-background/70 to-background rounded-b-xl"></div>
 
               {/* Overlay play button for demo */}
-              <div className="absolute inset-0 flex items-center justify-center">
+              {/* <div className="absolute inset-0 flex items-center justify-center">
                 <Button
                   size="lg"
                   className="rounded-full h-16 w-16 p-0 cursor-pointer hover:scale-105 transition-transform"
@@ -98,7 +98,7 @@ export function HeroSection() {
                     <Play className="h-6 w-6 fill-current" />
                   </a>
                 </Button>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

@@ -80,8 +80,8 @@ export function FeaturesSection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-8 xl:gap-16 mb-24">
           {/* Left Image */}
           <Image3D
-            lightSrc="/feature-1-light.png"
-            darkSrc="/feature-1-dark.png"
+            lightSrc="/BoomFlow_Light_Allegro.png"
+            darkSrc="/BoomFlow_Dark_Allegro.png"
             alt="Analytics dashboard"
             direction="left"
           />
@@ -160,8 +160,8 @@ export function FeaturesSection() {
 
           {/* Right Image */}
           <Image3D
-            lightSrc="/feature-2-light.png"
-            darkSrc="/feature-2-dark.png"
+            lightSrc="/BoomFlow_Light_Capture.png"
+            darkSrc="/BoomFlow_Dark_Capture.png"
             alt="Performance dashboard"
             direction="right"
             className="order-1 lg:order-2"
