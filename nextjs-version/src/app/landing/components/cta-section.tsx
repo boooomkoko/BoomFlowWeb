@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, TrendingUp, Package, Github } from 'lucide-react'
+import { ArrowRight, TrendingUp, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
@@ -16,54 +16,51 @@ export function CTASection() {
               <div className='flex flex-col items-center gap-4'>
                 <Badge variant='outline' className='flex items-center gap-2'>
                   <TrendingUp className='size-3' />
-                  Productivity Suite
+                  PCB 效率工具
                 </Badge>
 
                 <div className='text-muted-foreground flex items-center gap-4 text-sm'>
                   <span className='flex items-center gap-1'>
                     <div className='size-2 rounded-full bg-green-500' />
-                    150+ Blocks
+                    15+ 工具
                   </span>
                   <Separator orientation='vertical' className='!h-4' />
-                  <span>25K+ Downloads</span>
+                  <span>1K+ 下载</span>
                   <Separator orientation='vertical' className='!h-4' />
-                  <span>4.9★ Rating</span>
+                  <span>4.8★ 评分</span>
                 </div>
               </div>
 
               {/* Main Content */}
               <div className='space-y-6'>
                 <h1 className='text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl'>
-                  Supercharge your team&apos;s
+                  立即提升你的
                   <span className='flex sm:inline-flex justify-center'>
                     <span className='relative mx-2'>
                       <span className='bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent'>
-                        performance
+                        PCB 设计效率
                       </span>
                       <div className='absolute start-0 -bottom-2 h-1 w-full bg-gradient-to-r from-primary/30 to-secondary/30' />
                     </span>
-                    today
                   </span>
                 </h1>
 
                 <p className='text-muted-foreground mx-auto max-w-2xl text-balance lg:text-xl'>
-                  Stop building from scratch. Get production-ready components, templates and dashboards
-                  that integrate seamlessly with your shadcn/ui projects.
+                  告别重复繁琐的手动操作，让 BoomFlow 自动化工具帮你节省时间，专注于更有价值的设计工作。
                 </p>
               </div>
 
               {/* CTA Buttons */}
               <div className='flex flex-col justify-center gap-4 sm:flex-row sm:gap-6'>
                 <Button size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium' asChild>
-                  <a href='https://shadcnstore.com/blocks' target='_blank' rel='noopener noreferrer'>
+                  <a href='#pricing'>
                     <Package className='me-2 size-5' />
-                    Browse Components
+                    免费下载
                   </a>
                 </Button>
                 <Button variant='outline' size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium group' asChild>
-                  <a href='https://github.com/silicondeck/shadcn-dashboard-landing-template' target='_blank' rel='noopener noreferrer'>
-                    <Github className='me-2 size-5' />
-                    View on GitHub
+                  <a href='#features'>
+                    了解更多
                     <ArrowRight className='ms-2 size-4 transition-transform group-hover:translate-x-1' />
                   </a>
                 </Button>
@@ -73,18 +70,15 @@ export function CTASection() {
               <div className='text-muted-foreground flex flex-wrap items-center justify-center gap-6 text-sm'>
                 <div className='flex items-center gap-2'>
                     <div className='size-2 rounded-full bg-green-600 dark:bg-green-400 me-1' />
-
-                  <span>Free components available</span>
+                  <span>免费版可用</span>
                 </div>
                 <div className='flex items-center gap-2'>
                     <div className='size-2 rounded-full bg-blue-600 dark:bg-blue-400 me-1' />
-
-                  <span>Commercial license included</span>
+                  <span>支持 OTA 自动更新</span>
                 </div>
                 <div className='flex items-center gap-2'>
                     <div className='size-2 rounded-full bg-purple-600 dark:bg-purple-400 me-1' />
-
-                  <span>Regular updates & support</span>
+                  <span>持续功能迭代</span>
                 </div>
               </div>
             </div>

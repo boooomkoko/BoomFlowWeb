@@ -14,39 +14,39 @@ type FaqItem = {
 const faqItems: FaqItem[] = [
   {
     value: 'item-1',
-    question: 'How do I integrate ShadcnStore components into my project?',
+    question: 'BoomFlow 支持哪些 Cadence 软件版本？',
     answer:
-      'Integration is simple! All our components are built with shadcn/ui and work with React, Next.js, and Vite. Just copy the component code, install any required dependencies, and paste it into your project. Each component comes with detailed installation instructions and examples.',
+      'BoomFlow 支持主流版本的 OrCAD Capture 和 Allegro PCB Editor。具体版本兼容性请查看软件内的版本说明，我会持续更新以支持最新版本。',
   },
   {
     value: 'item-2',
-    question: 'What\'s the difference between free and premium components?',
+    question: '免费版和专业版有什么区别？',
     answer:
-      'Free components include essential UI elements like buttons, forms, and basic layouts. Premium components offer advanced features like complex data tables, analytics dashboards, authentication flows, and complete admin templates. Premium also includes Figma files, priority support, and commercial licenses.',
+      '免费版包含基础自动化工具，可以满足日常使用需求。专业版解锁全部工具，包括高级计算功能、批量操作支持、自定义工具配置等，并享有优先技术支持和新功能抢先体验。',
   },
   {
     value: 'item-3',
-    question: 'Can I use these components in commercial projects?',
+    question: '如何安装和更新 BoomFlow？',
     answer:
-      'Yes! Free components come with an MIT license for unlimited use. Premium components include a commercial license that allows usage in client projects, SaaS applications, and commercial products without attribution requirements.',
+      'BoomFlow 是一款桌面应用，下载安装包后即可一键安装。软件支持 OTA 自动更新，有新版本时会自动提示，无需手动下载。',
   },
   {
     value: 'item-4',
-    question: 'Do you provide support and updates?',
+    question: 'BoomFlow 是如何与 OrCAD/Allegro 通信的？',
     answer:
-      'Absolutely! We provide community support for free components through our Discord server and GitHub issues. Premium subscribers get priority email support, regular component updates, and early access to new releases. We also maintain compatibility with the latest shadcn/ui versions.',
+      'BoomFlow 通过本地 Bridge 与运行中的 OrCAD Capture 和 Allegro 实例进行实时通信，无需额外配置，启动软件后自动连接。',
   },
   {
     value: 'item-5',
-    question: 'What frameworks and tools do you support?',
+    question: '可以请求开发新工具吗？',
     answer:
-      'Our components work with React 18+, Next.js 13+, and Vite. We use TypeScript, Tailwind CSS, and follow shadcn/ui conventions. Components are tested with popular tools like React Hook Form, TanStack Query, and Zustand for state management.',
+      '当然可以！我非常欢迎用户反馈和建议。你可以通过 GitHub Issues 或联系我提出功能需求，我会根据用户需求优先级安排开发计划。',
   },
   {
     value: 'item-6',
-    question: 'How often do you release new components?',
+    question: '专业版支持退款吗？',
     answer:
-      'We release new components and templates weekly. Premium subscribers get early access to new releases, while free components are updated regularly based on community feedback. You can track our roadmap and request specific components through our GitHub repository.',
+      '我提供试用期，建议在订阅前先充分体验免费版功能。如有特殊情况，请联系我协商解决。',
   },
 ]
 
@@ -56,12 +56,12 @@ const FaqSection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <Badge variant="outline" className="mb-4">FAQ</Badge>
+          <Badge variant="outline" className="mb-4">常见问题</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Frequently Asked Questions
+            常见问题
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about ShadcnStore components, licensing, and integration. Still have questions? We&apos;re here to help!
+            关于 BoomFlow 的安装、使用和订阅，这里有你需要的答案。还有疑问？欢迎联系我！
           </p>
         </div>
 
@@ -90,11 +90,11 @@ const FaqSection = () => {
           {/* Contact Support CTA */}
           <div className="text-center mt-12">
             <p className="text-muted-foreground mb-4">
-              Still have questions? We&apos;re here to help.
+              还有疑问？欢迎联系我。
             </p>
             <Button className='cursor-pointer' asChild>
               <a href="#contact">
-                Contact Support
+                联系我
               </a>
             </Button>
           </div>

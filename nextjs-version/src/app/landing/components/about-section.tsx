@@ -4,28 +4,28 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { CardDecorator } from '@/components/ui/card-decorator'
-import { Github, Code, Palette, Layout, Crown } from 'lucide-react'
+import { Code, Palette, Layout, Crown } from 'lucide-react'
 
 const values = [
   {
     icon: Code,
-    title: 'Developer First',
-    description: 'Every component is built with the developer experience in mind, ensuring clean code and easy integration.'
+    title: 'EDA 专业工具',
+    description: '每个工具都针对 PCB 设计场景精心打造，深度适配 Cadence 工作流。'
   },
   {
     icon: Palette,
-    title: 'Design Excellence',
-    description: 'We maintain the highest design standards, following shadcn/ui principles and modern UI patterns.'
+    title: '自动化效率',
+    description: '将重复繁琐的操作自动化，让你专注于设计本身，大幅提升工作效率。'
   },
   {
     icon: Layout,
-    title: 'Production Ready',
-    description: 'Battle-tested components used in real applications with proven performance and reliability across different environments.'
+    title: '无缝集成',
+    description: '通过本地 Bridge 与运行中的 OrCAD Capture 和 Allegro 实例实时通信。'
   },
   {
     icon: Crown,
-    title: 'Premium Quality',
-    description: 'Hand-crafted with attention to detail and performance optimization, ensuring exceptional user experience and accessibility.'
+    title: '持续更新',
+    description: '工具集持续迭代，新功能定期上线，紧跟 EDA 行业发展需求。'
   }
 ]
 
@@ -36,14 +36,14 @@ export function AboutSection() {
         {/* Section Header */}
         <div className="mx-auto max-w-4xl text-center mb-16">
           <Badge variant="outline" className="mb-4">
-            About ShadcnStore
+            关于 BoomFlow
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">
-            Built for developers, by developers
+            为 PCB 设计师而生
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            We&apos;re passionate about creating the best marketplace for shadcn/ui components and templates.
-            Our mission is to accelerate development and help developers build beautiful admin interfaces faster.
+            BoomFlow 致力于为 Cadence 用户提供最实用的自动化工具集。
+            我的使命是让每一位 PCB 设计师都能从繁琐的重复操作中解放出来，专注于更有价值的设计工作。
           </p>
         </div>
 
@@ -67,18 +67,17 @@ export function AboutSection() {
         {/* Call to Action */}
         <div className="mt-16 text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <span className="text-muted-foreground">❤️ Made with love for the developer community</span>
+            <span className="text-muted-foreground">专注 EDA 效率提升</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="cursor-pointer" asChild>
-              <a href="https://github.com/silicondeck/shadcn-dashboard-landing-template" target="_blank" rel="noopener noreferrer">
-                <Github className="mr-2 h-4 w-4" />
-                Star on GitHub
+              <a href="#pricing">
+                免费下载
               </a>
             </Button>
             <Button size="lg" variant="outline" className="cursor-pointer" asChild>
-              <a href="https://discord.com/invite/XEQhPc9a6p" target="_blank" rel="noopener noreferrer">
-                Join Discord Community
+              <a href="#features">
+                了解更多功能
               </a>
             </Button>
           </div>

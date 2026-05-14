@@ -8,56 +8,35 @@ import { useState } from 'react'
 
 const plans = [
   {
-    name: 'Free',
-    description: 'Perfect for getting started with essential components',
+    name: '免费版',
+    description: '体验基础功能，开启高效 PCB 设计之旅',
     monthlyPrice: 0,
     yearlyPrice: 0,
     features: [
-      'Access to 50+ free components',
-      'Basic dashboard templates',
-      'Community support',
-      'GitHub repository access',
-      'Documentation and guides'
+      '基础自动化工具',
+      '社区支持',
+      '定期功能更新',
+      '使用文档和教程'
     ],
-    cta: 'Get Started',
+    cta: '免费下载',
     popular: false
   },
   {
-    name: 'Pro',
-    description: 'For developers who need premium templates and components',
-    monthlyPrice: 19,
-    yearlyPrice: 15,
+    name: '专业版',
+    description: '解锁全部工具，释放 PCB 设计全部潜力',
+    monthlyPrice: 29,
+    yearlyPrice: 23,
     features: [
-      'Premium template collection',
-      'Advanced dashboard layouts',
-      'Priority support',
-      'Commercial use license',
-      'Early access to new releases',
-      'Figma design files',
-      'Custom component requests',
-      'Direct developer access',
-      'Exclusive design resources'
+      '全部自动化工具',
+      '优先技术支持',
+      '新功能抢先体验',
+      '高级计算功能',
+      '批量操作支持',
+      '自定义工具配置'
     ],
-    cta: 'Get Started',
+    cta: '立即订阅',
     popular: true,
-    includesPrevious: 'All Free features, plus'
-  },
-  {
-    name: 'Lifetime',
-    description: 'One-time payment for lifetime access to everything',
-    monthlyPrice: 299,
-    yearlyPrice: 299,
-    features: [
-      'Lifetime updates and support',
-      'Private Discord channel',
-      'No recurring fees ever',
-      'Future template access',
-      'VIP support priority',
-      'Exclusive beta features'
-    ],
-    cta: 'Get Started',
-    popular: false,
-    includesPrevious: 'All Pro features, plus'
+    includesPrevious: '包含免费版全部功能'
   }
 ]
 
@@ -69,12 +48,12 @@ export function PricingSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-12">
-          <Badge variant="outline" className="mb-4">Pricing Plans</Badge>
+          <Badge variant="outline" className="mb-4">定价方案</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Choose your plan
+            选择适合你的方案
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            Start building with our free components or upgrade to Pro for access to premium templates and advanced features.
+            免费版即可体验核心功能，升级专业版解锁全部自动化工具。
           </p>
 
           {/* Billing Toggle */}
@@ -89,19 +68,19 @@ export function PricingSection() {
                 value="monthly"
                 className="data-[state=on]:bg-background data-[state=on]:border-border border-transparent border px-6 !rounded-full data-[state=on]:text-foreground hover:bg-transparent cursor-pointer transition-colors"
               >
-                Monthly
+                月付
               </ToggleGroupItem>
               <ToggleGroupItem
                 value="yearly"
                 className="data-[state=on]:bg-background data-[state=on]:border-border border-transparent border px-6 !rounded-full data-[state=on]:text-foreground hover:bg-transparent cursor-pointer transition-colors"
               >
-                Annually
+                年付
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
 
           <p className="text-sm text-muted-foreground">
-            <span className="text-primary font-semibold">Save 20%</span> On Annual Billing
+            <span className="text-primary font-semibold">年付享 8 折</span> 优惠
           </p>
         </div>
 
@@ -127,16 +106,14 @@ export function PricingSection() {
                   {/* Pricing */}
                   <div>
                     <div className="text-4xl font-bold mb-1">
-                      {plan.name === 'Lifetime' ? (
-                        `$${plan.monthlyPrice}`
-                      ) : plan.name === 'Free' ? (
-                        '$0'
+                      {plan.monthlyPrice === 0 ? (
+                        '免费'
                       ) : (
-                        `$${isYearly ? plan.yearlyPrice : plan.monthlyPrice}`
+                        `¥${isYearly ? plan.yearlyPrice : plan.monthlyPrice}`
                       )}
                     </div>
                     <div className="text-muted-foreground text-sm">
-                      {plan.name === 'Lifetime' ? 'One-time payment' : 'Per month'}
+                      {plan.monthlyPrice === 0 ? '' : '每月'}
                     </div>
                   </div>
 
@@ -179,10 +156,10 @@ export function PricingSection() {
         {/* Enterprise Note */}
         <div className="mt-16 text-center">
           <p className="text-muted-foreground">
-            Need custom components or have questions? {' '}
+            有疑问或需要帮助？{' '}
             <Button variant="link" className="p-0 h-auto cursor-pointer" asChild>
               <a href="#contact">
-                Contact our team
+                联系我
               </a>
             </Button>
           </p>

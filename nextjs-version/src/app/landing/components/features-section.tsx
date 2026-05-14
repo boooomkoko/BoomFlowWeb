@@ -9,7 +9,7 @@ import {
   Package,
   Crown,
   Layout,
-  Palette
+  Palette,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -18,46 +18,46 @@ import { Image3D } from '@/components/image-3d'
 const mainFeatures = [
   {
     icon: Package,
-    title: 'Curated Component Library',
-    description: 'Hand-picked blocks and templates for quality and reliability.'
+    title: '丝印导入工具',
+    description: '将丝印文字以 BMP 图形方式导入 Allegro。'
   },
   {
     icon: Crown,
-    title: 'Free & Premium Options',
-    description: 'Start free, upgrade to premium collections when you need more.'
+    title: '自动过孔放置',
+    description: '一键为网络自动放置过孔，省去手动操作。'
   },
   {
     icon: Layout,
-    title: 'Ready-to-Use Templates',
-    description: 'Copy-paste components that just work out of the box.'
+    title: '焊盘创建工具',
+    description: '快速创建自定义焊盘定义。'
   },
   {
     icon: Zap,
-    title: 'Regular Updates',
-    description: 'New blocks and templates added weekly to keep you current.'
+    title: '动态铜皮添加',
+    description: '为 PCB 添加动态铜皮形状。'
   }
 ]
 
 const secondaryFeatures = [
   {
     icon: BarChart3,
-    title: 'Multiple Frameworks',
-    description: 'React, Next.js, and Vite compatibility for flexible development.'
+    title: 'BOM 导出',
+    description: '从 OrCAD Capture 读取并导出物料清单。'
   },
   {
     icon: Palette,
-    title: 'Modern Tech Stack',
-    description: 'Built with shadcn/ui, Tailwind CSS, and TypeScript.'
+    title: '元件库搜索',
+    description: '从共享元件库中搜索并放置元件。'
   },
   {
     icon: Users,
-    title: 'Responsive Design',
-    description: 'Mobile-first components for all screen sizes and devices.'
+    title: '位号重标注',
+    description: '按原理图页面重新标注位号。'
   },
   {
     icon: Database,
-    title: 'Developer-Friendly',
-    description: 'Clean code, well-documented, easy integration and customization.'
+    title: '离页连接器',
+    description: '为选中网络批量添加离页连接器或网络标签。'
   }
 ]
 
@@ -67,12 +67,12 @@ export function FeaturesSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <Badge variant="outline" className="mb-4">Marketplace Features</Badge>
+          <Badge variant="outline" className="mb-4">核心功能</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Everything you need to build amazing web applications
+            为 Cadence 用户量身打造的工具集
           </h2>
           <p className="text-lg text-muted-foreground">
-            Our marketplace provides curated blocks, templates, landing pages, and admin dashboards to help you build professional applications faster than ever.
+            BoomFlow 提供 Allegro 和 Capture 两大类自动化工具，覆盖 PCB 设计全流程中的常见需求。
           </p>
         </div>
 
@@ -89,10 +89,10 @@ export function FeaturesSection() {
           <div className="space-y-6">
             <div className="space-y-4">
               <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-                Components that accelerate development
+                Allegro 自动化工具
               </h3>
               <p className="text-muted-foreground text-base text-pretty">
-                Our curated marketplace offers premium blocks and templates designed to save time and ensure consistency across your admin projects.
+                针对 Allegro PCB Editor 的常用操作，提供一键式自动化解决方案，大幅提升布局布线效率。
               </p>
             </div>
 
@@ -112,14 +112,9 @@ export function FeaturesSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
               <Button size="lg" className="cursor-pointer">
-                <a href="https://shadcnstore.com/templates" className='flex items-center'>
-                  Browse Templates
+                <a href="#pricing" className='flex items-center'>
+                  免费下载
                   <ArrowRight className="ms-2 size-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="cursor-pointer">
-                <a href="https://shadcnstore.com/blocks">
-                  View Components
                 </a>
               </Button>
             </div>
@@ -132,10 +127,10 @@ export function FeaturesSection() {
           <div className="space-y-6 order-2 lg:order-1">
             <div className="space-y-4">
               <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-                Built for modern development workflows
+                Capture 辅助工具
               </h3>
               <p className="text-muted-foreground text-base text-pretty">
-                Every component follows best practices with TypeScript, responsive design, and clean code architecture that integrates seamlessly into your projects.
+                为 OrCAD Capture 原理图设计提供一系列辅助工具，简化 BOM 管理、元件放置和标注等日常工作。
               </p>
             </div>
 
@@ -155,14 +150,9 @@ export function FeaturesSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
               <Button size="lg" className="cursor-pointer">
-                <a href="#" className='flex items-center'>
-                  View Documentation
+                <a href="#pricing" className='flex items-center'>
+                  免费下载
                   <ArrowRight className="ms-2 size-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="cursor-pointer">
-                <a href="https://github.com/silicondeck/shadcn-dashboard-landing-template" target="_blank" rel="noopener noreferrer">
-                  GitHub Repository
                 </a>
               </Button>
             </div>

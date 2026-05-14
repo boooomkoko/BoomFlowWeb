@@ -13,27 +13,27 @@ import { DotPattern } from '@/components/dot-pattern'
 const stats = [
   {
     icon: Package,
-    value: '500+',
-    label: 'Components',
-    description: 'Ready-to-use blocks'
+    value: '15+',
+    label: '效率工具',
+    description: '覆盖 Allegro 与 Capture'
   },
   {
     icon: Download,
-    value: '25K+',
-    label: 'Downloads',
-    description: 'Trusted worldwide'
+    value: '1K+',
+    label: '下载量',
+    description: 'PCB 设计师的选择'
   },
   {
     icon: Users,
-    value: '10K+',
-    label: 'Developers',
-    description: 'Active community'
+    value: '500+',
+    label: '活跃用户',
+    description: '持续增长的社区'
   },
   {
     icon: Star,
-    value: '4.9',
-    label: 'Rating',
-    description: 'User satisfaction'
+    value: '4.8',
+    label: '用户评分',
+    description: '高度好评'
   }
 ]
 
