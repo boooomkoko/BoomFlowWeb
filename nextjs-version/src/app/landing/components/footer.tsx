@@ -180,7 +180,7 @@ export function LandingFooter() {
             <div className="flex items-center gap-1">
               <span>Made with</span>
               <Heart className="h-4 w-4 text-red-500 fill-current" />
-              <span>by BoomFlow Team</span>
+              <span>by 小 佬 头</span>
             </div>
             <span className="hidden sm:inline">•</span>
             <span>© {new Date().getFullYear()} BoomFlow</span>
