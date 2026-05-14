@@ -6,15 +6,20 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 
+const OTA_BASE = 'https://ota.flow.boooom.cn'
+
 export function PricingSection() {
   const [downloadUrl, setDownloadUrl] = useState<string>('#')
   const [version, setVersion] = useState<string>('')
 
   useEffect(() => {
-    fetch('/api/ota/latest')
+    fetch(`${OTA_BASE}/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64`)
       .then(res => res.json())
       .then(data => {
-        if (data.downloadUrl) setDownloadUrl(data.downloadUrl)
+        const latestFile = data.files?.[0]
+        if (latestFile) {
+          setDownloadUrl(`${OTA_BASE}/ota/stable/windows/x86_64/${latestFile}`)
+        }
         if (data.version) setVersion(data.version)
       })
       .catch(() => {})
