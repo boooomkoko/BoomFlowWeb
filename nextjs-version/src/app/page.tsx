@@ -1,22 +1,22 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import type { Metadata } from 'next'
+import { LandingPageContent } from './landing/landing-page-content'
 
 export default function HomePage() {
-  const router = useRouter();
+  return <LandingPageContent />
+}
 
-  useEffect(() => {
-    router.replace("/dashboard");
-  }, [router]);
-
-  // Show a loading state while redirecting
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-        <p className="text-muted-foreground mt-2">Redirecting to dashboard...</p>
-      </div>
-    </div>
-  );
+export const metadata: Metadata = {
+  title: 'BoomFlow - PCB 设计效率工具',
+  description: 'BoomFlow 是一款专为 Cadence OrCAD Capture 和 Allegro 用户打造的 PCB 设计辅助桌面应用，提供自动化工具集，提升 EDA 工作流效率。',
+  keywords: ['BoomFlow', 'PCB', 'EDA', 'OrCAD', 'Allegro', 'Cadence', 'PCB设计', '自动化工具'],
+  openGraph: {
+    title: 'BoomFlow - PCB 设计效率工具',
+    description: '专为 Cadence OrCAD Capture 和 Allegro 用户打造的 PCB 设计辅助桌面应用，提供自动化工具集，提升 EDA 工作流效率。',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BoomFlow - PCB 设计效率工具',
+    description: '专为 Cadence OrCAD Capture 和 Allegro 用户打造的 PCB 设计辅助桌面应用，提供自动化工具集，提升 EDA 工作流效率。',
+  },
 }

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   experimental: {
     optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
   },
@@ -47,6 +48,11 @@ const nextConfig: NextConfig = {
   // Redirects for better SEO
   async redirects() {
     return [
+      {
+        source: '/landing',
+        destination: '/',
+        permanent: true,
+      },
       {
         source: '/home',
         destination: '/dashboard',
