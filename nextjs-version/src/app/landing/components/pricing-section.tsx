@@ -1,11 +1,25 @@
 "use client"
 
+import { useState, useEffect } from 'react'
 import { Download, Check, Monitor } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 
 export function PricingSection() {
+  const [downloadUrl, setDownloadUrl] = useState<string>('#')
+  const [version, setVersion] = useState<string>('')
+
+  useEffect(() => {
+    fetch('/api/ota/latest')
+      .then(res => res.json())
+      .then(data => {
+        if (data.downloadUrl) setDownloadUrl(data.downloadUrl)
+        if (data.version) setVersion(data.version)
+      })
+      .catch(() => {})
+  }, [])
+
   return (
     <section id="pricing" className="py-24 sm:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,12 +47,12 @@ export function PricingSection() {
               <div>
                 <h3 className="text-2xl font-bold mb-2">BoomFlow for Windows</h3>
                 <p className="text-muted-foreground text-sm">
-                  支持 Windows 10/11 · 约 5MB
+                  {version ? `最新版本 v${version}` : '支持 Windows 10/11'} · 约 5MB
                 </p>
               </div>
 
               <Button size="lg" className="w-full text-base cursor-pointer" asChild>
-                <a href="#">
+                <a href={downloadUrl}>
                   <Download className="mr-2 h-5 w-5" />
                   下载
                 </a>
