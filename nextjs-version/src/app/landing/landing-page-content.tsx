@@ -27,10 +27,10 @@ export function LandingPageContent() {
         <StatsSection />
         <AboutSection />
         <FeaturesSection />
-        <PricingSection />
-        <FaqSection />
         <CTASection />
+        <PricingSection />
         <ContactSection />
+        <FaqSection />
       </main>
 
       {/* Footer */}

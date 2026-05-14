@@ -26,8 +26,8 @@ const footerLinks = {
   product: [
     { name: '功能', href: '#features' },
     { name: '下载', href: '#pricing' },
-    { name: '常见问题', href: '#faq' },
     { name: '联系我', href: '#contact' },
+    { name: '常见问题', href: '#faq' },
   ],
   resources: [
     { name: '帮助中心', href: '#faq' },
