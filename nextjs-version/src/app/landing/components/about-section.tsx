@@ -6,6 +6,16 @@ import { Card, CardContent } from '@/components/ui/card'
 import { CardDecorator } from '@/components/ui/card-decorator'
 import { Code, Workflow, Plug, RefreshCw } from 'lucide-react'
 
+const smoothScrollTo = (targetId: string) => {
+  const element = document.querySelector(targetId)
+  if (element) {
+    element.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  }
+}
+
 const values = [
   {
     icon: Code,
@@ -70,15 +80,26 @@ export function AboutSection() {
             <span className="text-muted-foreground">专注 EDA 效率提升</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="cursor-pointer" asChild>
-              <a href="#pricing">
-                下载
-              </a>
+            <Button
+              size="lg"
+              className="cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault()
+                smoothScrollTo('#pricing')
+              }}
+            >
+              下载
             </Button>
-            <Button size="lg" variant="outline" className="cursor-pointer" asChild>
-              <a href="#features">
-                了解更多功能
-              </a>
+            <Button
+              size="lg"
+              variant="outline"
+              className="cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault()
+                smoothScrollTo('#features')
+              }}
+            >
+              了解更多功能
             </Button>
           </div>
         </div>

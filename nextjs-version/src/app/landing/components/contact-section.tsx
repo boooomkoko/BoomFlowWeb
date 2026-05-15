@@ -15,23 +15,44 @@ export function ContactSection() {
             加入用户交流群
           </h2>
           <p className="text-lg text-muted-foreground">
-            扫码加入 QQ 交流群，与其他 PCB 设计师一起交流使用心得，获取最新功能动态。
+            扫码添加作者微信好友，备注「BoomFlow」，即可被邀请加入用户交流群，与其他 PCB 设计师一起交流使用心得，获取最新功能动态。
           </p>
         </div>
 
-        <div className="mx-auto max-w-md">
+        <div className="mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <Card>
+            <CardContent className="flex flex-col items-center gap-6">
+              <Image
+                src="/微信二维码.png"
+                alt="微信二维码"
+                width={320}
+                height={320}
+                className="rounded-lg"
+              />
+              <div className="text-center">
+                <p className="text-sm font-medium mb-1">添加作者微信</p>
+                <p className="text-xs text-muted-foreground">
+                  邀请入群
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardContent className="flex flex-col items-center gap-6">
               <Image
                 src="/QQ群.jpg"
                 alt="QQ群二维码"
-                width={256}
-                height={256}
+                width={320}
+                height={320}
                 className="rounded-lg"
               />
-              <p className="text-sm text-muted-foreground text-center">
-                QQ 扫码加入 BoomFlow 用户交流群
-              </p>
+              <div className="text-center">
+                <p className="text-sm font-medium mb-1">QQ 扫码入群</p>
+                <p className="text-xs text-muted-foreground">
+                  直接扫码加入 BoomFlow 用户交流群
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>

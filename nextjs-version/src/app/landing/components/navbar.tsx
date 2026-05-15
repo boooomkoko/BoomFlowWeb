@@ -84,10 +84,14 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
           <Button variant="ghost" size="icon" onClick={onSettingsClick} className="cursor-pointer">
             <Settings className="h-5 w-5" />
           </Button>
-          <Button asChild className="cursor-pointer">
-            <a href="#pricing">
-              下载
-            </a>
+          <Button
+            className="cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault()
+              smoothScrollTo('#pricing')
+            }}
+          >
+            下载
           </Button>
         </div>
 

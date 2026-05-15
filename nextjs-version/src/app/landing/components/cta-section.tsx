@@ -5,6 +5,16 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 
+const smoothScrollTo = (targetId: string) => {
+  const element = document.querySelector(targetId)
+  if (element) {
+    element.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  }
+}
+
 export function CTASection() {
   return (
     <section className='py-16 lg:py-24 bg-muted/80'>
@@ -52,17 +62,28 @@ export function CTASection() {
 
               {/* CTA Buttons */}
               <div className='flex flex-col justify-center gap-4 sm:flex-row sm:gap-6'>
-                <Button size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium' asChild>
-                  <a href='#pricing'>
-                    <Package className='me-2 size-5' />
-                    下载
-                  </a>
+                <Button
+                  size='lg'
+                  className='cursor-pointer px-8 py-6 text-lg font-medium'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    smoothScrollTo('#pricing')
+                  }}
+                >
+                  <Package className='me-2 size-5' />
+                  下载
                 </Button>
-                <Button variant='outline' size='lg' className='cursor-pointer px-8 py-6 text-lg font-medium group' asChild>
-                  <a href='#features'>
-                    了解更多
-                    <ArrowRight className='ms-2 size-4 transition-transform group-hover:translate-x-1' />
-                  </a>
+                <Button
+                  variant='outline'
+                  size='lg'
+                  className='cursor-pointer px-8 py-6 text-lg font-medium group'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    smoothScrollTo('#features')
+                  }}
+                >
+                  了解更多
+                  <ArrowRight className='ms-2 size-4 transition-transform group-hover:translate-x-1' />
                 </Button>
               </div>
 

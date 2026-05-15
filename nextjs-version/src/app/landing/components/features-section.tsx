@@ -15,6 +15,16 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Image3D } from '@/components/image-3d'
 
+const smoothScrollTo = (targetId: string) => {
+  const element = document.querySelector(targetId)
+  if (element) {
+    element.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  }
+}
+
 const mainFeatures = [
   {
     icon: Image,
@@ -111,11 +121,16 @@ export function FeaturesSection() {
             </ul>
 
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
-              <Button size="lg" className="cursor-pointer">
-                <a href="#pricing" className='flex items-center'>
-                  下载
-                  <ArrowRight className="ms-2 size-4" aria-hidden="true" />
-                </a>
+              <Button
+                size="lg"
+                className="cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  smoothScrollTo('#pricing')
+                }}
+              >
+                下载
+                <ArrowRight className="ms-2 size-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -149,11 +164,16 @@ export function FeaturesSection() {
             </ul>
 
             <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
-              <Button size="lg" className="cursor-pointer">
-                <a href="#pricing" className='flex items-center'>
-                  下载
-                  <ArrowRight className="ms-2 size-4" aria-hidden="true" />
-                </a>
+              <Button
+                size="lg"
+                className="cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  smoothScrollTo('#pricing')
+                }}
+              >
+                下载
+                <ArrowRight className="ms-2 size-4" aria-hidden="true" />
               </Button>
             </div>
           </div>

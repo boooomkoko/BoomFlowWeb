@@ -6,6 +6,16 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { DotPattern } from '@/components/dot-pattern'
 
+const smoothScrollTo = (targetId: string) => {
+  const element = document.querySelector(targetId)
+  if (element) {
+    element.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  }
+}
+
 export function HeroSection() {
   return (
     <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-background to-background/80 pt-16 sm:pt-20 pb-16">
@@ -43,16 +53,27 @@ export function HeroSection() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Button size="lg" className="text-base cursor-pointer" asChild>
-              <a href="#pricing">
-                下载
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+            <Button
+              size="lg"
+              className="text-base cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault()
+                smoothScrollTo('#pricing')
+              }}
+            >
+              下载
+              <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button variant="outline" size="lg" className="text-base cursor-pointer" asChild>
-              <a href="#features">
-                了解更多
-              </a>
+            <Button
+              variant="outline"
+              size="lg"
+              className="text-base cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault()
+                smoothScrollTo('#features')
+              }}
+            >
+              了解更多
             </Button>
           </div>
         </div>

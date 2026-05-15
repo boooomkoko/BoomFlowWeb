@@ -16,6 +16,18 @@ import {
 import { Logo } from '@/components/logo'
 import { Heart } from 'lucide-react'
 
+const smoothScrollTo = (targetId: string) => {
+  if (targetId.startsWith('#')) {
+    const element = document.querySelector(targetId)
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    }
+  }
+}
+
 const newsletterSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
@@ -130,7 +142,13 @@ export function LandingFooter() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      if (link.href.startsWith('#')) {
+                        e.preventDefault()
+                        smoothScrollTo(link.href)
+                      }
+                    }}
                   >
                     {link.name}
                   </a>
@@ -146,7 +164,13 @@ export function LandingFooter() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      if (link.href.startsWith('#')) {
+                        e.preventDefault()
+                        smoothScrollTo(link.href)
+                      }
+                    }}
                   >
                     {link.name}
                   </a>
@@ -162,7 +186,13 @@ export function LandingFooter() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      if (link.href.startsWith('#')) {
+                        e.preventDefault()
+                        smoothScrollTo(link.href)
+                      }
+                    }}
                   >
                     {link.name}
                   </a>
