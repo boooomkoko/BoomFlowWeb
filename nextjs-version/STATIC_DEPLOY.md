@@ -25,4 +25,13 @@ out/
 
 - 不需要在服务器上运行 Node.js、pnpm 或 Docker。
 - `/landing/` 和 `/home/` 是静态兼容跳转页，会在浏览器端跳转。
-- 下载按钮会直接请求 `https://ota.flow.boooom.cn` 的公开接口，需要 OTA 后端允许 `https://flow.boooom.cn` 跨域访问。
+- 下载按钮默认请求 `https://ota.flow.boooom.cn` 的公开接口。
+- OTA 后端需要部署包含 `0c49a929bc704e58b859c66ea04b44b18cf75b45` 的版本，否则浏览器会因为缺少 CORS 响应头拦截版本查询。
+- 重建/重启 OTA 后端后，用下面命令确认 `Access-Control-Allow-Origin` 已返回：
+
+```bash
+curl -i "https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64" \
+  -H "Origin: https://flow.boooom.cn"
+```
+
+- 如果需要覆盖 OTA 域名，可在构建前设置 `NEXT_PUBLIC_OTA_BASE_URL=https://your-ota-domain.example.com`。

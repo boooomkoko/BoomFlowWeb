@@ -6,19 +6,41 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 
-const OTA_BASE = 'https://ota.flow.boooom.cn'
+const configuredOtaBase = process.env.NEXT_PUBLIC_OTA_BASE_URL?.replace(/\/$/, '')
+const OTA_BASE = configuredOtaBase || 'https://ota.flow.boooom.cn'
+const RELEASE_CHANNEL = 'stable'
+const RELEASE_PLATFORM = 'windows'
+const RELEASE_ARCH = 'x86_64'
+
+type LatestReleaseResponse = {
+  version?: string
+  files?: string[]
+}
+
+function buildLatestReleaseUrl() {
+  const params = new URLSearchParams({
+    channel: RELEASE_CHANNEL,
+    platform: RELEASE_PLATFORM,
+    arch: RELEASE_ARCH,
+  })
+  return `${OTA_BASE}/api/public/releases/latest?${params.toString()}`
+}
+
+function buildArtifactUrl(filename: string) {
+  return `${OTA_BASE}/ota/${RELEASE_CHANNEL}/${RELEASE_PLATFORM}/${RELEASE_ARCH}/${encodeURIComponent(filename)}`
+}
 
 export function PricingSection() {
   const [downloadUrl, setDownloadUrl] = useState<string>('#')
   const [version, setVersion] = useState<string>('')
 
   useEffect(() => {
-    fetch(`${OTA_BASE}/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64`)
+    fetch(buildLatestReleaseUrl())
       .then(res => res.json())
-      .then(data => {
-        const latestFile = data.files?.[0]
+      .then((data: LatestReleaseResponse) => {
+        const latestFile = data.files?.find(file => file.toLowerCase().endsWith('.exe'))
         if (latestFile) {
-          setDownloadUrl(`${OTA_BASE}/ota/stable/windows/x86_64/${latestFile}`)
+          setDownloadUrl(buildArtifactUrl(latestFile))
         }
         if (data.version) setVersion(data.version)
       })
