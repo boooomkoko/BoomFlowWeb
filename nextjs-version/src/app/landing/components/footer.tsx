@@ -1,20 +1,18 @@
 "use client"
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import { z } from "zod"
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form"
 import { Logo } from '@/components/logo'
-import { Heart } from 'lucide-react'
+import { GitHubIcon } from '@/components/github-icon'
+import { Heart, Star, ExternalLink } from 'lucide-react'
+import {
+  GITHUB_ISSUES_URL,
+  GITHUB_LICENSE_URL,
+  GITHUB_MCP_REPO_URL,
+  GITHUB_OTA_DOCS_URL,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+} from '@/lib/github-release'
 
 const smoothScrollTo = (targetId: string) => {
   if (targetId.startsWith('#')) {
@@ -28,116 +26,90 @@ const smoothScrollTo = (targetId: string) => {
   }
 }
 
-const newsletterSchema = z.object({
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-})
-
 const footerLinks = {
   product: [
-    { name: '功能', href: '#features' },
-    { name: '下载', href: '#pricing' },
-    { name: '联系我', href: '#contact' },
-    { name: '常见问题', href: '#faq' },
+    { name: '首页', href: '#hero', external: false },
+    { name: '核心功能', href: '#features', external: false },
+    { name: 'MCP 生态', href: '#mcp', external: false },
+    { name: '下载安装', href: '#pricing', external: false },
+    { name: '常见问题', href: '#faq', external: false },
   ],
-  resources: [
-    { name: '帮助中心', href: '#faq' },
-    { name: '用户交流群', href: '#contact' },
-    { name: '使用教程', href: '#' },
-    { name: '更新日志', href: '#' },
+  opensource: [
+    { name: 'GitHub 源码仓库', href: GITHUB_REPO_URL, external: true },
+    { name: 'Releases 更新日志', href: GITHUB_RELEASES_URL, external: true },
+    { name: '提交 Issue / 建议', href: GITHUB_ISSUES_URL, external: true },
+    { name: 'Cadence MCP 姐妹项目', href: GITHUB_MCP_REPO_URL, external: true },
   ],
-  legal: [
-    { name: '隐私政策', href: '#privacy' },
-    { name: '服务条款', href: '#terms' },
-    { name: '安全', href: '#security' },
+  docs: [
+    { name: 'OTA 与私有部署文档', href: GITHUB_OTA_DOCS_URL, external: true },
+    { name: '用户交流群', href: '#contact', external: false },
+    { name: 'MIT License', href: GITHUB_LICENSE_URL, external: true },
   ],
 }
 
-const socialLinks: { name: string; href: string; icon: React.ComponentType<{ className?: string }> }[] = []
-
 export function LandingFooter() {
-  const form = useForm<z.infer<typeof newsletterSchema>>({
-    resolver: zodResolver(newsletterSchema),
-    defaultValues: {
-      email: "",
-    },
-  })
-
-  function onSubmit(values: z.infer<typeof newsletterSchema>) {
-    // Here you would typically send the email to your newsletter service
-    console.log(values)
-    // Show success message and reset form
-    form.reset()
-  }
-
   return (
     <footer className="border-t bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Newsletter Section */}
-        <div className="mb-16">
-          <div className="mx-auto max-w-2xl text-center">
-            <h3 className="text-2xl font-bold mb-4">保持关注</h3>
-            <p className="text-muted-foreground mb-6">
-              获取 BoomFlow 最新功能动态和使用技巧。
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        {/* Open-Source Star Banner (replaces broken dummy newsletter) */}
+        <div className="mb-14 rounded-2xl border border-border/70 bg-muted/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left space-y-1.5">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+              BoomFlow 现已完全开源
+            </h3>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              如果 BoomFlow 帮你的 PCB 设计省下了时间，欢迎去 GitHub 点一颗 Star 支持项目持续更新。
             </p>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-2 max-w-md mx-auto sm:flex-row">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem className="flex-1">
-                      <FormControl>
-                        <Input
-                          type="email"
-                          placeholder="输入邮箱地址"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="cursor-pointer">订阅</Button>
-              </form>
-            </Form>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Button size="lg" className="cursor-pointer gap-2" asChild>
+              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+                <GitHubIcon className="h-4 w-4" />
+                <span>Star on GitHub</span>
+                <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
+              </a>
+            </Button>
+            <Button size="lg" variant="outline" className="cursor-pointer gap-1.5 bg-background/80" asChild>
+              <a href={GITHUB_RELEASES_URL} target="_blank" rel="noopener noreferrer">
+                <span>全部发行版</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </Button>
           </div>
         </div>
 
-        {/* Main Footer Content */}
-        <div className="grid gap-8 grid-cols-4 lg:grid-cols-6">
+        {/* Main Footer Columns */}
+        <div className="grid gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
-          <div className="col-span-4 lg:col-span-2 max-w-2xl">
-            <div className="flex items-center space-x-2 mb-4 max-lg:justify-center">
-              <a href="#hero" className="flex items-center space-x-2 cursor-pointer">
-                <Logo size={32} />
-                <span className="font-bold text-xl">BoomFlow</span>
-              </a>
-            </div>
-            <p className="text-muted-foreground mb-6 max-lg:text-center max-lg:flex max-lg:justify-center">
-              专为 Cadence OrCAD Capture 和 Allegro 用户打造的 PCB 设计效率工具，让 EDA 工作流更高效。
+          <div className="sm:col-span-2 space-y-4">
+            <a
+              href="#hero"
+              className="inline-flex items-center gap-2.5 cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault()
+                smoothScrollTo('#hero')
+              }}
+            >
+              <Logo size={30} />
+              <span className="font-bold text-xl tracking-tight">BoomFlow</span>
+            </a>
+            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+              开源免费的 Cadence OrCAD Capture 与 Allegro PCB 桌面效率工具。原生 Go 零依赖桥接，支持 GitHub Releases 自动更新与私有部署。
             </p>
-            <div className="flex space-x-4 max-lg:justify-center">
-              {socialLinks.map((social) => (
-                <Button key={social.name} variant="ghost" size="icon" asChild>
-                  <a
-                    href={social.href}
-                    aria-label={social.name}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <social.icon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ))}
+            <div className="flex items-center gap-2 pt-1">
+              <Button variant="outline" size="sm" className="cursor-pointer gap-1.5" asChild>
+                <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>HappyZK/BoomFlow</span>
+                </a>
+              </Button>
             </div>
           </div>
 
-          {/* Links Columns */}
-          <div className='max-md:col-span-2 lg:col-span-1'>
-            <h4 className="font-semibold mb-4">产品</h4>
-            <ul className="space-y-3">
+          {/* Product */}
+          <div>
+            <h4 className="font-semibold text-sm mb-4">产品</h4>
+            <ul className="space-y-2.5 text-sm">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
                   <a
@@ -157,35 +129,35 @@ export function LandingFooter() {
             </ul>
           </div>
 
-          <div className='max-md:col-span-2 lg:col-span-1'>
-            <h4 className="font-semibold mb-4">资源</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
+          {/* Open Source */}
+          <div>
+            <h4 className="font-semibold text-sm mb-4">开源项目</h4>
+            <ul className="space-y-2.5 text-sm">
+              {footerLinks.opensource.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    onClick={(e) => {
-                      if (link.href.startsWith('#')) {
-                        e.preventDefault()
-                        smoothScrollTo(link.href)
-                      }
-                    }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    {link.name}
+                    <span>{link.name}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className='max-md:col-span-2 lg:col-span-1'>
-            <h4 className="font-semibold mb-4">法律</h4>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link) => (
+          {/* Docs & Legal */}
+          <div>
+            <h4 className="font-semibold text-sm mb-4">文档与许可</h4>
+            <ul className="space-y-2.5 text-sm">
+              {footerLinks.docs.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
                     className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                     onClick={(e) => {
                       if (link.href.startsWith('#')) {
@@ -205,22 +177,32 @@ export function LandingFooter() {
         <Separator className="my-8" />
 
         {/* Bottom Footer */}
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-2">
-          <div className="flex flex-col sm:flex-row items-center gap-2 text-muted-foreground text-sm">
-            <div className="flex items-center gap-1">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1">
               <span>Made with</span>
-              <Heart className="h-4 w-4 text-red-500 fill-current" />
-              <span>by 小 佬 头</span>
-            </div>
-            <span className="hidden sm:inline">•</span>
+              <Heart className="h-3.5 w-3.5 text-red-500 fill-current" />
+              <span>by 小佬头</span>
+            </span>
+            <span>•</span>
             <span>© {new Date().getFullYear()} BoomFlow</span>
           </div>
-          <div className="flex items-center space-x-4 text-sm text-muted-foreground mt-4 md:mt-0">
-            <a href="#privacy" className="hover:text-foreground transition-colors">
-              隐私政策
+          <div className="flex items-center gap-4">
+            <a
+              href={GITHUB_LICENSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors"
+            >
+              MIT License
             </a>
-            <a href="#terms" className="hover:text-foreground transition-colors">
-              服务条款
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors"
+            >
+              GitHub
             </a>
           </div>
         </div>

@@ -6,9 +6,9 @@ import { SidebarConfigProvider } from "@/contexts/sidebar-context";
 import { inter } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "BoomFlow - PCB 设计效率工具",
+  title: "BoomFlow - 开源 Cadence PCB 设计效率工具",
   description:
-    "BoomFlow 是一款专为 Cadence OrCAD Capture 和 Allegro 用户打造的 PCB 设计辅助桌面应用。",
+    "BoomFlow 是一款基于 MIT 协议开源的桌面效率工具，专为 Cadence OrCAD Capture 和 Allegro 用户打造，零 Node.js 依赖，内置原生 Go 桥接与 GitHub Releases 自动更新。",
   icons: {
     icon: [
       {
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="zh-CN" className={`${inter.variable} antialiased`}>
       <body className={inter.className}>
         <ThemeProvider defaultTheme="system" storageKey="nextjs-ui-theme">
           <SidebarConfigProvider>

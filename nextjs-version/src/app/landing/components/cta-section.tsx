@@ -1,106 +1,99 @@
 "use client"
 
-import { ArrowRight, TrendingUp, Package } from 'lucide-react'
+import { Download, Star, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-
-const smoothScrollTo = (targetId: string) => {
-  const element = document.querySelector(targetId)
-  if (element) {
-    element.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
-  }
-}
+import { GitHubIcon } from '@/components/github-icon'
+import { GITHUB_REPO_URL, useLatestGithubRelease } from '@/lib/github-release'
 
 export function CTASection() {
+  const release = useLatestGithubRelease()
+
   return (
-    <section className='py-16 lg:py-24 bg-muted/80'>
-      <div className='container mx-auto px-4 lg:px-8'>
-        <div className='mx-auto max-w-4xl'>
-          <div className='text-center'>
-            <div className='space-y-8'>
-              {/* Badge and Stats */}
-              <div className='flex flex-col items-center gap-4'>
-                <Badge variant='outline' className='flex items-center gap-2'>
-                  <TrendingUp className='size-3' />
-                  PCB 效率工具
-                </Badge>
+    <section className="py-20 lg:py-28 bg-muted/60 border-y border-border/50">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center space-y-8">
+            {/* Badge and Highlights */}
+            <div className="flex flex-col items-center gap-3.5">
+              <Badge variant="outline" className="rounded-full px-3.5 py-1 flex items-center gap-2 bg-background/70">
+                <Sparkles className="size-3.5 text-primary" />
+                <span>开源免费 · 开箱即用</span>
+              </Badge>
 
-                <div className='text-muted-foreground flex items-center gap-4 text-sm'>
-                  <span className='flex items-center gap-1'>
-                    <div className='size-2 rounded-full bg-green-500' />
-                    15+ 工具
+              <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm">
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 rounded-full bg-emerald-500" />
+                  MIT 协议开源
+                </span>
+                <Separator orientation="vertical" className="!h-4 hidden sm:block" />
+                <span>免装 Node.js</span>
+                <Separator orientation="vertical" className="!h-4 hidden sm:block" />
+                <span>Tauri v2 原生驱动</span>
+              </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">
+                立即升级你的
+                <span className="relative inline-block mx-2">
+                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/55 bg-clip-text text-transparent">
+                    Cadence 工作流
                   </span>
-                  <Separator orientation='vertical' className='!h-4' />
-                  <span>~5MB 轻量</span>
-                  <Separator orientation='vertical' className='!h-4' />
-                  <span>Tauri 驱动</span>
-                </div>
-              </div>
+                  <span className="absolute start-0 -bottom-1.5 h-1 w-full rounded-full bg-primary/25" />
+                </span>
+              </h2>
 
-              {/* Main Content */}
-              <div className='space-y-6'>
-                <h1 className='text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl'>
-                  立即提升你的
-                  <span className='flex sm:inline-flex justify-center'>
-                    <span className='relative mx-2'>
-                      <span className='bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent'>
-                        PCB 设计效率
-                      </span>
-                      <div className='absolute start-0 -bottom-2 h-1 w-full bg-gradient-to-r from-primary/30 to-secondary/30' />
-                    </span>
-                  </span>
-                </h1>
+              <p className="text-muted-foreground mx-auto max-w-2xl text-base sm:text-lg text-balance leading-relaxed">
+                一键安装，自动识别本机 Cadence 路径并配置桥接；支持通过 GitHub Releases 自动签名更新，始终保持最新版本。
+              </p>
+            </div>
 
-                <p className='text-muted-foreground mx-auto max-w-2xl text-balance lg:text-xl'>
-                  告别重复繁琐的手动操作，让 BoomFlow 自动化工具帮你节省时间，专注于更有价值的设计工作。
-                </p>
-              </div>
-
-              {/* CTA Buttons */}
-              <div className='flex flex-col justify-center gap-4 sm:flex-row sm:gap-6'>
-                <Button
-                  size='lg'
-                  className='cursor-pointer px-8 py-6 text-lg font-medium'
-                  onClick={(e) => {
-                    e.preventDefault()
-                    smoothScrollTo('#pricing')
-                  }}
+            {/* CTA Buttons */}
+            <div className="flex flex-col justify-center gap-3.5 sm:flex-row sm:gap-4 pt-2">
+              <Button
+                size="lg"
+                className="cursor-pointer h-12 px-8 text-base font-medium gap-2 shadow-md shadow-primary/15"
+                asChild
+              >
+                <a
+                  href={release.downloadUrl}
+                  target={release.isDirectDownload ? undefined : '_blank'}
+                  rel={release.isDirectDownload ? undefined : 'noopener noreferrer'}
                 >
-                  <Package className='me-2 size-5' />
-                  下载
-                </Button>
-                <Button
-                  variant='outline'
-                  size='lg'
-                  className='cursor-pointer px-8 py-6 text-lg font-medium group'
-                  onClick={(e) => {
-                    e.preventDefault()
-                    smoothScrollTo('#features')
-                  }}
-                >
-                  了解更多
-                  <ArrowRight className='ms-2 size-4 transition-transform group-hover:translate-x-1' />
-                </Button>
-              </div>
+                  <Download className="size-4" />
+                  <span>{release.tag ? `下载最新版 ${release.tag}` : '立即免费下载'}</span>
+                </a>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="cursor-pointer h-12 px-8 text-base font-medium gap-2 bg-background/80"
+                asChild
+              >
+                <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  <GitHubIcon className="size-4" />
+                  <span>在 GitHub 点个 Star</span>
+                  <Star className="size-3.5 text-amber-500 fill-amber-500" />
+                </a>
+              </Button>
+            </div>
 
-              {/* Trust Indicators */}
-              <div className='text-muted-foreground flex flex-wrap items-center justify-center gap-6 text-sm'>
-                <div className='flex items-center gap-2'>
-                    <div className='size-2 rounded-full bg-green-600 dark:bg-green-400 me-1' />
-                  <span>支持 OTA 自动更新</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                    <div className='size-2 rounded-full bg-blue-600 dark:bg-blue-400 me-1' />
-                  <span>支持 OTA 自动更新</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                    <div className='size-2 rounded-full bg-purple-600 dark:bg-purple-400 me-1' />
-                  <span>持续功能迭代</span>
-                </div>
+            {/* Trust Indicators */}
+            <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm pt-2">
+              <div className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-emerald-500" />
+                <span>GitHub Releases 签名 OTA 更新</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-blue-500" />
+                <span>纯本地通信 · 默认零遥测</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-violet-500" />
+                <span>支持企业私有化部署 OTA</span>
               </div>
             </div>
           </div>
