@@ -29,7 +29,8 @@ const smoothScrollTo = (targetId: string) => {
 const footerLinks = {
   product: [
     { name: '首页', href: '#hero', external: false },
-    { name: '核心功能', href: '#features', external: false },
+    { name: '核心亮点', href: '#features', external: false },
+    { name: '18 款工具箱', href: '#toolbox', external: false },
     { name: 'MCP 生态', href: '#mcp', external: false },
     { name: '下载安装', href: '#pricing', external: false },
     { name: '常见问题', href: '#faq', external: false },
@@ -94,7 +95,7 @@ export function LandingFooter() {
               <span className="font-bold text-xl tracking-tight">BoomFlow</span>
             </a>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              开源免费的 Cadence OrCAD Capture 与 Allegro PCB 桌面效率工具。原生 Go 零依赖桥接，支持 GitHub Releases 自动更新与私有部署。
+              开源免费的 Cadence SPB 16.6 – 24.1（OrCAD Capture &amp; Allegro PCB）桌面效率工作台。纯 Go 零依赖桥接，全明文开源，支持 GitHub Releases 自动更新与私有部署。
             </p>
             <div className="flex items-center gap-2 pt-1">
               <Button variant="outline" size="sm" className="cursor-pointer gap-1.5" asChild>

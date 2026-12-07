@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { CardDecorator } from '@/components/ui/card-decorator'
-import { Code, Workflow, Plug, ShieldCheck } from 'lucide-react'
+import { Layers, ShieldAlert, Plug, ShieldCheck } from 'lucide-react'
 import { GitHubIcon } from '@/components/github-icon'
 import { GITHUB_REPO_URL } from '@/lib/github-release'
 
@@ -20,25 +20,29 @@ const smoothScrollTo = (targetId: string) => {
 
 const values = [
   {
-    icon: Code,
-    title: '深度适配 Cadence',
-    description: '每个工具都源自真实硬件工程痛点，深度适配 OrCAD Capture 与 Allegro PCB 工作流。'
+    icon: Layers,
+    title: 'SPB 16.6 – 24.1 多版本隔离',
+    description:
+      '自动探测 SPB_16.6 / OrCAD_16.6 至 24.1 全部版本；按 PE 位数自动配对 32/64 位 Tcl 与动态适配 olb.xsd，彻底告别 0xC000007B。',
   },
   {
-    icon: Workflow,
-    title: '重复操作一键化',
-    description: '丝印中文字体导入、批量过孔、跨页连接器、BOM 导出等高频操作全部自动化。'
+    icon: ShieldAlert,
+    title: '企业加密兼容 & 布局护盾',
+    description:
+      '立创导出内置「透明加密环境兼容模式」告别 DLP 拦截崩溃；AllegroUiStateGuard 注册表护盾确保批处理绝不冲掉停靠面板。',
   },
   {
     icon: Plug,
-    title: '零依赖原生通信',
-    description: '内置纯 Go 原生 TCP 桥接服务，免装 Node.js，通过本地 HMAC 认证与运行中实例实时交互。'
+    title: '零依赖纯 Go 原生通信',
+    description:
+      '内置单文件 Go 桥接服务端，免装 Node.js / Python；支持 Allegro 多实例端口池自动发现与 127.0.0.1 + HMAC-SHA256 双向鉴权。',
   },
   {
     icon: ShieldCheck,
-    title: '开源透明 · 可私有部署',
-    description: 'MIT 协议托管于 GitHub，支持 GitHub Releases 签名自动更新，也保留完整自托管 OTA 后端。'
-  }
+    title: '全明文开源 · 支持私有 OTA',
+    description:
+      '前端、Rust、Go 与全部 SKILL / Tcl 脚本完全明文开源无加密壳；默认走 GitHub Releases 签名自动更新，也保留完整自托管 OTA 后端。',
+  },
 ]
 
 export function AboutSection() {
@@ -51,10 +55,10 @@ export function AboutSection() {
             为什么选择 BoomFlow
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            为硬件与 PCB 工程师而生
+            不止能用，更经得起真实企业工程环境考验
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            告别零散难维护的 SKILL/Tcl 命令行脚本，用现代桌面交互与透明开源架构，把精力留给真正有价值的电路与布局设计。
+            告别零散难维护的 SKILL / Tcl 命令行脚本、3D 模型印 Logo、多版本 DLL 冲突与加密机崩溃，用现代 380px 贴边工作台把精力还给真正有价值的电路与布局设计。
           </p>
         </div>
 
@@ -71,7 +75,9 @@ export function AboutSection() {
                     <value.icon className="h-6 w-6" aria-hidden />
                   </CardDecorator>
                   <h3 className="mt-5 font-semibold text-base text-balance">{value.title}</h3>
-                  <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">{value.description}</p>
+                  <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">
+                    {value.description}
+                  </p>
                 </div>
               </CardContent>
             </Card>

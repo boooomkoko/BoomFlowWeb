@@ -1,7 +1,17 @@
 "use client"
 
+import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowRight, Bot, Download, Sparkles, Star } from 'lucide-react'
+import {
+  ArrowRight,
+  Bot,
+  Cpu,
+  Download,
+  Palette,
+  Sparkles,
+  Star,
+  Wrench,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { DotPattern } from '@/components/dot-pattern'
@@ -22,12 +32,71 @@ const smoothScrollTo = (targetId: string) => {
   }
 }
 
+type ShowcaseSlide = {
+  id: 'lcsc' | 'tools' | 'themes'
+  label: string
+  shortLabel: string
+  icon: typeof Cpu
+  caption: string
+  lightSrc: string
+  darkSrc: string
+  width: number
+  height: number
+  alt: string
+}
+
+const showcaseSlides: ShowcaseSlide[] = [
+  {
+    id: 'lcsc',
+    label: '立创一键建库 · 四宫格',
+    shortLabel: '立创建库',
+    icon: Cpu,
+    caption: 'SY8368 宽屏双栏四宫格：实物图 · WebGL 3D 去标 · 通用原理图符号 · 异形 PCB 封装',
+    lightSrc: '/showcase/lcsc-light.png',
+    darkSrc: '/showcase/lcsc-dark.png',
+    width: 2400,
+    height: 1696,
+    alt: 'BoomFlow 立创商城一键建库宽屏双栏四宫格实机预览',
+  },
+  {
+    id: 'tools',
+    label: '四大核心效率工具',
+    shortLabel: '核心工具',
+    icon: Wrench,
+    caption: '立创一键建库 · 差分过孔挖空 · PCB 配色复用（6 套主题）· 封装库路径管理实机界面',
+    lightSrc: '/showcase/tools-light.png',
+    darkSrc: '/showcase/tools-dark.png',
+    width: 2560,
+    height: 1712,
+    alt: 'BoomFlow 四大核心效率工具实机界面预览',
+  },
+  {
+    id: 'themes',
+    label: '多版本隔离 & 6 套主题',
+    shortLabel: '主题与多版本',
+    icon: Palette,
+    caption: 'SPB 16.6 – 24.1 多版本全局切换 · Lyra 0px 工业直角 / Nova / Maia · Gerber 一键导出',
+    lightSrc: '/showcase/themes-light.png',
+    darkSrc: '/showcase/themes-dark.png',
+    width: 2400,
+    height: 1416,
+    alt: 'BoomFlow 6 套官方 shadcn 主题与多版本 SPB 切换实机预览',
+  },
+]
+
 export function HeroSection() {
   const release = useLatestGithubRelease()
   const mcpRelease = useLatestMcpRelease()
+  const [activeSlideId, setActiveSlideId] = useState<ShowcaseSlide['id']>('lcsc')
+
+  const activeSlide =
+    showcaseSlides.find((slide) => slide.id === activeSlideId) || showcaseSlides[0]
 
   return (
-    <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/20 pt-12 sm:pt-16 pb-20 sm:pb-24">
+    <section
+      id="hero"
+      className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/20 pt-12 sm:pt-16 pb-20 sm:pb-24"
+    >
       {/* Background Pattern */}
       <div className="absolute inset-0 pointer-events-none">
         <DotPattern className="opacity-80" size="md" fadeStyle="ellipse" />
@@ -35,7 +104,7 @@ export function HeroSection() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="mx-auto max-w-4xl text-center">
-          {/* Open-Source Announcement Pill */}
+          {/* Open-Source & 16.6 Announcement Pill */}
           <div className="mb-6 flex justify-center">
             <a
               href={GITHUB_REPO_URL}
@@ -51,7 +120,7 @@ export function HeroSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
                 </span>
-                <span>MIT 完全开源 · 现已上线 GitHub</span>
+                <span>MIT 完全开源 · 现已支持 Cadence SPB 16.6 – 24.1</span>
                 {release.tag && (
                   <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-foreground">
                     {release.tag}
@@ -64,6 +133,9 @@ export function HeroSection() {
 
           {/* Main Headline */}
           <h1 className="mb-5 text-4xl font-bold tracking-tight leading-[1.15] sm:text-6xl lg:text-[4.25rem] text-balance">
+            <span className="block text-primary/90 text-xl sm:text-2xl lg:text-3xl font-semibold tracking-normal mb-2">
+              BoomFlow 开源桌面效率工作台
+            </span>
             让 Cadence PCB 设计
             <span className="block mt-2 bg-gradient-to-r from-primary via-primary/80 to-primary/55 bg-clip-text text-transparent">
               更高效，更顺手
@@ -72,8 +144,8 @@ export function HeroSection() {
 
           {/* Subheading */}
           <p className="mx-auto mb-8 max-w-2xl text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed text-pretty">
-            专为 OrCAD Capture 与 Allegro PCB Editor 打造的开源桌面效率工具。
-            基于 Tauri v2 与零依赖原生 Go 桥接，免装 Node.js，支持 GitHub Releases 签名自动更新。
+            专为 <strong className="font-semibold text-foreground">OrCAD Capture &amp; Allegro PCB Editor（SPB 16.6 – 24.1）</strong>
+            打造的 380px 贴边工作台。内置立创一键建库与 3D 去标、真矢量丝印、差分过孔挖空、PCB 配色复用等 18 款工具，零 Node.js / Python 依赖。
           </p>
 
           {/* CTA Buttons */}
@@ -115,13 +187,15 @@ export function HeroSection() {
 
           {/* Subtle Meta Row */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-muted-foreground">
-            <span>Windows 10 / 11</span>
+            <span>Windows 10 / 11 (x64)</span>
             <span className="text-border">•</span>
-            <span>Cadence 17.2+</span>
+            <span className="font-medium text-foreground/90">Cadence SPB 16.6 – 24.1</span>
             <span className="text-border">•</span>
-            <span>零 Node.js 依赖</span>
+            <span>18 款内置工具</span>
             <span className="text-border">•</span>
-            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '轻量级原生安装包'}</span>
+            <span>零 Node.js / Python 依赖</span>
+            <span className="text-border">•</span>
+            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '安装包约 8.9 MB'}</span>
           </div>
 
           {/* Above-the-fold MCP Ecosystem Spotlight Bar */}
@@ -153,30 +227,73 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Hero Product Preview */}
-        <div className="mx-auto mt-10 sm:mt-12 max-w-3xl">
+        {/* Interactive Real-UI Showcase Stage */}
+        <div className="mx-auto mt-10 sm:mt-14 max-w-5xl">
+          {/* Switcher Pills */}
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+            {showcaseSlides.map((slide) => {
+              const Icon = slide.icon
+              const isActive = slide.id === activeSlide.id
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setActiveSlideId(slide.id)}
+                  className={`cursor-pointer inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'border-primary/50 bg-primary text-primary-foreground shadow-sm'
+                      : 'border-border/80 bg-background/80 text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                  }`}
+                >
+                  <Icon className="size-3.5 shrink-0" />
+                  <span className="hidden sm:inline">{slide.label}</span>
+                  <span className="sm:hidden">{slide.shortLabel}</span>
+                </button>
+              )
+            })}
+          </div>
+
           <div className="relative group">
             {/* Soft ambient glow behind showcase */}
             <div className="pointer-events-none absolute -inset-x-6 -top-8 bottom-8 bg-gradient-to-b from-primary/20 via-primary/10 to-transparent rounded-full blur-3xl opacity-70" />
 
             <div className="relative rounded-2xl border border-border/80 bg-muted/40 p-2 sm:p-3 shadow-2xl shadow-foreground/10 backdrop-blur-sm">
               <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-                <Image
-                  src="/BoomFlow_Light.png"
-                  alt="BoomFlow 桌面应用界面预览（亮色模式）"
-                  width={765}
-                  height={681}
-                  className="w-full h-auto block dark:hidden"
-                  priority
-                />
-                <Image
-                  src="/BoomFlow_Dark.png"
-                  alt="BoomFlow 桌面应用界面预览（暗色模式）"
-                  width={765}
-                  height={681}
-                  className="w-full h-auto hidden dark:block"
-                  priority
-                />
+                {showcaseSlides.map((slide) => {
+                  const isActive = slide.id === activeSlide.id
+                  return (
+                    <div
+                      key={slide.id}
+                      className={isActive ? 'block' : 'hidden'}
+                      aria-hidden={!isActive}
+                    >
+                      <Image
+                        src={slide.lightSrc}
+                        alt={`${slide.alt}（亮色模式）`}
+                        width={slide.width}
+                        height={slide.height}
+                        className="w-full h-auto block dark:hidden"
+                        priority={slide.id === 'lcsc'}
+                      />
+                      <Image
+                        src={slide.darkSrc}
+                        alt={`${slide.alt}（暗色模式）`}
+                        width={slide.width}
+                        height={slide.height}
+                        className="w-full h-auto hidden dark:block"
+                        priority={slide.id === 'lcsc'}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Caption Strip */}
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-0.5 text-xs text-muted-foreground">
+                <span>{activeSlide.caption}</span>
+                <span className="font-mono text-[11px] opacity-80">
+                  Real UI Capture · 跟随页面明暗模式自动切换
+                </span>
               </div>
             </div>
           </div>

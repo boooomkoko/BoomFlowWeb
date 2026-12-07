@@ -26,11 +26,11 @@ import {
 } from '@/lib/github-release'
 
 const compatibilityItems = [
-  'OrCAD Capture 17.2 及以上（17.2 / 17.4 / 22.1 / 23.1 / 24.1）',
-  'Allegro PCB Editor 17.2 及以上',
-  'Windows 10 / 11（64 位）',
-  '内置原生 Go 桥接，终端免装 Node.js',
-  '内置 GitHub Releases 签名 OTA 自动更新',
+  'Cadence SPB 16.6 – 24.1（含 Allegro 16.6 与 OrCAD Capture 16.6 32 位 / Tcl 8.4）',
+  'SPB 多版本自动发现与严格 PATH 隔离（16.6 / 17.2 / 17.4 / 22.1 / 23.1 / 24.1）',
+  'Windows 10 / 11（64 位），内置企业透明加密兼容模式与注册表布局护盾',
+  '内置纯 Go 原生桥接，终端免装 Node.js / Python',
+  '全部 SKILL / Tcl 明文开源，内置 GitHub Releases 签名 OTA 自动更新',
 ]
 
 export function PricingSection() {
@@ -40,10 +40,13 @@ export function PricingSection() {
 
   const handleCopyClone = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(cloneCmd).then(() => {
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1800)
-      }).catch(() => {})
+      navigator.clipboard
+        .writeText(cloneCmd)
+        .then(() => {
+          setCopied(true)
+          setTimeout(() => setCopied(false), 1800)
+        })
+        .catch(() => {})
     }
   }
 
@@ -86,7 +89,7 @@ export function PricingSection() {
                     <p className="text-muted-foreground text-sm mt-1">
                       {[
                         'NSIS 一键安装包 (x64)',
-                        release.fileSizeText || '约 5–8 MB',
+                        release.fileSizeText || '约 8.9 MB',
                         release.publishedDate ? `发布于 ${release.publishedDate}` : '',
                       ]
                         .filter(Boolean)
@@ -123,7 +126,7 @@ export function PricingSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
                   >
-                    <span>查看所有历史版本 & 更新日志</span>
+                    <span>查看所有历史版本 &amp; 更新日志</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <span className="text-border">•</span>
@@ -140,7 +143,7 @@ export function PricingSection() {
               </div>
 
               <div className="pt-2 border-t border-border/60">
-                <p className="text-sm font-semibold mb-3.5">环境与特性说明：</p>
+                <p className="text-sm font-semibold mb-3.5">兼容环境与特性说明：</p>
                 <ul className="space-y-2.5 text-sm text-muted-foreground">
                   {compatibilityItems.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
@@ -161,9 +164,9 @@ export function PricingSection() {
                   <Badge variant="outline" className="rounded-full mb-3 bg-background/80">
                     开源生态 · MIT License
                   </Badge>
-                  <h3 className="text-xl font-bold mb-2">开放源码，按需扩展</h3>
+                  <h3 className="text-xl font-bold mb-2">全明文开源，按需扩展</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    所有前端、Rust 桌面端、Go 原生桥接与 SKILL/Tcl 脚本均已完整开源，支持自行编译或团队内网私有部署。
+                    所有前端、Rust 桌面端、Go 原生桥接与明文 SKILL / Tcl 脚本均已完整开源，支持自行编译或团队内网私有部署。
                   </p>
                 </div>
 

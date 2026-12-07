@@ -28,7 +28,9 @@ export function CTASection() {
                   MIT 协议开源
                 </span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
-                <span>免装 Node.js</span>
+                <span>SPB 16.6 – 24.1 全支持</span>
+                <Separator orientation="vertical" className="!h-4 hidden sm:block" />
+                <span>免装 Node.js / Python</span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
                 <span>Tauri v2 原生驱动</span>
               </div>
@@ -47,7 +49,7 @@ export function CTASection() {
               </h2>
 
               <p className="text-muted-foreground mx-auto max-w-2xl text-base sm:text-lg text-balance leading-relaxed">
-                一键安装，自动识别本机 Cadence 路径并配置桥接；支持通过 GitHub Releases 自动签名更新，始终保持最新版本。
+                一键安装，自动识别本机 Cadence SPB 16.6 – 24.1 路径并配置桥接；支持通过 GitHub Releases 自动签名更新，始终保持最新版本。
               </p>
             </div>
 

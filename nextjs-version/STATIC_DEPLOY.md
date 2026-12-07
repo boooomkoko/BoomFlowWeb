@@ -19,7 +19,16 @@ out/
 
 1. 在 1Panel 创建静态网站。
 2. 将本地 `out/` 目录内的所有文件上传到网站根目录。
-3. 网站根目录最终应直接包含 `index.html`、`_next/`、`dashboard/` 等文件和目录。
+3. 网站根目录最终应直接包含 `index.html`、`robots.txt`、`sitemap.xml`、`_next/` 等文件和目录。
+
+## SEO 与环境变量配置
+
+构建产物默认按 `https://flow.boooom.cn` 生成 `canonical`、`sitemap.xml`、`robots.txt` 与结构化数据（JSON-LD）。如部署到其他域名或需要配置搜索引擎站长平台验证标签，可在构建前设置以下环境变量：
+
+- `NEXT_PUBLIC_SITE_URL=https://your-domain.example.com`（覆盖默认站点域名）
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=...`（Google Search Console HTML 验证码）
+- `NEXT_PUBLIC_BAIDU_SITE_VERIFICATION=...`（百度搜索资源平台 HTML 验证码）
+- `NEXT_PUBLIC_BING_SITE_VERIFICATION=...`（Bing Webmaster Tools HTML 验证码）
 
 ## 注意事项
 

@@ -1,39 +1,39 @@
 "use client"
 
 import {
+  Layers,
   Package,
-  Code2,
   Cpu,
-  Zap
+  Code2,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { DotPattern } from '@/components/dot-pattern'
 
 const stats = [
   {
-    icon: Code2,
-    value: 'MIT',
-    label: '完全开源免费',
-    description: 'GitHub 公开源码，无任何功能限制'
+    icon: Layers,
+    value: '16.6 – 24.1',
+    label: '全系列 SPB 兼容',
+    description: '支持 32 位 16.6 (Tcl 8.4) 与 64 位 17.2+ 多版本隔离',
   },
   {
     icon: Package,
-    value: '15+',
-    label: 'EDA 效率工具',
-    description: '覆盖 Allegro 与 OrCAD Capture'
+    value: '18 款',
+    label: '内置 EDA 效率工具',
+    description: 'Capture 5 款 + Allegro 14 款，覆盖建库到发板',
   },
   {
     icon: Cpu,
     value: '0 依赖',
-    label: '原生 Go 桥接',
-    description: '免装 Node.js，下载即连即用'
+    label: '纯 Go 原生桥接',
+    description: '免装 Node.js / Python，本地 HMAC 双向鉴权',
   },
   {
-    icon: Zap,
-    value: 'Tauri v2',
-    label: '原生轻量框架',
-    description: '安装包仅数 MB，内存占用极低'
-  }
+    icon: Code2,
+    value: 'MIT 开源',
+    label: '全明文 · 永久免费',
+    description: 'SKILL / Tcl 无加密交付，支持签名 OTA 与私有部署',
+  },
 ]
 
 export function StatsSection() {
@@ -60,7 +60,9 @@ export function StatsSection() {
                     {stat.value}
                   </h3>
                   <p className="text-sm sm:text-base font-semibold text-foreground">{stat.label}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground">{stat.description}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {stat.description}
+                  </p>
                 </div>
               </CardContent>
             </Card>

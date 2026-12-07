@@ -26,10 +26,10 @@ import { GITHUB_REPO_URL, useLatestGithubRelease } from '@/lib/github-release'
 
 const navigationItems = [
   { name: '首页', href: '#hero' },
-  { name: '功能', href: '#features' },
+  { name: '核心亮点', href: '#features' },
+  { name: '全部工具', href: '#toolbox' },
   { name: 'MCP 生态', href: '#mcp' },
   { name: '下载', href: '#pricing' },
-  { name: '交流群', href: '#contact' },
   { name: '常见问题', href: '#faq' },
 ]
 
@@ -77,6 +77,7 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
             {navigationItems.map((item) => (
               <NavigationMenuItem key={item.name}>
                 <NavigationMenuLink
+                  href={item.href}
                   className="group inline-flex h-9 w-max items-center justify-center rounded-md px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus:text-foreground focus:outline-none cursor-pointer"
                   onClick={(e: React.MouseEvent) => {
                     e.preventDefault()

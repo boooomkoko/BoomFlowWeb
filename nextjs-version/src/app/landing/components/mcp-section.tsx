@@ -257,132 +257,130 @@ export function McpSection() {
               </div>
 
               <CardContent className="p-5 sm:p-6">
-                {activeTab === 'demo' ? (
-                  <div className="space-y-5">
-                    {/* User Prompt Bubble */}
-                    <div className="rounded-xl border border-border/70 bg-muted/40 p-4">
-                      <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-1.5">
-                        <Bot className="h-3.5 w-3.5 text-primary" />
-                        <span>自然语言指令</span>
-                      </div>
-                      <p className="text-sm font-medium text-foreground leading-relaxed">
-                        “用 boomflow-cadence-mcp 核对 90.BTB 页的 J1 连接器引脚，对照 U1000 修正错标引脚，备份后保存并复核。”
-                      </p>
+                <div className={activeTab === 'demo' ? 'space-y-5' : 'hidden'} aria-hidden={activeTab !== 'demo'}>
+                  {/* User Prompt Bubble */}
+                  <div className="rounded-xl border border-border/70 bg-muted/40 p-4">
+                    <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-1.5">
+                      <Bot className="h-3.5 w-3.5 text-primary" />
+                      <span>自然语言指令</span>
                     </div>
-
-                    {/* Tool Execution Trace */}
-                    <div className="space-y-2.5">
-                      {demoTrace.map((step, i) => (
-                        <div
-                          key={step.tool}
-                          className="flex items-start gap-3 rounded-lg border border-border/60 bg-background/70 px-3.5 py-2.5 text-xs sm:text-sm"
-                        >
-                          <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold">
-                            {i + 1}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <code className="font-mono font-semibold text-foreground text-xs">
-                                {step.tool}
-                              </code>
-                              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                                {step.meta}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
-                              {step.detail}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Supported Clients Strip */}
-                    <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2">
-                      <span className="text-xs text-muted-foreground mr-1">支持客户端：</span>
-                      {supportedClients.map((client) => (
-                        <Badge
-                          key={client}
-                          variant="secondary"
-                          className="rounded-full text-[11px] font-medium px-2.5 py-0.5"
-                        >
-                          {client}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-5">
-                    {/* Step 1 */}
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-                          <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">
-                            1
-                          </span>
-                          <span>一键自动安装 Capture & Allegro 桥接脚本</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCopy('install', installCmd)}
-                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
-                        >
-                          {copiedKey === 'install' ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-emerald-500" />
-                              <span className="text-emerald-600 dark:text-emerald-400">已复制</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>复制</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                      <div className="rounded-xl border border-border/70 bg-muted/50 px-4 py-3 font-mono text-xs text-foreground flex items-center gap-2 overflow-x-auto">
-                        <Terminal className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        <code className="whitespace-nowrap select-all">{installCmd}</code>
-                      </div>
-                    </div>
-
-                    {/* Step 2 */}
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-                          <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">
-                            2
-                          </span>
-                          <span>添加到你的 AI 客户端 MCP 配置</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCopy('json', mcpConfigJson)}
-                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
-                        >
-                          {copiedKey === 'json' ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-emerald-500" />
-                              <span className="text-emerald-600 dark:text-emerald-400">已复制</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>复制</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                      <pre className="rounded-xl border border-border/70 bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto leading-relaxed">
-                        <code>{mcpConfigJson}</code>
-                      </pre>
-                    </div>
-
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      提示：加上 <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">&quot;--read-only&quot;</code> 启动参数即可锁定为纯只读巡检模式，完全禁止写入工程文件；与 BoomFlow 桌面版端口完全隔离，可同时并行使用。
+                    <p className="text-sm font-medium text-foreground leading-relaxed">
+                      “用 boomflow-cadence-mcp 核对 90.BTB 页的 J1 连接器引脚，对照 U1000 修正错标引脚，备份后保存并复核。”
                     </p>
                   </div>
-                )}
+
+                  {/* Tool Execution Trace */}
+                  <div className="space-y-2.5">
+                    {demoTrace.map((step, i) => (
+                      <div
+                        key={step.tool}
+                        className="flex items-start gap-3 rounded-lg border border-border/60 bg-background/70 px-3.5 py-2.5 text-xs sm:text-sm"
+                      >
+                        <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold">
+                          {i + 1}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <code className="font-mono font-semibold text-foreground text-xs">
+                              {step.tool}
+                            </code>
+                            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                              {step.meta}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
+                            {step.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Supported Clients Strip */}
+                  <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-muted-foreground mr-1">支持客户端：</span>
+                    {supportedClients.map((client) => (
+                      <Badge
+                        key={client}
+                        variant="secondary"
+                        className="rounded-full text-[11px] font-medium px-2.5 py-0.5"
+                      >
+                        {client}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={activeTab === 'setup' ? 'space-y-5' : 'hidden'} aria-hidden={activeTab !== 'setup'}>
+                  {/* Step 1 */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                        <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">
+                          1
+                        </span>
+                        <span>一键自动安装 Capture & Allegro 桥接脚本</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('install', installCmd)}
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                      >
+                        {copiedKey === 'install' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                            <span className="text-emerald-600 dark:text-emerald-400">已复制</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>复制</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <div className="rounded-xl border border-border/70 bg-muted/50 px-4 py-3 font-mono text-xs text-foreground flex items-center gap-2 overflow-x-auto">
+                      <Terminal className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                      <code className="whitespace-nowrap select-all">{installCmd}</code>
+                    </div>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                        <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">
+                          2
+                        </span>
+                        <span>添加到你的 AI 客户端 MCP 配置</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('json', mcpConfigJson)}
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                      >
+                        {copiedKey === 'json' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                            <span className="text-emerald-600 dark:text-emerald-400">已复制</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>复制</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <pre className="rounded-xl border border-border/70 bg-muted/50 p-4 font-mono text-xs text-foreground overflow-x-auto leading-relaxed">
+                      <code>{mcpConfigJson}</code>
+                    </pre>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    提示：加上 <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">&quot;--read-only&quot;</code> 启动参数即可锁定为纯只读巡检模式，完全禁止写入工程文件；与 BoomFlow 桌面版端口完全隔离，可同时并行使用。
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </div>

@@ -34,6 +34,12 @@ export type GithubReleaseInfo = {
   loading: boolean
 }
 
+type NormalizedAsset = {
+  name: string
+  size?: number
+  downloadUrl: string
+}
+
 type GithubReleaseApiAsset = {
   name?: string
   size?: number
@@ -49,6 +55,26 @@ type GithubReleaseApiResponse = {
 
 type GithubRepoApiResponse = {
   stargazers_count?: number
+}
+
+type UnghAsset = {
+  name?: string
+  size?: number
+  downloadUrl?: string
+}
+
+type UnghReleaseApiResponse = {
+  release?: {
+    tag?: string
+    publishedAt?: string
+    assets?: UnghAsset[]
+  }
+}
+
+type UnghRepoApiResponse = {
+  repo?: {
+    stars?: number
+  }
 }
 
 const CACHE_TTL_MS = 10 * 60 * 1000
@@ -85,18 +111,29 @@ function formatDate(iso?: string): string {
   return `${y}-${m}-${d}`
 }
 
-function pickWindowsBinary(assets?: GithubReleaseApiAsset[]): GithubReleaseApiAsset | undefined {
+function fileNameFromUrl(url?: string): string {
+  if (!url) return ''
+  try {
+    const clean = url.split('?')[0]
+    const last = clean.split('/').pop() || ''
+    return decodeURIComponent(last)
+  } catch {
+    return ''
+  }
+}
+
+function pickWindowsBinary(assets?: NormalizedAsset[]): NormalizedAsset | undefined {
   if (!assets || assets.length === 0) return undefined
   return (
-    assets.find((a) => /-setup\.exe$/i.test(a.name || '')) ||
-    assets.find((a) => /\.exe$/i.test(a.name || '')) ||
-    assets.find((a) => /\.zip$/i.test(a.name || '')) ||
-    assets.find((a) => /\.msi$/i.test(a.name || ''))
+    assets.find((a) => /-setup\.exe$/i.test(a.name)) ||
+    assets.find((a) => /\.exe$/i.test(a.name)) ||
+    assets.find((a) => /\.zip$/i.test(a.name)) ||
+    assets.find((a) => /\.msi$/i.test(a.name))
   )
 }
 
 function cacheKey(repo: string): string {
-  return `boomflow_gh_release_v1_${repo}`
+  return `boomflow_gh_release_v2_${repo}`
 }
 
 function readCachedRelease(repo: string): GithubReleaseInfo | null {
@@ -122,6 +159,121 @@ function writeCachedRelease(repo: string, data: GithubReleaseInfo) {
   }
 }
 
+function applyReleaseFields(
+  target: GithubReleaseInfo,
+  repo: string,
+  tag: string,
+  releaseUrl: string,
+  publishedIso: string | undefined,
+  assets: NormalizedAsset[]
+): boolean {
+  let updated = false
+  const cleanTag = tag.trim()
+  if (cleanTag) {
+    target.tag = cleanTag
+    target.version = cleanTag.replace(/^v/i, '')
+    target.releaseUrl = releaseUrl || `https://github.com/${repo}/releases/tag/${cleanTag}`
+    updated = true
+  }
+  const formattedDate = formatDate(publishedIso)
+  if (formattedDate) {
+    target.publishedDate = formattedDate
+  }
+  const asset = pickWindowsBinary(assets)
+  if (asset?.downloadUrl) {
+    target.downloadUrl = asset.downloadUrl
+    target.fileName = asset.name
+    target.fileSizeText = formatFileSize(asset.size)
+    target.isDirectDownload = true
+    updated = true
+  }
+  return updated
+}
+
+async function fetchReleaseFromUngh(
+  repo: string,
+  target: GithubReleaseInfo
+): Promise<boolean> {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${repo}/releases/latest`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) return false
+    const data = (await res.json()) as UnghReleaseApiResponse
+    const rel = data.release
+    if (!rel) return false
+    const assets: NormalizedAsset[] = (rel.assets || [])
+      .filter((a): a is UnghAsset & { downloadUrl: string } => Boolean(a.downloadUrl))
+      .map((a) => ({
+        name: a.name || fileNameFromUrl(a.downloadUrl),
+        size: a.size,
+        downloadUrl: a.downloadUrl,
+      }))
+    return applyReleaseFields(target, repo, rel.tag || '', '', rel.publishedAt, assets)
+  } catch {
+    return false
+  }
+}
+
+async function fetchRepoStarsFromUngh(repo: string): Promise<number | null> {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${repo}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as UnghRepoApiResponse
+    return typeof data.repo?.stars === 'number' ? data.repo.stars : null
+  } catch {
+    return null
+  }
+}
+
+async function fetchReleaseFromGithubApi(
+  repo: string,
+  target: GithubReleaseInfo
+): Promise<boolean> {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+    if (!res.ok) return false
+    const data = (await res.json()) as GithubReleaseApiResponse
+    const assets: NormalizedAsset[] = (data.assets || [])
+      .filter(
+        (a): a is GithubReleaseApiAsset & { browser_download_url: string } =>
+          Boolean(a.browser_download_url)
+      )
+      .map((a) => ({
+        name: a.name || fileNameFromUrl(a.browser_download_url),
+        size: a.size,
+        downloadUrl: a.browser_download_url,
+      }))
+    return applyReleaseFields(
+      target,
+      repo,
+      data.tag_name || '',
+      data.html_url || '',
+      data.published_at,
+      assets
+    )
+  } catch {
+    return false
+  }
+}
+
+async function fetchRepoStarsFromGithubApi(repo: string): Promise<number | null> {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as GithubRepoApiResponse
+    return typeof data.stargazers_count === 'number' ? data.stargazers_count : null
+  } catch {
+    return null
+  }
+}
+
 const inflightMap = new Map<string, Promise<GithubReleaseInfo>>()
 
 async function fetchRepoReleaseInfo(repo: string): Promise<GithubReleaseInfo> {
@@ -139,53 +291,39 @@ async function fetchRepoReleaseInfo(repo: string): Promise<GithubReleaseInfo> {
       loading: false,
     }
 
-    const [releaseRes, repoRes] = await Promise.allSettled([
-      fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-        headers: { Accept: 'application/vnd.github+json' },
-      }),
-      fetch(`https://api.github.com/repos/${repo}`, {
-        headers: { Accept: 'application/vnd.github+json' },
-      }),
+    // Primary: ungh.cc (UnJS cached GitHub proxy, avoids GitHub's 60 req/hr unauthenticated IP limit)
+    // Fallback: official api.github.com when ungh.cc is unavailable
+    const [unghReleaseOk, unghStars] = await Promise.all([
+      fetchReleaseFromUngh(repo, result),
+      fetchRepoStarsFromUngh(repo),
     ])
 
-    let fetchedAny = false
-
-    if (releaseRes.status === 'fulfilled' && releaseRes.value.ok) {
-      try {
-        const data = (await releaseRes.value.json()) as GithubReleaseApiResponse
-        const tag = (data.tag_name || '').trim()
-        if (tag) {
-          result.tag = tag
-          result.version = tag.replace(/^v/i, '')
-          fetchedAny = true
-        }
-        if (data.html_url) {
-          result.releaseUrl = data.html_url
-        }
-        result.publishedDate = formatDate(data.published_at)
-
-        const asset = pickWindowsBinary(data.assets)
-        if (asset?.browser_download_url) {
-          result.downloadUrl = asset.browser_download_url
-          result.fileName = asset.name || ''
-          result.fileSizeText = formatFileSize(asset.size)
-          result.isDirectDownload = true
-        }
-      } catch {
-        // Keep safe fallback URL
-      }
+    let fetchedAny = unghReleaseOk
+    if (unghStars !== null) {
+      result.stars = unghStars
+      fetchedAny = true
     }
 
-    if (repoRes.status === 'fulfilled' && repoRes.value.ok) {
-      try {
-        const repoData = (await repoRes.value.json()) as GithubRepoApiResponse
-        if (typeof repoData.stargazers_count === 'number') {
-          result.stars = repoData.stargazers_count
-          fetchedAny = true
-        }
-      } catch {
-        // Ignore
-      }
+    const fallbackTasks: Promise<void>[] = []
+    if (!unghReleaseOk) {
+      fallbackTasks.push(
+        fetchReleaseFromGithubApi(repo, result).then((ok) => {
+          if (ok) fetchedAny = true
+        })
+      )
+    }
+    if (unghStars === null) {
+      fallbackTasks.push(
+        fetchRepoStarsFromGithubApi(repo).then((stars) => {
+          if (stars !== null) {
+            result.stars = stars
+            fetchedAny = true
+          }
+        })
+      )
+    }
+    if (fallbackTasks.length > 0) {
+      await Promise.all(fallbackTasks)
     }
 
     if (fetchedAny && typeof window !== 'undefined') {
