@@ -133,7 +133,7 @@ function pickWindowsBinary(assets?: NormalizedAsset[]): NormalizedAsset | undefi
 }
 
 function cacheKey(repo: string): string {
-  return `boomflow_gh_release_v2_${repo}`
+  return `boomflow_gh_release_v3_${repo}`
 }
 
 function readCachedRelease(repo: string): GithubReleaseInfo | null {
@@ -291,23 +291,25 @@ async function fetchRepoReleaseInfo(repo: string): Promise<GithubReleaseInfo> {
       loading: false,
     }
 
-    // Primary: ungh.cc (UnJS cached GitHub proxy, avoids GitHub's 60 req/hr unauthenticated IP limit)
-    // Fallback: official api.github.com when ungh.cc is unavailable
-    const [unghReleaseOk, unghStars] = await Promise.all([
-      fetchReleaseFromUngh(repo, result),
+    // Release: api.github.com primary (real-time, avoids ungh.cc multi-hour CDN cache lag),
+    //          ungh.cc fallback when GitHub API is rate-limited (403) or unreachable.
+    // Stars:   ungh.cc primary (saves half of GitHub API unauthenticated IP quota),
+    //          api.github.com fallback when ungh.cc is unavailable.
+    const [githubReleaseOk, unghStars] = await Promise.all([
+      fetchReleaseFromGithubApi(repo, result),
       fetchRepoStarsFromUngh(repo),
     ])
 
-    let fetchedAny = unghReleaseOk
+    let fetchedAny = githubReleaseOk
     if (unghStars !== null) {
       result.stars = unghStars
       fetchedAny = true
     }
 
     const fallbackTasks: Promise<void>[] = []
-    if (!unghReleaseOk) {
+    if (!githubReleaseOk) {
       fallbackTasks.push(
-        fetchReleaseFromGithubApi(repo, result).then((ok) => {
+        fetchReleaseFromUngh(repo, result).then((ok) => {
           if (ok) fetchedAny = true
         })
       )
