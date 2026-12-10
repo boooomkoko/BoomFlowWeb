@@ -18,6 +18,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { GitHubIcon } from '@/components/github-icon'
 import {
   GITHUB_ISSUES_URL,
+  GITHUB_LATEST_RELEASE_URL,
   GITHUB_MCP_REPO_URL,
   GITHUB_OTA_DOCS_URL,
   GITHUB_RELEASES_URL,
@@ -60,10 +61,10 @@ export function PricingSection() {
             下载与开源
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            从 GitHub Releases 免费下载
+            免费下载 BoomFlow
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            所有构建均由 GitHub Actions 公开编译并附带数字签名，支持一键安装与后续在线自动升级。
+            默认通过官方服务器高速直链下载，同时提供 GitHub Releases 作为备选源；支持一键安装与后续在线自动升级。
           </p>
         </div>
 
@@ -91,6 +92,11 @@ export function PricingSection() {
                         'NSIS 一键安装包 (x64)',
                         release.fileSizeText || '约 8.9 MB',
                         release.publishedDate ? `发布于 ${release.publishedDate}` : '',
+                        release.isDirectDownload
+                          ? release.source === 'ota'
+                            ? '官方服务器直连'
+                            : 'GitHub Releases 备选源'
+                          : '',
                       ]
                         .filter(Boolean)
                         .join(' · ')}
@@ -114,19 +120,32 @@ export function PricingSection() {
                     <span>
                       {release.tag
                         ? `下载 Windows 安装包 (${release.tag})`
-                        : '前往 GitHub Releases 下载'}
+                        : release.loading
+                          ? '下载 Windows 安装包'
+                          : '前往 GitHub Releases 下载'}
                     </span>
                   </a>
                 </Button>
 
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-muted-foreground">
                   <a
+                    href={GITHUB_LATEST_RELEASE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+                  >
+                    <GitHubIcon className="h-3 w-3" />
+                    <span>GitHub 备选下载</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <span className="text-border">•</span>
+                  <a
                     href={GITHUB_RELEASES_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
                   >
-                    <span>查看所有历史版本 &amp; 更新日志</span>
+                    <span>历史版本 &amp; 更新日志</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <span className="text-border">•</span>

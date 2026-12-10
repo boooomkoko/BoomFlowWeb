@@ -45,10 +45,10 @@ export const OG_IMAGE_HEIGHT = 1696
 
 const GITHUB_REPO =
   process.env.NEXT_PUBLIC_GITHUB_REPO?.trim().replace(/^\/+|\/+$/g, '') ||
-  'HappyZK/BoomFlow'
+  'boooomkoko/BoomFlow'
 const GITHUB_MCP_REPO =
   process.env.NEXT_PUBLIC_GITHUB_MCP_REPO?.trim().replace(/^\/+|\/+$/g, '') ||
-  'HappyZK/boomflow-cadence-mcp'
+  'boooomkoko/boomflow-cadence-mcp'
 
 export const PROJECT_REPO_URL = `https://github.com/${GITHUB_REPO}`
 export const PROJECT_LATEST_RELEASE_URL = `${PROJECT_REPO_URL}/releases/latest`

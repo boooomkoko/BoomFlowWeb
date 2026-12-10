@@ -11,6 +11,7 @@ import {
   GITHUB_MCP_REPO_URL,
   GITHUB_OTA_DOCS_URL,
   GITHUB_RELEASES_URL,
+  GITHUB_REPO,
   GITHUB_REPO_URL,
 } from '@/lib/github-release'
 
@@ -101,7 +102,7 @@ export function LandingFooter() {
               <Button variant="outline" size="sm" className="cursor-pointer gap-1.5" asChild>
                 <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
                   <GitHubIcon className="h-4 w-4" />
-                  <span>HappyZK/BoomFlow</span>
+                  <span>{GITHUB_REPO}</span>
                 </a>
               </Button>
             </div>

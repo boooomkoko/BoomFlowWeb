@@ -34,5 +34,13 @@ out/
 
 - 不需要在服务器上运行 Node.js、pnpm 或 Docker。
 - `/landing/` 和 `/home/` 是静态兼容跳转页，会在浏览器端跳转。
-- 下载按钮默认直连 GitHub Releases（`HappyZK/BoomFlow`），自动读取最新发行版版本号、安装包大小与 Windows `.exe` 直链；即使在 GitHub API 触发限流时，也会安全降级到 `https://github.com/HappyZK/BoomFlow/releases/latest`，不会出现死链。
-- 如果 Fork 仓库部署到自己的站点，可在构建前设置 `NEXT_PUBLIC_GITHUB_REPO=your-org/BoomFlow`。
+- 主程序下载按钮默认优先请求自建 OTA 服务器（`https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64`），并拼接 `https://ota.flow.boooom.cn/ota/stable/windows/x86_64/<filename>` 直链；若 OTA 接口超时（6 秒）、不可达、缺少 CORS 响应头或未包含 Windows 安装包，会自动降级到 GitHub Releases（`boooomkoko/BoomFlow`，依次尝试 `api.github.com`、`ungh.cc`，最终兜底跳转 `https://github.com/boooomkoko/BoomFlow/releases/latest`）。
+- 下载卡片下方同时保留「GitHub 备选下载」入口；`boomflow-cadence-mcp` 姐妹项目保持从 GitHub Releases 读取。
+- 可用以下命令确认 OTA 公开接口已正确返回 `Access-Control-Allow-Origin`：
+
+```bash
+curl -i "https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64" \
+  -H "Origin: https://flow.boooom.cn"
+```
+
+- 如需覆盖默认下载源，可在构建前设置 `NEXT_PUBLIC_OTA_BASE_URL=https://your-ota-domain.example.com` 或 `NEXT_PUBLIC_GITHUB_REPO=your-org/BoomFlow`。

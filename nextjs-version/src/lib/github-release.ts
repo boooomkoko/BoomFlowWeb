@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react'
 
 export const GITHUB_REPO =
   process.env.NEXT_PUBLIC_GITHUB_REPO?.trim().replace(/^\/+|\/+$/g, '') ||
-  'HappyZK/BoomFlow'
+  'boooomkoko/BoomFlow'
 
 export const GITHUB_MCP_REPO =
   process.env.NEXT_PUBLIC_GITHUB_MCP_REPO?.trim().replace(/^\/+|\/+$/g, '') ||
-  'HappyZK/boomflow-cadence-mcp'
+  'boooomkoko/boomflow-cadence-mcp'
 
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`
@@ -21,6 +21,29 @@ export const GITHUB_MCP_REPO_URL = `https://github.com/${GITHUB_MCP_REPO}`
 export const GITHUB_MCP_RELEASES_URL = `${GITHUB_MCP_REPO_URL}/releases`
 export const GITHUB_MCP_LATEST_RELEASE_URL = `${GITHUB_MCP_REPO_URL}/releases/latest`
 
+export const OTA_BASE_URL =
+  process.env.NEXT_PUBLIC_OTA_BASE_URL?.trim().replace(/\/+$/, '') ||
+  'https://ota.flow.boooom.cn'
+const OTA_RELEASE_CHANNEL = 'stable'
+const OTA_RELEASE_PLATFORM = 'windows'
+const OTA_RELEASE_ARCH = 'x86_64'
+const OTA_FETCH_TIMEOUT_MS = 6000
+
+export function buildOtaLatestReleaseUrl(): string {
+  const params = new URLSearchParams({
+    channel: OTA_RELEASE_CHANNEL,
+    platform: OTA_RELEASE_PLATFORM,
+    arch: OTA_RELEASE_ARCH,
+  })
+  return `${OTA_BASE_URL}/api/public/releases/latest?${params.toString()}`
+}
+
+function buildOtaArtifactUrl(filename: string): string {
+  return `${OTA_BASE_URL}/ota/${OTA_RELEASE_CHANNEL}/${OTA_RELEASE_PLATFORM}/${OTA_RELEASE_ARCH}/${encodeURIComponent(filename)}`
+}
+
+export type ReleaseDownloadSource = 'ota' | 'github'
+
 export type GithubReleaseInfo = {
   version: string
   tag: string
@@ -30,8 +53,15 @@ export type GithubReleaseInfo = {
   fileSizeText: string
   publishedDate: string
   stars: number | null
+  source: ReleaseDownloadSource
   isDirectDownload: boolean
   loading: boolean
+}
+
+type OtaLatestReleaseResponse = {
+  version?: string
+  publishedAt?: string
+  files?: string[]
 }
 
 type NormalizedAsset = {
@@ -90,6 +120,7 @@ function defaultReleaseInfo(repo: string): GithubReleaseInfo {
     fileSizeText: '',
     publishedDate: '',
     stars: null,
+    source: 'github',
     isDirectDownload: false,
     loading: true,
   }
@@ -132,26 +163,30 @@ function pickWindowsBinary(assets?: NormalizedAsset[]): NormalizedAsset | undefi
   )
 }
 
-function cacheKey(repo: string): string {
-  return `boomflow_gh_release_v3_${repo}`
+function cacheKey(repo: string, preferOta: boolean): string {
+  return `boomflow_gh_release_v4_${preferOta ? 'ota' : 'gh'}_${repo}`
 }
 
-function readCachedRelease(repo: string): GithubReleaseInfo | null {
+function readCachedRelease(repo: string, preferOta: boolean): GithubReleaseInfo | null {
   try {
-    const raw = window.sessionStorage.getItem(cacheKey(repo))
+    const raw = window.sessionStorage.getItem(cacheKey(repo, preferOta))
     if (!raw) return null
     const parsed = JSON.parse(raw) as { expiresAt: number; data: GithubReleaseInfo }
     if (Date.now() > parsed.expiresAt) return null
-    return { ...parsed.data, loading: false }
+    return {
+      ...parsed.data,
+      source: parsed.data.source === 'ota' ? 'ota' : 'github',
+      loading: false,
+    }
   } catch {
     return null
   }
 }
 
-function writeCachedRelease(repo: string, data: GithubReleaseInfo) {
+function writeCachedRelease(repo: string, preferOta: boolean, data: GithubReleaseInfo) {
   try {
     window.sessionStorage.setItem(
-      cacheKey(repo),
+      cacheKey(repo, preferOta),
       JSON.stringify({ expiresAt: Date.now() + CACHE_TTL_MS, data })
     )
   } catch {
@@ -274,93 +309,179 @@ async function fetchRepoStarsFromGithubApi(repo: string): Promise<number | null>
   }
 }
 
-const inflightMap = new Map<string, Promise<GithubReleaseInfo>>()
-
-async function fetchRepoReleaseInfo(repo: string): Promise<GithubReleaseInfo> {
-  if (typeof window !== 'undefined') {
-    const cached = readCachedRelease(repo)
-    if (cached) return cached
+async function fetchReleaseFromOta(
+  repo: string,
+  target: GithubReleaseInfo
+): Promise<boolean> {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timer = controller
+    ? setTimeout(() => controller.abort(), OTA_FETCH_TIMEOUT_MS)
+    : null
+  try {
+    const res = await fetch(buildOtaLatestReleaseUrl(), {
+      headers: { Accept: 'application/json' },
+      signal: controller?.signal,
+    })
+    if (!res.ok) return false
+    const data = (await res.json()) as OtaLatestReleaseResponse
+    const assets: NormalizedAsset[] = (data.files || [])
+      .filter((file): file is string => typeof file === 'string' && file.trim().length > 0)
+      .map((file) => {
+        const trimmed = file.trim()
+        return {
+          name: trimmed,
+          downloadUrl: buildOtaArtifactUrl(trimmed),
+        }
+      })
+    const asset = pickWindowsBinary(assets)
+    if (!asset?.downloadUrl) return false
+    const rawVersion = data.version?.trim() || ''
+    const tag = rawVersion ? (/^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`) : ''
+    const updated = applyReleaseFields(target, repo, tag, '', data.publishedAt, [asset])
+    if (updated) {
+      target.source = 'ota'
+    }
+    return updated
+  } catch {
+    return false
+  } finally {
+    if (timer !== null) clearTimeout(timer)
   }
-
-  const existing = inflightMap.get(repo)
-  if (existing) return existing
-
-  const promise = (async () => {
-    const result: GithubReleaseInfo = {
-      ...defaultReleaseInfo(repo),
-      loading: false,
-    }
-
-    // Release: api.github.com primary (real-time, avoids ungh.cc multi-hour CDN cache lag),
-    //          ungh.cc fallback when GitHub API is rate-limited (403) or unreachable.
-    // Stars:   ungh.cc primary (saves half of GitHub API unauthenticated IP quota),
-    //          api.github.com fallback when ungh.cc is unavailable.
-    const [githubReleaseOk, unghStars] = await Promise.all([
-      fetchReleaseFromGithubApi(repo, result),
-      fetchRepoStarsFromUngh(repo),
-    ])
-
-    let fetchedAny = githubReleaseOk
-    if (unghStars !== null) {
-      result.stars = unghStars
-      fetchedAny = true
-    }
-
-    const fallbackTasks: Promise<void>[] = []
-    if (!githubReleaseOk) {
-      fallbackTasks.push(
-        fetchReleaseFromUngh(repo, result).then((ok) => {
-          if (ok) fetchedAny = true
-        })
-      )
-    }
-    if (unghStars === null) {
-      fallbackTasks.push(
-        fetchRepoStarsFromGithubApi(repo).then((stars) => {
-          if (stars !== null) {
-            result.stars = stars
-            fetchedAny = true
-          }
-        })
-      )
-    }
-    if (fallbackTasks.length > 0) {
-      await Promise.all(fallbackTasks)
-    }
-
-    if (fetchedAny && typeof window !== 'undefined') {
-      writeCachedRelease(repo, result)
-    }
-
-    return result
-  })().finally(() => {
-    inflightMap.delete(repo)
-  })
-
-  inflightMap.set(repo, promise)
-  return promise
 }
 
-export function useRepoLatestRelease(repo: string): GithubReleaseInfo {
+type ReleaseListener = (info: GithubReleaseInfo) => void
+
+type InflightEntry = {
+  latest: GithubReleaseInfo
+  hasUpdate: boolean
+  listeners: Set<ReleaseListener>
+}
+
+const inflightMap = new Map<string, InflightEntry>()
+
+function requestKey(repo: string, preferOta: boolean): string {
+  return `${preferOta ? 'ota' : 'gh'}:${repo}`
+}
+
+async function resolveReleaseInfo(
+  repo: string,
+  preferOta: boolean,
+  target: GithubReleaseInfo
+): Promise<boolean> {
+  if (preferOta && (await fetchReleaseFromOta(repo, target))) {
+    return true
+  }
+  // GitHub fallback (or primary when OTA is disabled):
+  // api.github.com first to avoid ungh.cc CDN lag, ungh.cc when rate-limited or unreachable.
+  if (await fetchReleaseFromGithubApi(repo, target)) {
+    return true
+  }
+  return fetchReleaseFromUngh(repo, target)
+}
+
+async function resolveRepoStars(repo: string): Promise<number | null> {
+  // ungh.cc primary to save unauthenticated GitHub API quota, api.github.com fallback.
+  const unghStars = await fetchRepoStarsFromUngh(repo)
+  if (unghStars !== null) return unghStars
+  return fetchRepoStarsFromGithubApi(repo)
+}
+
+function subscribeRepoReleaseInfo(
+  repo: string,
+  preferOta: boolean,
+  listener: ReleaseListener
+): () => void {
+  const key = requestKey(repo, preferOta)
+  let active = true
+  const safeListener: ReleaseListener = (info) => {
+    if (active) listener(info)
+  }
+
+  const existing = inflightMap.get(key)
+  if (existing) {
+    existing.listeners.add(safeListener)
+    if (existing.hasUpdate) {
+      const snapshot = existing.latest
+      queueMicrotask(() => safeListener(snapshot))
+    }
+    return () => {
+      active = false
+      existing.listeners.delete(safeListener)
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    const cached = readCachedRelease(repo, preferOta)
+    if (cached) {
+      queueMicrotask(() => safeListener(cached))
+      return () => {
+        active = false
+      }
+    }
+  }
+
+  const result = defaultReleaseInfo(repo)
+  const entry: InflightEntry = {
+    latest: result,
+    hasUpdate: false,
+    listeners: new Set([safeListener]),
+  }
+  inflightMap.set(key, entry)
+
+  let releaseDone = false
+  let fetchedAny = false
+
+  const emit = () => {
+    const snapshot: GithubReleaseInfo = { ...result }
+    entry.latest = snapshot
+    entry.hasUpdate = true
+    if (releaseDone && fetchedAny && typeof window !== 'undefined') {
+      writeCachedRelease(repo, preferOta, snapshot)
+    }
+    entry.listeners.forEach((fn) => fn(snapshot))
+  }
+
+  // Emit release and star updates independently so slow/blocked GitHub star endpoints
+  // do not delay the self-hosted OTA download link.
+  const releasePromise = resolveReleaseInfo(repo, preferOta, result).then((ok) => {
+    releaseDone = true
+    result.loading = false
+    if (ok) fetchedAny = true
+    emit()
+  })
+
+  const starsPromise = resolveRepoStars(repo).then((stars) => {
+    if (stars !== null) {
+      result.stars = stars
+      fetchedAny = true
+      emit()
+    }
+  })
+
+  Promise.all([releasePromise, starsPromise]).finally(() => {
+    inflightMap.delete(key)
+  })
+
+  return () => {
+    active = false
+    entry.listeners.delete(safeListener)
+  }
+}
+
+export function useRepoLatestRelease(repo: string, preferOta = false): GithubReleaseInfo {
   const [info, setInfo] = useState<GithubReleaseInfo>(() => defaultReleaseInfo(repo))
 
   useEffect(() => {
-    let active = true
-    fetchRepoReleaseInfo(repo).then((next) => {
-      if (active) setInfo(next)
-    })
-    return () => {
-      active = false
-    }
-  }, [repo])
+    return subscribeRepoReleaseInfo(repo, preferOta, setInfo)
+  }, [repo, preferOta])
 
   return info
 }
 
 export function useLatestGithubRelease(): GithubReleaseInfo {
-  return useRepoLatestRelease(GITHUB_REPO)
+  return useRepoLatestRelease(GITHUB_REPO, true)
 }
 
 export function useLatestMcpRelease(): GithubReleaseInfo {
-  return useRepoLatestRelease(GITHUB_MCP_REPO)
+  return useRepoLatestRelease(GITHUB_MCP_REPO, false)
 }
