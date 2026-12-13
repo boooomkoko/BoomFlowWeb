@@ -7,6 +7,9 @@ import {
   Bot,
   Cpu,
   Download,
+  Expand,
+  FileDown,
+  LayoutGrid,
   Palette,
   Sparkles,
   Star,
@@ -14,6 +17,13 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { DotPattern } from '@/components/dot-pattern'
 import { GitHubIcon } from '@/components/github-icon'
 import {
@@ -33,9 +43,10 @@ const smoothScrollTo = (targetId: string) => {
 }
 
 type ShowcaseSlide = {
-  id: 'lcsc' | 'tools' | 'themes'
+  id: 'fab' | 'workbenches' | 'lcsc' | 'tools' | 'themes'
   label: string
   shortLabel: string
+  badge?: string
   icon: typeof Cpu
   caption: string
   lightSrc: string
@@ -47,11 +58,40 @@ type ShowcaseSlide = {
 
 const showcaseSlides: ShowcaseSlide[] = [
   {
+    id: 'fab',
+    label: 'Gerber V2 & 制板工艺图',
+    shortLabel: '制板工艺图',
+    badge: 'New',
+    icon: FileDown,
+    caption:
+      '10L HDI 实板直出：自适应工程图框 · 三色实心 Shape 叠层/叠孔图 · 21 组钻孔均衡排布 · 矢量 FAB_DRAWING.pdf',
+    lightSrc: '/showcase/fab-light.png',
+    darkSrc: '/showcase/fab-dark.png',
+    width: 2560,
+    height: 1520,
+    alt: 'BoomFlow v0.3.10 Gerber 一键导出工作台 V2 与 10 层 HDI 实板矢量制板工艺图',
+  },
+  {
+    id: 'workbenches',
+    label: '四大宽屏工程工作台',
+    shortLabel: '工程工作台',
+    badge: 'New',
+    icon: LayoutGrid,
+    caption:
+      '封装库工作台（.dra/.psm 缩略图 + 叠图体检）· 交互位号图 iBOM · PCB 全层对比 · Capture 属性管理 & 真 .xlsx BOM',
+    lightSrc: '/showcase/workbenches-light.png',
+    darkSrc: '/showcase/workbenches-dark.png',
+    width: 2560,
+    height: 1792,
+    alt: 'BoomFlow 四大宽屏工程工作台实机预览：封装库工作台、iBOM、PCB 全层对比、Capture 属性管理与 BOM',
+  },
+  {
     id: 'lcsc',
     label: '立创一键建库 · 四宫格',
     shortLabel: '立创建库',
     icon: Cpu,
-    caption: 'SY8368 宽屏双栏四宫格：实物图 · WebGL 3D 去标 · 通用原理图符号 · 异形 PCB 封装',
+    caption:
+      'SY8368 四宫格预览 · 100 mil 网格严格对齐 · 停产料号召回 · SPB 16.6 3D 绑定与纯 Rust STEP 去标',
     lightSrc: '/showcase/lcsc-light.png',
     darkSrc: '/showcase/lcsc-dark.png',
     width: 2400,
@@ -60,22 +100,24 @@ const showcaseSlides: ShowcaseSlide[] = [
   },
   {
     id: 'tools',
-    label: '四大核心效率工具',
-    shortLabel: '核心工具',
+    label: '高频板级细节工具',
+    shortLabel: '板级工具',
     icon: Wrench,
-    caption: '立创一键建库 · 差分过孔挖空 · PCB 配色复用（6 套主题）· 封装库路径管理实机界面',
+    caption:
+      '差分过孔挖空 · 焊盘四角挖空 · ENV 快捷键热生效 · PCB 配色复用（6 套校准主题）· 封装库路径管理',
     lightSrc: '/showcase/tools-light.png',
     darkSrc: '/showcase/tools-dark.png',
     width: 2560,
     height: 1712,
-    alt: 'BoomFlow 四大核心效率工具实机界面预览',
+    alt: 'BoomFlow 高频板级效率工具实机界面预览',
   },
   {
     id: 'themes',
     label: '多版本隔离 & 6 套主题',
     shortLabel: '主题与多版本',
     icon: Palette,
-    caption: 'SPB 16.6 – 24.1 多版本全局切换 · Lyra 0px 工业直角 / Nova / Maia · Gerber 一键导出',
+    caption:
+      'SPB 16.6 – 24.1 多版本全局隔离 · Lyra 0px 工业直角 / Nova / Maia · 企业透明加密兼容与布局护盾',
     lightSrc: '/showcase/themes-light.png',
     darkSrc: '/showcase/themes-dark.png',
     width: 2400,
@@ -87,7 +129,8 @@ const showcaseSlides: ShowcaseSlide[] = [
 export function HeroSection() {
   const release = useLatestGithubRelease()
   const mcpRelease = useLatestMcpRelease()
-  const [activeSlideId, setActiveSlideId] = useState<ShowcaseSlide['id']>('lcsc')
+  const [activeSlideId, setActiveSlideId] = useState<ShowcaseSlide['id']>('fab')
+  const [zoomOpen, setZoomOpen] = useState(false)
 
   const activeSlide =
     showcaseSlides.find((slide) => slide.id === activeSlideId) || showcaseSlides[0]
@@ -104,7 +147,7 @@ export function HeroSection() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="mx-auto max-w-4xl text-center">
-          {/* Open-Source & 16.6 Announcement Pill */}
+          {/* Open-Source & v0.3.10 Announcement Pill */}
           <div className="mb-6 flex justify-center">
             <a
               href={GITHUB_REPO_URL}
@@ -120,9 +163,9 @@ export function HeroSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
                 </span>
-                <span>MIT 完全开源 · 现已支持 Cadence SPB 16.6 – 24.1</span>
+                <span>MIT 开源 · Gerber 制板工艺图 + 四大宽屏工程工作台</span>
                 {release.tag && (
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-foreground">
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold font-mono text-foreground">
                     {release.tag}
                   </span>
                 )}
@@ -145,7 +188,7 @@ export function HeroSection() {
           {/* Subheading */}
           <p className="mx-auto mb-8 max-w-2xl text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed text-pretty">
             专为 <strong className="font-semibold text-foreground">OrCAD Capture &amp; Allegro PCB Editor（SPB 16.6 – 24.1）</strong>
-            打造的 380px 贴边工作台。内置立创一键建库与 3D 去标、真矢量丝印、差分过孔挖空、PCB 配色复用等 18 款工具，零 Node.js / Python 依赖。
+            打造的窄边栏 ↔ 宽屏双态桌面工作台。内置 Gerber V2 与大厂级制板工艺图、封装库工作台、iBOM、PCB 全层对比与立创一键建库等 21 款工具，零 Node.js / Python 依赖。
           </p>
 
           {/* CTA Buttons */}
@@ -191,11 +234,11 @@ export function HeroSection() {
             <span className="text-border">•</span>
             <span className="font-medium text-foreground/90">Cadence SPB 16.6 – 24.1</span>
             <span className="text-border">•</span>
-            <span>18 款内置工具</span>
+            <span className="font-medium text-foreground/90">21 款内置工具</span>
             <span className="text-border">•</span>
             <span>零 Node.js / Python 依赖</span>
             <span className="text-border">•</span>
-            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '安装包约 8.9 MB'}</span>
+            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '国内 OTA 高速直链'}</span>
           </div>
 
           {/* Above-the-fold MCP Ecosystem Spotlight Bar */}
@@ -227,7 +270,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Interactive Real-UI Showcase Stage */}
+        {/* Interactive Real-UI Showcase Stage (5 Slides + Click-to-Zoom Lightbox) */}
         <div className="mx-auto mt-10 sm:mt-14 max-w-5xl">
           {/* Switcher Pills */}
           <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
@@ -239,15 +282,26 @@ export function HeroSection() {
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveSlideId(slide.id)}
-                  className={`cursor-pointer inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
+                  className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'border-primary/50 bg-primary text-primary-foreground shadow-sm'
                       : 'border-border/80 bg-background/80 text-muted-foreground hover:border-foreground/30 hover:text-foreground'
                   }`}
                 >
                   <Icon className="size-3.5 shrink-0" />
-                  <span className="hidden sm:inline">{slide.label}</span>
-                  <span className="sm:hidden">{slide.shortLabel}</span>
+                  <span className="hidden md:inline">{slide.label}</span>
+                  <span className="md:hidden">{slide.shortLabel}</span>
+                  {slide.badge && (
+                    <span
+                      className={`rounded-full px-1.5 py-0 text-[10px] font-mono font-semibold leading-4 ${
+                        isActive
+                          ? 'bg-primary-foreground/20 text-primary-foreground'
+                          : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400'
+                      }`}
+                    >
+                      {slide.badge}
+                    </span>
+                  )}
                 </button>
               )
             })}
@@ -258,7 +312,12 @@ export function HeroSection() {
             <div className="pointer-events-none absolute -inset-x-6 -top-8 bottom-8 bg-gradient-to-b from-primary/20 via-primary/10 to-transparent rounded-full blur-3xl opacity-70" />
 
             <div className="relative rounded-2xl border border-border/80 bg-muted/40 p-2 sm:p-3 shadow-2xl shadow-foreground/10 backdrop-blur-sm">
-              <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                aria-label={`放大查看 ${activeSlide.label}`}
+                className="relative block w-full text-left overflow-hidden rounded-xl border border-border/60 bg-card cursor-zoom-in"
+              >
                 {showcaseSlides.map((slide) => {
                   const isActive = slide.id === activeSlide.id
                   return (
@@ -273,7 +332,7 @@ export function HeroSection() {
                         width={slide.width}
                         height={slide.height}
                         className="w-full h-auto block dark:hidden"
-                        priority={slide.id === 'lcsc'}
+                        priority={slide.id === 'fab'}
                       />
                       <Image
                         src={slide.darkSrc}
@@ -281,12 +340,16 @@ export function HeroSection() {
                         width={slide.width}
                         height={slide.height}
                         className="w-full h-auto hidden dark:block"
-                        priority={slide.id === 'lcsc'}
+                        priority={slide.id === 'fab'}
                       />
                     </div>
                   )
                 })}
-              </div>
+                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/85 px-3 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur-md opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <Expand className="size-3.5" />
+                  <span>点击放大查看原图</span>
+                </span>
+              </button>
 
               {/* Caption Strip */}
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-0.5 text-xs text-muted-foreground">
@@ -299,6 +362,34 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+
+      {/* Hero Full-Resolution Lightbox */}
+      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+        <DialogContent className="sm:max-w-6xl w-[calc(100%-1.5rem)] p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-base sm:text-lg pr-8">{activeSlide.label}</DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm">
+              {activeSlide.caption}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <Image
+              src={activeSlide.lightSrc}
+              alt={`${activeSlide.alt}（亮色原图）`}
+              width={activeSlide.width}
+              height={activeSlide.height}
+              className="block w-full h-auto dark:hidden"
+            />
+            <Image
+              src={activeSlide.darkSrc}
+              alt={`${activeSlide.alt}（暗色原图）`}
+              width={activeSlide.width}
+              height={activeSlide.height}
+              className="hidden w-full h-auto dark:block"
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }

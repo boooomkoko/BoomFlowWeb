@@ -14,25 +14,25 @@ const stats = [
     icon: Layers,
     value: '16.6 – 24.1',
     label: '全系列 SPB 兼容',
-    description: '支持 32 位 16.6 (Tcl 8.4) 与 64 位 17.2+ 多版本隔离',
+    description: '32 位 16.6 (Tcl 8.4 + step pkg map) 至 24.1 多版本隔离',
   },
   {
     icon: Package,
-    value: '18 款',
+    value: '21 款',
     label: '内置 EDA 效率工具',
-    description: 'Capture 5 款 + Allegro 14 款，覆盖建库到发板',
+    description: 'Capture 5 款 + Allegro 17 款，覆盖建库、体检、对比到发板',
   },
   {
     icon: Cpu,
     value: '0 依赖',
     label: '纯 Go 原生桥接',
-    description: '免装 Node.js / Python，本地 HMAC 双向鉴权',
+    description: '免装 Node.js / Python，HMAC 鉴权 + 双端实时事件流',
   },
   {
     icon: Code2,
     value: 'MIT 开源',
-    label: '全明文 · 永久免费',
-    description: 'SKILL / Tcl 无加密交付，支持签名 OTA 与私有部署',
+    label: '双源 OTA · 永久免费',
+    description: '国内主源高速直连 + GitHub 自动回退，全明文无加密交付',
   },
 ]
 

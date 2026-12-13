@@ -23,25 +23,25 @@ const values = [
     icon: Layers,
     title: 'SPB 16.6 – 24.1 多版本隔离',
     description:
-      '自动探测 SPB_16.6 / OrCAD_16.6 至 24.1 全部版本；按 PE 位数自动配对 32/64 位 Tcl 与动态适配 olb.xsd，彻底告别 0xC000007B。',
+      '自动探测 SPB_16.6 至 24.1 全部版本；隔离跨版本 PATH / pcbenv / License 缓存与 ads_sdart 污染，为 16.6 自动补齐 step pkg map 3D 绑定。',
   },
   {
     icon: ShieldAlert,
     title: '企业加密兼容 & 布局护盾',
     description:
-      '立创导出内置「透明加密环境兼容模式」告别 DLP 拦截崩溃；AllegroUiStateGuard 注册表护盾确保批处理绝不冲掉停靠面板。',
+      '立创建库、封装库工作台与 iBOM / PCB Diff 全线内置透明加密环境兼容模式；AllegroUiStateGuard 注册表护盾确保批处理绝不冲掉停靠面板。',
   },
   {
     icon: Plug,
-    title: '零依赖纯 Go 原生通信',
+    title: '零依赖 Go 桥接 & 实时事件流',
     description:
-      '内置单文件 Go 桥接服务端，免装 Node.js / Python；支持 Allegro 多实例端口池自动发现与 127.0.0.1 + HMAC-SHA256 双向鉴权。',
+      '单文件纯 Go 桥接免装 Node.js / Python；支持 Allegro 多实例端口池、127.0.0.1 + HMAC-SHA256 双向鉴权、双端 EventHub 推送与启动看门狗。',
   },
   {
     icon: ShieldCheck,
-    title: '全明文开源 · 支持私有 OTA',
+    title: '全明文开源 · 双源高速 OTA',
     description:
-      '前端、Rust、Go 与全部 SKILL / Tcl 脚本完全明文开源无加密壳；默认走 GitHub Releases 签名自动更新，也保留完整自托管 OTA 后端。',
+      '前端、Rust、Go 与全部 SKILL / Tcl 脚本完全明文开源；国内主源高速 OTA + GitHub 自动回退 + SHA-256 缓存复用，并保留内网私有化控制台。',
   },
 ]
 
@@ -58,7 +58,7 @@ export function AboutSection() {
             不止能用，更经得起真实企业工程环境考验
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            告别零散难维护的 SKILL / Tcl 命令行脚本、3D 模型印 Logo、多版本 DLL 冲突与加密机崩溃，用现代 380px 贴边工作台把精力还给真正有价值的电路与布局设计。
+            告别手动拼贴 10 层 HDI 制板工艺图、肉眼比对 PCB 改版差异、封装库无缩略图难体检、多版本 DLL 冲突与加密机崩溃，用窄边栏 ↔ 宽屏双态桌面工作台把精力还给电路与布局设计。
           </p>
         </div>
 

@@ -27,7 +27,7 @@ import { GITHUB_REPO_URL, useLatestGithubRelease } from '@/lib/github-release'
 const navigationItems = [
   { name: '首页', href: '#hero' },
   { name: '核心亮点', href: '#features' },
-  { name: '全部工具', href: '#toolbox' },
+  { name: '21 款工具', href: '#toolbox' },
   { name: 'MCP 生态', href: '#mcp' },
   { name: '下载', href: '#pricing' },
   { name: '常见问题', href: '#faq' },

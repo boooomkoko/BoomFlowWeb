@@ -30,9 +30,9 @@ export function CTASection() {
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
                 <span>SPB 16.6 – 24.1 全支持</span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
-                <span>免装 Node.js / Python</span>
+                <span>21 款内置工具</span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
-                <span>Tauri v2 原生驱动</span>
+                <span>免装 Node.js / Python</span>
               </div>
             </div>
 
@@ -49,7 +49,7 @@ export function CTASection() {
               </h2>
 
               <p className="text-muted-foreground mx-auto max-w-2xl text-base sm:text-lg text-balance leading-relaxed">
-                一键安装，自动识别本机 Cadence SPB 16.6 – 24.1 路径并配置桥接；支持通过 GitHub Releases 自动签名更新，始终保持最新版本。
+                一键安装，自动识别本机 Cadence SPB 16.6 – 24.1 路径并配置桥接；支持国内主源高速 OTA 与 GitHub Releases 自动回退，内置大厂级制板工艺图与四大宽屏工作台。
               </p>
             </div>
 
@@ -87,11 +87,11 @@ export function CTASection() {
             <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm pt-2">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-500" />
-                <span>GitHub Releases 签名 OTA 更新</span>
+                <span>国内高速 OTA + GitHub 自动回退</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-blue-500" />
-                <span>纯本地通信 · 默认零遥测</span>
+                <span>纯本地 127.0.0.1 + HMAC 鉴权</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-violet-500" />

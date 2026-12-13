@@ -27,11 +27,11 @@ import {
 } from '@/lib/github-release'
 
 const compatibilityItems = [
-  'Cadence SPB 16.6 – 24.1（含 Allegro 16.6 与 OrCAD Capture 16.6 32 位 / Tcl 8.4）',
-  'SPB 多版本自动发现与严格 PATH 隔离（16.6 / 17.2 / 17.4 / 22.1 / 23.1 / 24.1）',
-  'Windows 10 / 11（64 位），内置企业透明加密兼容模式与注册表布局护盾',
-  '内置纯 Go 原生桥接，终端免装 Node.js / Python',
-  '全部 SKILL / Tcl 明文开源，内置 GitHub Releases 签名 OTA 自动更新',
+  '内置 21 款效率工具（Capture 5 款 + Allegro 17 款），含 Gerber V2 制板工艺图与四大宽屏工作台',
+  'Cadence SPB 16.6 – 24.1 全支持（含 16.6 32 位 / Tcl 8.4 / step pkg map 与多版本隔离）',
+  'Windows 10 / 11（64 位），全线内置企业透明加密兼容模式与注册表布局护盾',
+  '内置纯 Go 原生桥接与实时事件流，终端免装 Node.js / Python',
+  '全部 SKILL / Tcl 明文开源，国内主源高速 OTA + GitHub 自动回退与 SHA-256 缓存复用',
 ]
 
 export function PricingSection() {
@@ -90,7 +90,7 @@ export function PricingSection() {
                     <p className="text-muted-foreground text-sm mt-1">
                       {[
                         'NSIS 一键安装包 (x64)',
-                        release.fileSizeText || '约 8.9 MB',
+                        release.fileSizeText || '轻量化安装包',
                         release.publishedDate ? `发布于 ${release.publishedDate}` : '',
                         release.isDirectDownload
                           ? release.source === 'ota'
