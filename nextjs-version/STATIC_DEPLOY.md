@@ -34,8 +34,8 @@ out/
 
 - 不需要在服务器上运行 Node.js、pnpm 或 Docker。
 - `/landing/` 和 `/home/` 是静态兼容跳转页，会在浏览器端跳转。
-- 主程序下载按钮默认优先请求自建 OTA 服务器（`https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64`），并拼接 `https://ota.flow.boooom.cn/ota/stable/windows/x86_64/<filename>` 直链；若 OTA 接口超时（6 秒）、不可达、缺少 CORS 响应头或未包含 Windows 安装包，会自动降级到 GitHub Releases（`boooomkoko/BoomFlow`，依次尝试 `api.github.com`、`ungh.cc`，最终兜底跳转 `https://github.com/boooomkoko/BoomFlow/releases/latest`）。
-- 下载卡片下方同时保留「GitHub 备选下载」入口；`boomflow-cadence-mcp` 姐妹项目保持从 GitHub Releases 读取。
+- 首页 Hero、下载专区与底部 CTA 同时展示三个下载按钮：**国内服务器下载**（自建 OTA `https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64` 直连安装包，超时 6 秒或不可达时自动降级到 GitHub）、**GitHub 下载**（GitHub Releases 安装包直链）与**便携版下载**（GitHub Releases `*-portable.zip` 免安装便携版直链，未命中时跳转对应 Release 页面）；数据层并行拉取自建 OTA 与 GitHub Releases（依次尝试 `api.github.com`、`ungh.cc`），互不阻塞。
+- `boomflow-cadence-mcp` 姐妹项目保持从 GitHub Releases 读取。
 - 可用以下命令确认 OTA 公开接口已正确返回 `Access-Control-Allow-Origin`：
 
 ```bash

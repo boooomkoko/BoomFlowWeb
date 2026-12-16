@@ -102,9 +102,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     value: 'item-6',
-    question: '如何更新 BoomFlow？支持企业内网私有部署更新吗？',
+    question: '如何更新 BoomFlow？安装版与便携版有什么区别？',
     answer:
-      '客户端内置 Tauri v2 官方签名更新器，默认优先通过国内主源（ota.flow.boooom.cn）高速检测与下载，异常时自动回退至 GitHub Releases，并支持跨重启本地安装包 SHA-256 缓存复用与 minisign 公钥校验。仓库还完整保留了 Backend/ 单二进制 Go OTA 服务端与内嵌 Web 管理控制台（支持 Docker / 1Panel 部署），企业团队可轻松切换至内网私服。',
+      '安装版与便携版内置相同的双源检查更新（优先国内主源 ota.flow.boooom.cn，异常自动回退 GitHub Releases）：安装版支持应用内自动下载、SHA-256 缓存复用、minisign 公钥校验与一键重启升级；免安装便携版将配置、缓存与 WebView2 数据保存在同级 data/ 目录，检测到新版本后自动跳转 GitHub Releases 手动下载最新便携版 ZIP 解压覆盖即可升级（自建 OTA 服务器仅托管安装版）。仓库同时完整保留了 Backend/ Go OTA 服务端，支持企业内网私有部署。',
   },
   {
     value: 'item-7',

@@ -28,6 +28,7 @@ const OTA_RELEASE_CHANNEL = 'stable'
 const OTA_RELEASE_PLATFORM = 'windows'
 const OTA_RELEASE_ARCH = 'x86_64'
 const OTA_FETCH_TIMEOUT_MS = 6000
+const GITHUB_FETCH_TIMEOUT_MS = 8000
 
 export function buildOtaLatestReleaseUrl(): string {
   const params = new URLSearchParams({
@@ -55,6 +56,20 @@ export type GithubReleaseInfo = {
   stars: number | null
   source: ReleaseDownloadSource
   isDirectDownload: boolean
+  /** China self-hosted OTA installer URL (falls back to downloadUrl when OTA is unreachable) */
+  otaDownloadUrl: string
+  otaFileName: string
+  isOtaDirectDownload: boolean
+  /** GitHub Releases Windows installer URL (falls back to releaseUrl when direct asset is unavailable) */
+  githubDownloadUrl: string
+  githubFileName: string
+  githubFileSizeText: string
+  isGithubDirectDownload: boolean
+  /** GitHub Releases portable ZIP URL (falls back to releaseUrl when portable asset is not yet published) */
+  portableDownloadUrl: string
+  portableFileName: string
+  portableFileSizeText: string
+  isPortableDirectDownload: boolean
   loading: boolean
 }
 
@@ -68,6 +83,16 @@ type NormalizedAsset = {
   name: string
   size?: number
   downloadUrl: string
+}
+
+type ResolvedSourceRelease = {
+  tag: string
+  version: string
+  releaseUrl: string
+  publishedDate: string
+  installer?: NormalizedAsset
+  portable?: NormalizedAsset
+  binary?: NormalizedAsset
 }
 
 type GithubReleaseApiAsset = {
@@ -122,6 +147,17 @@ function defaultReleaseInfo(repo: string): GithubReleaseInfo {
     stars: null,
     source: 'github',
     isDirectDownload: false,
+    otaDownloadUrl: latestUrl,
+    otaFileName: '',
+    isOtaDirectDownload: false,
+    githubDownloadUrl: latestUrl,
+    githubFileName: '',
+    githubFileSizeText: '',
+    isGithubDirectDownload: false,
+    portableDownloadUrl: latestUrl,
+    portableFileName: '',
+    portableFileSizeText: '',
+    isPortableDirectDownload: false,
     loading: true,
   }
 }
@@ -153,18 +189,60 @@ function fileNameFromUrl(url?: string): string {
   }
 }
 
-function pickWindowsBinary(assets?: NormalizedAsset[]): NormalizedAsset | undefined {
+function normalizeTag(raw?: string): { tag: string; version: string } {
+  const clean = String(raw || '').trim()
+  if (!clean) return { tag: '', version: '' }
+  const version = clean.replace(/^v/i, '')
+  const tag = /^v/i.test(clean) ? clean : `v${version}`
+  return { tag, version }
+}
+
+function compareSemverCore(left: string, right: string): number {
+  const parse = (raw: string) => {
+    const core = raw.trim().replace(/^v/i, '').split('+')[0] || ''
+    const [numPart, prePart] = core.split('-', 2)
+    const nums = numPart.split('.').map((seg) => Number.parseInt(seg, 10) || 0)
+    return { nums, pre: prePart || '' }
+  }
+  const l = parse(left)
+  const r = parse(right)
+  const maxLen = Math.max(l.nums.length, r.nums.length)
+  for (let i = 0; i < maxLen; i += 1) {
+    const diff = (l.nums[i] || 0) - (r.nums[i] || 0)
+    if (diff !== 0) return diff
+  }
+  if (!l.pre && r.pre) return 1
+  if (l.pre && !r.pre) return -1
+  return l.pre.localeCompare(r.pre)
+}
+
+function pickWindowsInstaller(assets?: NormalizedAsset[]): NormalizedAsset | undefined {
   if (!assets || assets.length === 0) return undefined
   return (
     assets.find((a) => /-setup\.exe$/i.test(a.name)) ||
     assets.find((a) => /\.exe$/i.test(a.name)) ||
-    assets.find((a) => /\.zip$/i.test(a.name)) ||
     assets.find((a) => /\.msi$/i.test(a.name))
   )
 }
 
+function pickWindowsPortable(assets?: NormalizedAsset[]): NormalizedAsset | undefined {
+  if (!assets || assets.length === 0) return undefined
+  return (
+    assets.find((a) => /-portable\.zip$/i.test(a.name)) ||
+    assets.find((a) => /portable.*\.zip$/i.test(a.name))
+  )
+}
+
+function pickWindowsBinary(assets?: NormalizedAsset[]): NormalizedAsset | undefined {
+  if (!assets || assets.length === 0) return undefined
+  return (
+    pickWindowsInstaller(assets) ||
+    assets.find((a) => /\.zip$/i.test(a.name))
+  )
+}
+
 function cacheKey(repo: string, preferOta: boolean): string {
-  return `boomflow_gh_release_v4_${preferOta ? 'ota' : 'gh'}_${repo}`
+  return `boomflow_gh_release_v5_${preferOta ? 'ota' : 'gh'}_${repo}`
 }
 
 function readCachedRelease(repo: string, preferOta: boolean): GithubReleaseInfo | null {
@@ -173,7 +251,9 @@ function readCachedRelease(repo: string, preferOta: boolean): GithubReleaseInfo 
     if (!raw) return null
     const parsed = JSON.parse(raw) as { expiresAt: number; data: GithubReleaseInfo }
     if (Date.now() > parsed.expiresAt) return null
+    const fallback = defaultReleaseInfo(repo)
     return {
+      ...fallback,
       ...parsed.data,
       source: parsed.data.source === 'ota' ? 'ota' : 'github',
       loading: false,
@@ -194,49 +274,62 @@ function writeCachedRelease(repo: string, preferOta: boolean, data: GithubReleas
   }
 }
 
-function applyReleaseFields(
-  target: GithubReleaseInfo,
-  repo: string,
-  tag: string,
-  releaseUrl: string,
-  publishedIso: string | undefined,
-  assets: NormalizedAsset[]
-): boolean {
-  let updated = false
-  const cleanTag = tag.trim()
-  if (cleanTag) {
-    target.tag = cleanTag
-    target.version = cleanTag.replace(/^v/i, '')
-    target.releaseUrl = releaseUrl || `https://github.com/${repo}/releases/tag/${cleanTag}`
-    updated = true
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null
+  try {
+    return await fetch(url, {
+      ...init,
+      signal: controller?.signal,
+    })
+  } finally {
+    if (timer !== null) clearTimeout(timer)
   }
-  const formattedDate = formatDate(publishedIso)
-  if (formattedDate) {
-    target.publishedDate = formattedDate
-  }
-  const asset = pickWindowsBinary(assets)
-  if (asset?.downloadUrl) {
-    target.downloadUrl = asset.downloadUrl
-    target.fileName = asset.name
-    target.fileSizeText = formatFileSize(asset.size)
-    target.isDirectDownload = true
-    updated = true
-  }
-  return updated
 }
 
-async function fetchReleaseFromUngh(
+function buildSourceRelease(
   repo: string,
-  target: GithubReleaseInfo
-): Promise<boolean> {
+  rawTag: string | undefined,
+  explicitReleaseUrl: string | undefined,
+  publishedIso: string | undefined,
+  assets: NormalizedAsset[]
+): ResolvedSourceRelease | null {
+  const { tag, version } = normalizeTag(rawTag)
+  const installer = pickWindowsInstaller(assets)
+  const portable = pickWindowsPortable(assets)
+  const binary = pickWindowsBinary(assets)
+  if (!tag && !binary && !portable) {
+    return null
+  }
+  const releaseUrl =
+    explicitReleaseUrl?.trim() ||
+    (tag ? `https://github.com/${repo}/releases/tag/${tag}` : `https://github.com/${repo}/releases/latest`)
+  return {
+    tag,
+    version,
+    releaseUrl,
+    publishedDate: formatDate(publishedIso),
+    installer,
+    portable,
+    binary,
+  }
+}
+
+async function fetchReleaseFromUngh(repo: string): Promise<ResolvedSourceRelease | null> {
   try {
-    const res = await fetch(`https://ungh.cc/repos/${repo}/releases/latest`, {
-      headers: { Accept: 'application/json' },
-    })
-    if (!res.ok) return false
+    const res = await fetchWithTimeout(
+      `https://ungh.cc/repos/${repo}/releases/latest`,
+      { headers: { Accept: 'application/json' } },
+      GITHUB_FETCH_TIMEOUT_MS
+    )
+    if (!res.ok) return null
     const data = (await res.json()) as UnghReleaseApiResponse
     const rel = data.release
-    if (!rel) return false
+    if (!rel) return null
     const assets: NormalizedAsset[] = (rel.assets || [])
       .filter((a): a is UnghAsset & { downloadUrl: string } => Boolean(a.downloadUrl))
       .map((a) => ({
@@ -244,17 +337,19 @@ async function fetchReleaseFromUngh(
         size: a.size,
         downloadUrl: a.downloadUrl,
       }))
-    return applyReleaseFields(target, repo, rel.tag || '', '', rel.publishedAt, assets)
+    return buildSourceRelease(repo, rel.tag, '', rel.publishedAt, assets)
   } catch {
-    return false
+    return null
   }
 }
 
 async function fetchRepoStarsFromUngh(repo: string): Promise<number | null> {
   try {
-    const res = await fetch(`https://ungh.cc/repos/${repo}`, {
-      headers: { Accept: 'application/json' },
-    })
+    const res = await fetchWithTimeout(
+      `https://ungh.cc/repos/${repo}`,
+      { headers: { Accept: 'application/json' } },
+      GITHUB_FETCH_TIMEOUT_MS
+    )
     if (!res.ok) return null
     const data = (await res.json()) as UnghRepoApiResponse
     return typeof data.repo?.stars === 'number' ? data.repo.stars : null
@@ -263,15 +358,14 @@ async function fetchRepoStarsFromUngh(repo: string): Promise<number | null> {
   }
 }
 
-async function fetchReleaseFromGithubApi(
-  repo: string,
-  target: GithubReleaseInfo
-): Promise<boolean> {
+async function fetchReleaseFromGithubApi(repo: string): Promise<ResolvedSourceRelease | null> {
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-    if (!res.ok) return false
+    const res = await fetchWithTimeout(
+      `https://api.github.com/repos/${repo}/releases/latest`,
+      { headers: { Accept: 'application/vnd.github+json' } },
+      GITHUB_FETCH_TIMEOUT_MS
+    )
+    if (!res.ok) return null
     const data = (await res.json()) as GithubReleaseApiResponse
     const assets: NormalizedAsset[] = (data.assets || [])
       .filter(
@@ -283,24 +377,19 @@ async function fetchReleaseFromGithubApi(
         size: a.size,
         downloadUrl: a.browser_download_url,
       }))
-    return applyReleaseFields(
-      target,
-      repo,
-      data.tag_name || '',
-      data.html_url || '',
-      data.published_at,
-      assets
-    )
+    return buildSourceRelease(repo, data.tag_name, data.html_url, data.published_at, assets)
   } catch {
-    return false
+    return null
   }
 }
 
 async function fetchRepoStarsFromGithubApi(repo: string): Promise<number | null> {
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
+    const res = await fetchWithTimeout(
+      `https://api.github.com/repos/${repo}`,
+      { headers: { Accept: 'application/vnd.github+json' } },
+      GITHUB_FETCH_TIMEOUT_MS
+    )
     if (!res.ok) return null
     const data = (await res.json()) as GithubRepoApiResponse
     return typeof data.stargazers_count === 'number' ? data.stargazers_count : null
@@ -309,20 +398,14 @@ async function fetchRepoStarsFromGithubApi(repo: string): Promise<number | null>
   }
 }
 
-async function fetchReleaseFromOta(
-  repo: string,
-  target: GithubReleaseInfo
-): Promise<boolean> {
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
-  const timer = controller
-    ? setTimeout(() => controller.abort(), OTA_FETCH_TIMEOUT_MS)
-    : null
+async function fetchReleaseFromOta(repo: string): Promise<ResolvedSourceRelease | null> {
   try {
-    const res = await fetch(buildOtaLatestReleaseUrl(), {
-      headers: { Accept: 'application/json' },
-      signal: controller?.signal,
-    })
-    if (!res.ok) return false
+    const res = await fetchWithTimeout(
+      buildOtaLatestReleaseUrl(),
+      { headers: { Accept: 'application/json' } },
+      OTA_FETCH_TIMEOUT_MS
+    )
+    if (!res.ok) return null
     const data = (await res.json()) as OtaLatestReleaseResponse
     const assets: NormalizedAsset[] = (data.files || [])
       .filter((file): file is string => typeof file === 'string' && file.trim().length > 0)
@@ -333,19 +416,102 @@ async function fetchReleaseFromOta(
           downloadUrl: buildOtaArtifactUrl(trimmed),
         }
       })
-    const asset = pickWindowsBinary(assets)
-    if (!asset?.downloadUrl) return false
-    const rawVersion = data.version?.trim() || ''
-    const tag = rawVersion ? (/^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`) : ''
-    const updated = applyReleaseFields(target, repo, tag, '', data.publishedAt, [asset])
-    if (updated) {
-      target.source = 'ota'
-    }
-    return updated
+    const installer = pickWindowsBinary(assets)
+    if (!installer?.downloadUrl) return null
+    return buildSourceRelease(repo, data.version, '', data.publishedAt, [installer])
   } catch {
-    return false
-  } finally {
-    if (timer !== null) clearTimeout(timer)
+    return null
+  }
+}
+
+async function resolveGithubRelease(repo: string): Promise<ResolvedSourceRelease | null> {
+  // api.github.com first to avoid ungh.cc CDN lag, ungh.cc when rate-limited or unreachable.
+  const fromApi = await fetchReleaseFromGithubApi(repo)
+  if (fromApi) return fromApi
+  return fetchReleaseFromUngh(repo)
+}
+
+function mergeResolvedReleases(
+  repo: string,
+  otaRelease: ResolvedSourceRelease | null,
+  githubRelease: ResolvedSourceRelease | null,
+  stars: number | null,
+  loading: boolean
+): GithubReleaseInfo {
+  const base = defaultReleaseInfo(repo)
+  const latestUrl = `https://github.com/${repo}/releases/latest`
+
+  let primaryMeta: ResolvedSourceRelease | null = null
+  if (otaRelease && githubRelease) {
+    if (
+      githubRelease.version &&
+      otaRelease.version &&
+      compareSemverCore(githubRelease.version, otaRelease.version) > 0
+    ) {
+      primaryMeta = githubRelease
+    } else {
+      primaryMeta = otaRelease
+    }
+  } else {
+    primaryMeta = otaRelease || githubRelease
+  }
+
+  const tag = primaryMeta?.tag || ''
+  const version = primaryMeta?.version || ''
+  const releaseUrl =
+    githubRelease?.releaseUrl ||
+    otaRelease?.releaseUrl ||
+    (tag ? `https://github.com/${repo}/releases/tag/${tag}` : latestUrl)
+  const publishedDate = primaryMeta?.publishedDate || githubRelease?.publishedDate || otaRelease?.publishedDate || ''
+
+  const ghBinary = githubRelease?.installer || githubRelease?.binary
+  const ghPortable = githubRelease?.portable
+  const otaBinary = otaRelease?.installer || otaRelease?.binary
+
+  const githubDownloadUrl = ghBinary?.downloadUrl || releaseUrl
+  const githubFileName = ghBinary?.name || ''
+  const githubFileSizeText = formatFileSize(ghBinary?.size)
+  const isGithubDirectDownload = Boolean(ghBinary?.downloadUrl)
+
+  const portableDownloadUrl = ghPortable?.downloadUrl || releaseUrl
+  const portableFileName = ghPortable?.name || ''
+  const portableFileSizeText = formatFileSize(ghPortable?.size)
+  const isPortableDirectDownload = Boolean(ghPortable?.downloadUrl)
+
+  const isOtaDirectDownload = Boolean(otaBinary?.downloadUrl)
+  const otaDownloadUrl = otaBinary?.downloadUrl || githubDownloadUrl
+  const otaFileName = otaBinary?.name || ''
+
+  const source: ReleaseDownloadSource = isOtaDirectDownload ? 'ota' : 'github'
+  const downloadUrl = isOtaDirectDownload ? otaDownloadUrl : githubDownloadUrl
+  const isDirectDownload = isOtaDirectDownload || isGithubDirectDownload
+  const fileName = (isOtaDirectDownload ? otaFileName : githubFileName) || githubFileName || otaFileName
+  const fileSizeText = githubFileSizeText || formatFileSize(otaBinary?.size)
+
+  return {
+    ...base,
+    version,
+    tag,
+    downloadUrl,
+    releaseUrl,
+    fileName,
+    fileSizeText,
+    publishedDate,
+    stars,
+    source,
+    isDirectDownload,
+    otaDownloadUrl,
+    otaFileName,
+    isOtaDirectDownload,
+    githubDownloadUrl,
+    githubFileName,
+    githubFileSizeText,
+    isGithubDirectDownload,
+    portableDownloadUrl,
+    portableFileName,
+    portableFileSizeText,
+    isPortableDirectDownload,
+    loading,
   }
 }
 
@@ -361,22 +527,6 @@ const inflightMap = new Map<string, InflightEntry>()
 
 function requestKey(repo: string, preferOta: boolean): string {
   return `${preferOta ? 'ota' : 'gh'}:${repo}`
-}
-
-async function resolveReleaseInfo(
-  repo: string,
-  preferOta: boolean,
-  target: GithubReleaseInfo
-): Promise<boolean> {
-  if (preferOta && (await fetchReleaseFromOta(repo, target))) {
-    return true
-  }
-  // GitHub fallback (or primary when OTA is disabled):
-  // api.github.com first to avoid ungh.cc CDN lag, ungh.cc when rate-limited or unreachable.
-  if (await fetchReleaseFromGithubApi(repo, target)) {
-    return true
-  }
-  return fetchReleaseFromUngh(repo, target)
 }
 
 async function resolveRepoStars(repo: string): Promise<number | null> {
@@ -420,45 +570,76 @@ function subscribeRepoReleaseInfo(
     }
   }
 
-  const result = defaultReleaseInfo(repo)
+  let otaRelease: ResolvedSourceRelease | null = null
+  let githubRelease: ResolvedSourceRelease | null = null
+  let stars: number | null = null
+  let otaDone = !preferOta
+  let githubDone = false
+  let fetchedAny = false
+
+  const initial = defaultReleaseInfo(repo)
   const entry: InflightEntry = {
-    latest: result,
+    latest: initial,
     hasUpdate: false,
     listeners: new Set([safeListener]),
   }
   inflightMap.set(key, entry)
 
-  let releaseDone = false
-  let fetchedAny = false
-
   const emit = () => {
-    const snapshot: GithubReleaseInfo = { ...result }
+    const allReleasesDone = otaDone && githubDone
+    const hasPrimaryReady = Boolean(otaRelease || githubRelease) || allReleasesDone
+    const snapshot = mergeResolvedReleases(
+      repo,
+      otaRelease,
+      githubRelease,
+      stars,
+      !hasPrimaryReady
+    )
     entry.latest = snapshot
     entry.hasUpdate = true
-    if (releaseDone && fetchedAny && typeof window !== 'undefined') {
+    if (allReleasesDone && fetchedAny && typeof window !== 'undefined') {
       writeCachedRelease(repo, preferOta, snapshot)
     }
     entry.listeners.forEach((fn) => fn(snapshot))
   }
 
-  // Emit release and star updates independently so slow/blocked GitHub star endpoints
-  // do not delay the self-hosted OTA download link.
-  const releasePromise = resolveReleaseInfo(repo, preferOta, result).then((ok) => {
-    releaseDone = true
-    result.loading = false
-    if (ok) fetchedAny = true
-    emit()
-  })
+  const tasks: Promise<unknown>[] = []
 
-  const starsPromise = resolveRepoStars(repo).then((stars) => {
-    if (stars !== null) {
-      result.stars = stars
-      fetchedAny = true
+  if (preferOta) {
+    tasks.push(
+      fetchReleaseFromOta(repo).then((res) => {
+        otaDone = true
+        if (res) {
+          otaRelease = res
+          fetchedAny = true
+        }
+        emit()
+      })
+    )
+  }
+
+  tasks.push(
+    resolveGithubRelease(repo).then((res) => {
+      githubDone = true
+      if (res) {
+        githubRelease = res
+        fetchedAny = true
+      }
       emit()
-    }
-  })
+    })
+  )
 
-  Promise.all([releasePromise, starsPromise]).finally(() => {
+  tasks.push(
+    resolveRepoStars(repo).then((count) => {
+      if (count !== null) {
+        stars = count
+        fetchedAny = true
+        emit()
+      }
+    })
+  )
+
+  Promise.all(tasks).finally(() => {
     inflightMap.delete(key)
   })
 

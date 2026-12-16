@@ -1,10 +1,10 @@
 "use client"
 
-import { Download, Star, Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Star, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { GitHubIcon } from '@/components/github-icon'
+import { DownloadButtons } from './download-buttons'
 import { GITHUB_REPO_URL, useLatestGithubRelease } from '@/lib/github-release'
 
 export function CTASection() {
@@ -53,34 +53,21 @@ export function CTASection() {
               </p>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col justify-center gap-3.5 sm:flex-row sm:gap-4 pt-2">
-              <Button
-                size="lg"
-                className="cursor-pointer h-12 px-8 text-base font-medium gap-2 shadow-md shadow-primary/15"
-                asChild
-              >
+            {/* CTA Buttons (3 Download Channels + GitHub Star Link) */}
+            <div className="space-y-4 pt-2">
+              <DownloadButtons release={release} layout="row" />
+              <div className="flex justify-center">
                 <a
-                  href={release.downloadUrl}
-                  target={release.isDirectDownload ? undefined : '_blank'}
-                  rel={release.isDirectDownload ? undefined : 'noopener noreferrer'}
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  <Download className="size-4" />
-                  <span>{release.tag ? `下载最新版 ${release.tag}` : '立即免费下载'}</span>
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="cursor-pointer h-12 px-8 text-base font-medium gap-2 bg-background/80"
-                asChild
-              >
-                <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
                   <GitHubIcon className="size-4" />
-                  <span>在 GitHub 点个 Star</span>
+                  <span>在 GitHub 开源仓库点个 Star</span>
                   <Star className="size-3.5 text-amber-500 fill-amber-500" />
                 </a>
-              </Button>
+              </div>
             </div>
 
             {/* Trust Indicators */}

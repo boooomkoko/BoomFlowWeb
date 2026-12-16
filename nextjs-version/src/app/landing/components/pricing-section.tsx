@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import {
-  Download,
   Check,
   Copy,
   Monitor,
@@ -16,9 +15,9 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { GitHubIcon } from '@/components/github-icon'
+import { DownloadButtons } from './download-buttons'
 import {
   GITHUB_ISSUES_URL,
-  GITHUB_LATEST_RELEASE_URL,
   GITHUB_MCP_REPO_URL,
   GITHUB_OTA_DOCS_URL,
   GITHUB_RELEASES_URL,
@@ -29,9 +28,9 @@ import {
 const compatibilityItems = [
   '内置 21 款效率工具（Capture 5 款 + Allegro 17 款），含 Gerber V2 制板工艺图与四大宽屏工作台',
   'Cadence SPB 16.6 – 24.1 全支持（含 16.6 32 位 / Tcl 8.4 / step pkg map 与多版本隔离）',
-  'Windows 10 / 11（64 位），全线内置企业透明加密兼容模式与注册表布局护盾',
-  '内置纯 Go 原生桥接与实时事件流，终端免装 Node.js / Python',
-  '全部 SKILL / Tcl 明文开源，国内主源高速 OTA + GitHub 自动回退与 SHA-256 缓存复用',
+  '提供 NSIS 一键安装版与免安装便携版（便携版数据独立存于同级 data/ 目录，解压即用不写 AppData）',
+  'Windows 10 / 11（64 位），内置纯 Go 原生桥接，终端免装 Node.js / Python，全线支持透明加密兼容模式',
+  '全部 SKILL / Tcl 明文开源，国内主源高速 OTA + GitHub 自动回退（便携版检测到新版后跳转 GitHub 下载更新）',
 ]
 
 export function PricingSection() {
@@ -64,7 +63,7 @@ export function PricingSection() {
             免费下载 BoomFlow
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            默认通过官方服务器高速直链下载，同时提供 GitHub Releases 作为备选源；支持一键安装与后续在线自动升级。
+            同时提供国内服务器高速直链、GitHub Releases 安装包与免安装便携版 ZIP；按需选择，开箱即用。
           </p>
         </div>
 
@@ -89,14 +88,10 @@ export function PricingSection() {
                     </div>
                     <p className="text-muted-foreground text-sm mt-1">
                       {[
-                        'NSIS 一键安装包 (x64)',
-                        release.fileSizeText || '轻量化安装包',
+                        '安装版 (NSIS x64) / 便携版 (ZIP)',
+                        release.fileSizeText || '轻量化分发',
                         release.publishedDate ? `发布于 ${release.publishedDate}` : '',
-                        release.isDirectDownload
-                          ? release.source === 'ota'
-                            ? '官方服务器直连'
-                            : 'GitHub Releases 备选源'
-                          : '',
+                        release.isOtaDirectDownload ? '国内服务器直连就绪' : '',
                       ]
                         .filter(Boolean)
                         .join(' · ')}
@@ -105,40 +100,10 @@ export function PricingSection() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <Button
-                  size="lg"
-                  className="w-full h-12 text-base font-medium cursor-pointer gap-2 shadow-md shadow-primary/15"
-                  asChild
-                >
-                  <a
-                    href={release.downloadUrl}
-                    target={release.isDirectDownload ? undefined : '_blank'}
-                    rel={release.isDirectDownload ? undefined : 'noopener noreferrer'}
-                  >
-                    <Download className="h-5 w-5" />
-                    <span>
-                      {release.tag
-                        ? `下载 Windows 安装包 (${release.tag})`
-                        : release.loading
-                          ? '下载 Windows 安装包'
-                          : '前往 GitHub Releases 下载'}
-                    </span>
-                  </a>
-                </Button>
+              <div className="space-y-3.5">
+                <DownloadButtons release={release} layout="card" />
 
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-muted-foreground">
-                  <a
-                    href={GITHUB_LATEST_RELEASE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                  >
-                    <GitHubIcon className="h-3 w-3" />
-                    <span>GitHub 备选下载</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                  <span className="text-border">•</span>
                   <a
                     href={GITHUB_RELEASES_URL}
                     target="_blank"

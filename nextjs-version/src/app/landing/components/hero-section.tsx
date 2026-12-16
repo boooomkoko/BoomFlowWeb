@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Bot,
   Cpu,
-  Download,
   Expand,
   FileDown,
   LayoutGrid,
@@ -15,7 +14,6 @@ import {
   Star,
   Wrench,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
   Dialog,
@@ -26,6 +24,7 @@ import {
 } from '@/components/ui/dialog'
 import { DotPattern } from '@/components/dot-pattern'
 import { GitHubIcon } from '@/components/github-icon'
+import { DownloadButtons } from './download-buttons'
 import {
   GITHUB_REPO_URL,
   useLatestGithubRelease,
@@ -191,42 +190,8 @@ export function HeroSection() {
             打造的窄边栏 ↔ 宽屏双态桌面工作台。内置 Gerber V2 与大厂级制板工艺图、封装库工作台、iBOM、PCB 全层对比与立创一键建库等 21 款工具，零 Node.js / Python 依赖。
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col gap-3.5 sm:flex-row sm:justify-center">
-            <Button
-              size="lg"
-              className="h-12 px-7 text-base font-medium cursor-pointer shadow-md shadow-primary/15 gap-2"
-              asChild
-            >
-              <a
-                href={release.downloadUrl}
-                target={release.isDirectDownload ? undefined : '_blank'}
-                rel={release.isDirectDownload ? undefined : 'noopener noreferrer'}
-              >
-                <Download className="h-4 w-4" />
-                <span>
-                  {release.tag ? `下载 Windows 版 (${release.tag})` : '下载 Windows 版'}
-                </span>
-              </a>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-12 px-7 text-base font-medium cursor-pointer bg-background/80 backdrop-blur-sm gap-2"
-              asChild
-            >
-              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
-                <GitHubIcon className="h-4 w-4" />
-                <span>GitHub 开源仓库</span>
-                {release.stars !== null && release.stars > 0 && (
-                  <span className="ml-0.5 inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">
-                    <Star className="h-3 w-3 fill-current" />
-                    {release.stars}
-                  </span>
-                )}
-              </a>
-            </Button>
-          </div>
+          {/* CTA Download Buttons (3 Channels: China OTA / GitHub / Portable) */}
+          <DownloadButtons release={release} layout="row" />
 
           {/* Subtle Meta Row */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-muted-foreground">
@@ -234,11 +199,25 @@ export function HeroSection() {
             <span className="text-border">•</span>
             <span className="font-medium text-foreground/90">Cadence SPB 16.6 – 24.1</span>
             <span className="text-border">•</span>
-            <span className="font-medium text-foreground/90">21 款内置工具</span>
+            <span className="font-medium text-foreground/90">安装版 / 免安装便携版</span>
             <span className="text-border">•</span>
-            <span>零 Node.js / Python 依赖</span>
+            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '零 Node.js / Python 依赖'}</span>
             <span className="text-border">•</span>
-            <span>{release.fileSizeText ? `安装包 ${release.fileSizeText}` : '国内 OTA 高速直链'}</span>
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-foreground/90 hover:text-primary transition-colors"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              <span>GitHub 源码</span>
+              {release.stars !== null && release.stars > 0 && (
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-semibold">
+                  <Star className="h-2.5 w-2.5 fill-current" />
+                  {release.stars}
+                </span>
+              )}
+            </a>
           </div>
 
           {/* Above-the-fold MCP Ecosystem Spotlight Bar */}
