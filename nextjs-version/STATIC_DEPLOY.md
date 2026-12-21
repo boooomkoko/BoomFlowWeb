@@ -36,6 +36,7 @@ out/
 - `/landing/` 和 `/home/` 是静态兼容跳转页，会在浏览器端跳转。
 - 首页 Hero、下载专区与底部 CTA 同时展示三个下载按钮：**国内服务器下载**（自建 OTA `https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64` 直连安装包，超时 6 秒或不可达时自动降级到 GitHub）、**GitHub 下载**（GitHub Releases 安装包直链）与**便携版下载**（GitHub Releases `*-portable.zip` 免安装便携版直链，未命中时跳转对应 Release 页面）；数据层并行拉取自建 OTA 与 GitHub Releases（依次尝试 `api.github.com`、`ungh.cc`），互不阻塞。
 - `boomflow-cadence-mcp` 姐妹项目保持从 GitHub Releases 读取。
+- 联系我们区块的微信用户交流群二维码仅在滚动接近 `#contact` 时从自建后端获取（`https://ota.flow.boooom.cn/api/public/community/wechat-group` 与带哈希版本的 `/api/public/community/wechat-group/image?v=<hash>`，图片自带 7 天 HTTP 强缓存），每 7 天在后端 `/admin` 的「微信群码」页面重新上传即可自动生效，无需重新构建或上传静态网站。
 - 可用以下命令确认 OTA 公开接口已正确返回 `Access-Control-Allow-Origin`：
 
 ```bash
