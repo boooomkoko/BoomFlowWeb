@@ -475,8 +475,8 @@ cargo install --path BoomFlow/Frontend/src-tauri/crates/bfpm
 用 \`bfpm init\` 创建工程——它会自动在项目根目录写入 **多端通用规则文件**（\`AGENTS.md\`、\`CLAUDE.md\`、\`SKILL.md\`、\`.cursor/rules/boomflow-plugin.mdc\`、\`.trae/rules/boomflow-plugin.md\`）与测试夹具：
 
 \`\`\`pwsh
-# 初始化一个 QuickJS 受控沙箱插件（最推荐）
-bfpm init --template logic-quickjs --publisher yourname --name via-audit
+# 初始化一个带声明式参数表单与测试夹具的 QuickJS 插件（最推荐）
+bfpm init --template declarative --publisher yourname --name via-audit
 \`\`\`
 
 用你的 AI Agent 打开 \`yourname.via-audit\` 目录，像跟同事沟通一样直接说业务需求即可，例如：
