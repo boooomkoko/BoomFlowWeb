@@ -15,7 +15,7 @@ on:
         default: "main"
 
 concurrency:
-  group: deploy-boomflowweb
+  group: deploy-boomflowweb-site
   cancel-in-progress: false
 
 jobs:
