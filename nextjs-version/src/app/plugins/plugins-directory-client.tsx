@@ -309,7 +309,7 @@ export function PluginsDirectoryClient({ catalog }: { catalog: StaticPluginsCata
                   onClick={clearAllFilters}
                   className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
                 >
-                  <span>返回精选视图</span>
+                  <span>{featuredPlugins.length > 0 ? '返回精选视图' : '清空筛选'}</span>
                 </button>
               </div>
 
@@ -341,28 +341,30 @@ export function PluginsDirectoryClient({ catalog }: { catalog: StaticPluginsCata
           ) : (
             <div className="mt-10 space-y-12">
               {/* Section 1: 精选 */}
-              <section>
-                <div className="mb-5 flex items-end justify-between gap-4">
-                  <div>
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">精选</h2>
-                    <p className="mt-0.5 text-xs text-muted-foreground">人工挑选的代表性官方示范插件</p>
+              {featuredPlugins.length > 0 ? (
+                <section>
+                  <div className="mb-5 flex items-end justify-between gap-4">
+                    <div>
+                      <h2 className="text-lg font-semibold tracking-tight text-foreground">精选</h2>
+                      <p className="mt-0.5 text-xs text-muted-foreground">人工挑选的代表性官方示范插件</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowAllMode(true)}
+                      className="inline-flex items-center gap-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+                    >
+                      <span>查看全部</span>
+                      <ChevronRight className="size-3.5" />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowAllMode(true)}
-                    className="inline-flex items-center gap-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
-                  >
-                    <span>查看全部</span>
-                    <ChevronRight className="size-3.5" />
-                  </button>
-                </div>
 
-                <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-                  {featuredPlugins.map((plugin) => (
-                    <PluginCard key={plugin.id} plugin={plugin} />
-                  ))}
-                </div>
-              </section>
+                  <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                    {featuredPlugins.map((plugin) => (
+                      <PluginCard key={plugin.id} plugin={plugin} />
+                    ))}
+                  </div>
+                </section>
+              ) : null}
 
               {/* Section 2: 最新上架 */}
               <section>

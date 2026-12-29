@@ -869,6 +869,9 @@ function main() {
   const plugins = Array.isArray(rawIndex.plugins) ? rawIndex.plugins : []
 
   ensureDir(PUBLIC_PLUGINS_DIR)
+  if (fs.existsSync(PUBLIC_COVERS_DIR)) {
+    fs.rmSync(PUBLIC_COVERS_DIR, { recursive: true, force: true })
+  }
   ensureDir(PUBLIC_COVERS_DIR)
   ensureDir(path.dirname(GENERATED_DATA_PATH))
 
