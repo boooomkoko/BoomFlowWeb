@@ -744,7 +744,7 @@ export function FeaturesSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="space-y-2">
               <Badge variant="outline" className="rounded-full px-3.5 py-1">
-                完整工具箱 · 21 款内置工具
+                内置工具箱
               </Badge>
               <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
                 按需检索，全部开箱即用

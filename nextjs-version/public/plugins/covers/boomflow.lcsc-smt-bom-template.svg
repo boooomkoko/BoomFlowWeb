@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="立创 / 嘉立创 SMT BOM 映射模板">
+  <defs>
+    <filter id="winShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#09090b" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="winClip">
+      <rect x="32" y="26" width="576" height="348" rx="12"/>
+    </clipPath>
+  </defs>
+  <rect width="640" height="400" fill="#f4f4f5"/>
+  <g filter="url(#winShadow)">
+    <rect x="32" y="26" width="576" height="348" rx="12" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  </g>
+  <g clip-path="url(#winClip)">
+    <rect x="32" y="26" width="576" height="40" fill="#fafafa"/>
+    <line x1="32" y1="66" x2="608" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <circle cx="52" cy="46" r="4.5" fill="#d4d4d8"/>
+    <circle cx="66" cy="46" r="4.5" fill="#d4d4d8"/>
+    <circle cx="80" cy="46" r="4.5" fill="#d4d4d8"/>
+    <text x="98" y="50" fill="#18181b" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="12.5" font-weight="600">立创 / 嘉立创 SMT BOM 映射模板</text>
+    <text x="590" y="50" fill="#71717a" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11" text-anchor="end">Zero-Formula XLSX</text>
+    
+          <rect x="52" y="88" width="536" height="262" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+          <rect x="52" y="88" width="536" height="34" rx="8" fill="#fafafa"/>
+          <line x1="52" y1="122" x2="588" y2="122" stroke="#e4e4e7"/>
+          <g font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11" font-weight="600" fill="#52525b">
+            <text x="66" y="109">Comment</text>
+            <text x="176" y="109">Designator</text>
+            <text x="312" y="109">Footprint</text>
+            <text x="424" y="109">LCSC Part #</text>
+            <text x="540" y="109">Qty</text>
+          </g>
+          <g font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#18181b">
+            <text x="66" y="152">10k 1%</text>
+            <text x="176" y="152" fill="#52525b">R1, R2, R8</text>
+            <text x="312" y="152" fill="#52525b">R0402</text>
+            <text x="424" y="152" font-weight="600">C25744</text>
+            <text x="544" y="152">3</text>
+            <line x1="52" y1="168" x2="588" y2="168" stroke="#f4f4f5"/>
+
+            <text x="66" y="196">100nF 50V</text>
+            <text x="176" y="196" fill="#52525b">C1, C4, C9</text>
+            <text x="312" y="196" fill="#52525b">C0402</text>
+            <text x="424" y="196" font-weight="600">C1525</text>
+            <text x="544" y="196">12</text>
+            <line x1="52" y1="212" x2="588" y2="212" stroke="#f4f4f5"/>
+
+            <text x="66" y="240">10uF 25V</text>
+            <text x="176" y="240" fill="#52525b">C14, C15</text>
+            <text x="312" y="240" fill="#52525b">C0805</text>
+            <text x="424" y="240" font-weight="600">C19702</text>
+            <text x="544" y="240">2</text>
+            <line x1="52" y1="256" x2="588" y2="256" stroke="#f4f4f5"/>
+
+            <text x="66" y="284">STM32H743</text>
+            <text x="176" y="284" fill="#52525b">U1</text>
+            <text x="312" y="284" fill="#52525b">LQFP-100</text>
+            <text x="424" y="284" font-weight="600">C112169</text>
+            <text x="544" y="284">1</text>
+          </g>
+          <rect x="66" y="310" width="508" height="26" rx="6" fill="#f4f4f5"/>
+          <text x="80" y="327" fill="#52525b" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="11">纯文本列映射 · 自动过滤公式注入 · 直传嘉立创 SMT 贴片</text>
+        
+  </g>
+</svg>

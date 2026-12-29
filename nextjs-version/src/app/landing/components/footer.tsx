@@ -1,5 +1,7 @@
 "use client"
 
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
 import { Logo } from '@/components/logo'
@@ -9,7 +11,6 @@ import {
   GITHUB_ISSUES_URL,
   GITHUB_LICENSE_URL,
   GITHUB_MCP_REPO_URL,
-  GITHUB_OTA_DOCS_URL,
   GITHUB_RELEASES_URL,
   GITHUB_REPO,
   GITHUB_REPO_URL,
@@ -23,44 +24,53 @@ const smoothScrollTo = (targetId: string) => {
         behavior: 'smooth',
         block: 'start',
       })
+      return true
     }
   }
+  return false
 }
 
 const footerLinks = {
   product: [
     { name: '首页', href: '#hero', external: false },
+    { name: '插件市场', href: '/plugins/', external: false },
     { name: '核心亮点', href: '#features', external: false },
-    { name: '21 款工具箱', href: '#toolbox', external: false },
+    { name: '工具箱一览', href: '#toolbox', external: false },
     { name: 'MCP 生态', href: '#mcp', external: false },
-    { name: '下载安装', href: '#pricing', external: false },
+    { name: '下载安装', href: '/download/', external: false },
     { name: '常见问题', href: '#faq', external: false },
   ],
   opensource: [
     { name: 'GitHub 源码仓库', href: GITHUB_REPO_URL, external: true },
-    { name: 'Releases 更新日志', href: GITHUB_RELEASES_URL, external: true },
+    { name: 'GitHub Releases', href: GITHUB_RELEASES_URL, external: true },
     { name: '提交 Issue / 建议', href: GITHUB_ISSUES_URL, external: true },
     { name: 'Cadence MCP 姐妹项目', href: GITHUB_MCP_REPO_URL, external: true },
   ],
   docs: [
-    { name: 'OTA 与私有部署文档', href: GITHUB_OTA_DOCS_URL, external: true },
+    { name: '使用文档', href: '/docs/', external: false },
+    { name: '插件 SDK 文档', href: '/docs/plugin-sdk/', external: false },
+    { name: '更新日志', href: '/changelog/', external: false },
     { name: '用户交流群', href: '#contact', external: false },
     { name: 'MIT License', href: GITHUB_LICENSE_URL, external: true },
   ],
 }
 
 export function LandingFooter() {
+  const pathname = usePathname()
+  const isHomePage = pathname === '/' || pathname === '/landing' || pathname === '/landing/'
+  const resolveHref = (href: string) => (href.startsWith('#') && !isHomePage ? `/${href}` : href)
+
   return (
     <footer className="border-t bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        {/* Open-Source Star Banner (replaces broken dummy newsletter) */}
+        {/* GitHub Community Banner */}
         <div className="mb-14 rounded-2xl border border-border/70 bg-muted/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left space-y-1.5">
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-              BoomFlow 现已完全开源
+              在 GitHub 上关注与支持 BoomFlow
             </h3>
             <p className="text-sm sm:text-base text-muted-foreground">
-              如果 BoomFlow 帮你的 PCB 设计省下了时间，欢迎去 GitHub 点一颗 Star 支持项目持续更新。
+              如果 BoomFlow 帮你的 PCB 设计省下了时间，欢迎点颗 Star、反馈需求或贡献插件。
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
@@ -84,19 +94,20 @@ export function LandingFooter() {
         <div className="grid gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
           <div className="sm:col-span-2 space-y-4">
-            <a
-              href="#hero"
+            <Link
+              href={isHomePage ? '#hero' : '/'}
               className="inline-flex items-center gap-2.5 cursor-pointer"
               onClick={(e) => {
-                e.preventDefault()
-                smoothScrollTo('#hero')
+                if (isHomePage && smoothScrollTo('#hero')) {
+                  e.preventDefault()
+                }
               }}
             >
               <Logo size={30} />
               <span className="font-bold text-xl tracking-tight">BoomFlow</span>
-            </a>
+            </Link>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              开源免费的 Cadence SPB 16.6 – 24.1（OrCAD Capture &amp; Allegro PCB）桌面效率工作台。内置 21 款效率工具与纯 Go 零依赖桥接，全明文开源，支持国内高速 OTA 自动更新与私有化部署。
+              面向 OrCAD Capture 与 Allegro PCB 的轻量桌面工作台，支持 Cadence SPB 16.6 – 25.1，内置常用 EDA 效率工具与可扩展插件生态。
             </p>
             <div className="flex items-center gap-2 pt-1">
               <Button variant="outline" size="sm" className="cursor-pointer gap-1.5" asChild>
@@ -114,18 +125,17 @@ export function LandingFooter() {
             <ul className="space-y-2.5 text-sm">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    href={resolveHref(link.href)}
                     className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                     onClick={(e) => {
-                      if (link.href.startsWith('#')) {
+                      if (link.href.startsWith('#') && isHomePage && smoothScrollTo(link.href)) {
                         e.preventDefault()
-                        smoothScrollTo(link.href)
                       }
                     }}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -156,20 +166,28 @@ export function LandingFooter() {
             <ul className="space-y-2.5 text-sm">
               {footerLinks.docs.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    target={link.external ? '_blank' : undefined}
-                    rel={link.external ? 'noopener noreferrer' : undefined}
-                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    onClick={(e) => {
-                      if (link.href.startsWith('#')) {
-                        e.preventDefault()
-                        smoothScrollTo(link.href)
-                      }
-                    }}
-                  >
-                    {link.name}
-                  </a>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      href={resolveHref(link.href)}
+                      className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      onClick={(e) => {
+                        if (link.href.startsWith('#') && isHomePage && smoothScrollTo(link.href)) {
+                          e.preventDefault()
+                        }
+                      }}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

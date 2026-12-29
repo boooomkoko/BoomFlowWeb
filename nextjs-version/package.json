@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "sync:plugins": "node scripts/sync-plugins-catalog.mjs",
+    "sync:content": "node scripts/sync-plugins-catalog.mjs && node scripts/sync-site-content.mjs",
+    "predev": "node scripts/sync-plugins-catalog.mjs && node scripts/sync-site-content.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-plugins-catalog.mjs && node scripts/sync-site-content.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

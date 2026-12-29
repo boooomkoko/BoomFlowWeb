@@ -1,47 +1,65 @@
-# 静态部署说明
+# 静态构建与 GitHub Actions 自动部署说明
 
-本项目已配置为 Next.js 静态导出，适合上传到 1Panel 的静态网站目录。
+本项目已配置为 Next.js 纯静态导出（`output: 'export'`），同时自动同步 `BoomFlow` 主仓库的插件市场（`/plugins/index.json` + `.bfpkg`）、更新日志（`/changelog/`）、文档与 Agent Skill（`/docs/` + `/schemas/`），构建后可直接部署到 1Panel 静态网站根目录。
 
-## 本地构建
+---
+
+## 方式一：GitHub Actions 自动构建并部署到 1Panel（推荐）
+
+仓库已配置 [.github/workflows/deploy.yml](../.github/workflows/deploy.yml)，推送 `main` 或收到 `BoomFlow` 主仓库联动事件后会自动拉取最新插件/文档/日志、构建 `out/`，并通过 SSH + `rsync` 安全同步到你的 1Panel 静态网站目录（自动保留 `.well-known` 证书目录与 `.user.ini`）。
+
+### 1. 在服务器生成专用部署 SSH 密钥（在 1Panel 终端执行）
 
 ```bash
+ssh-keygen -t ed25519 -C "github-actions-boomflowweb" -f ~/.ssh/boomflowweb_deploy -N ""
+cat ~/.ssh/boomflowweb_deploy.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+cat ~/.ssh/boomflowweb_deploy
+```
+
+将输出的**完整私钥内容**（包含 `-----BEGIN OPENSSH PRIVATE KEY-----` 和 `-----END OPENSSH PRIVATE KEY-----`）复制备用。
+
+### 2. 在 `BoomFlowWeb` GitHub 仓库配置 Secrets
+
+打开 GitHub 仓库 **Settings → Secrets and variables → Actions → Secrets**，新增以下 4 个必填项（外加 1 个可选端口）：
+
+| Secret 名称 | 说明 | 示例 |
+| :--- | :--- | :--- |
+| `DEPLOY_HOST` | 服务器公网 IP 或域名 | `1.2.3.4` |
+| `DEPLOY_USER` | SSH 登录用户名 | `root`（或专用部署用户） |
+| `DEPLOY_SSH_KEY` | 第 1 步生成的完整私钥内容 | `-----BEGIN OPENSSH PRIVATE KEY-----...` |
+| `DEPLOY_REMOTE_DIR` | 1Panel 静态站点根目录（可在 1Panel 网站列表查看） | `/opt/1panel/www/sites/flow.boooom.cn/index` |
+| `DEPLOY_PORT` *(可选)* | SSH 端口，留空默认 `22` | `22` |
+
+> [!NOTE]
+> 请确保服务器已安装 `rsync`（Ubuntu/Debian：`apt install -y rsync`；CentOS/Rocky：`dnf install -y rsync`）。
+
+### 3. （可选）配置 `BoomFlow` 主仓库自动联动更新官网
+
+当你合并新插件到 `BoomFlow/plugins-catalog/` 或打新版本 Tag 发布 `docs/releases/` 时，如果想让官网自动重新构建上线：
+
+1. 在 GitHub 生成一个 Fine-grained Personal Access Token（仅授予 `BoomFlowWeb` 仓库的 **Contents: Read and write** 权限）。
+2. 在 `BoomFlow` 主仓库的 **Settings → Secrets and variables → Actions → Secrets** 中新增 `BOOMFLOW_WEB_DISPATCH_TOKEN`。
+3. 如你的官网仓库名不是 `boooomkoko/BoomFlowWeb`，在 **Variables** 中补充 `BOOMFLOW_WEB_REPO`。
+
+---
+
+## 方式二：本地手动构建与上传 1Panel
+
+```bash
+cd nextjs-version
 pnpm install
-pnpm build
+pnpm run build
 ```
 
-构建完成后会生成：
+构建产物输出在 `nextjs-version/out/`，上传其全部内容到 1Panel 静态站点根目录即可（根目录直接包含 `index.html`、`robots.txt`、`sitemap.xml`、`_next/`、`plugins/`、`docs/`、`schemas/`、`changelog/`、`download/`）。
 
-```text
-out/
-```
+---
 
-## 1Panel 部署
+## 可选环境变量（GitHub Variables 或本地构建）
 
-1. 在 1Panel 创建静态网站。
-2. 将本地 `out/` 目录内的所有文件上传到网站根目录。
-3. 网站根目录最终应直接包含 `index.html`、`robots.txt`、`sitemap.xml`、`_next/` 等文件和目录。
-
-## SEO 与环境变量配置
-
-构建产物默认按 `https://flow.boooom.cn` 生成 `canonical`、`sitemap.xml`、`robots.txt` 与结构化数据（JSON-LD）。如部署到其他域名或需要配置搜索引擎站长平台验证标签，可在构建前设置以下环境变量：
-
-- `NEXT_PUBLIC_SITE_URL=https://your-domain.example.com`（覆盖默认站点域名）
-- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=...`（Google Search Console HTML 验证码）
-- `NEXT_PUBLIC_BAIDU_SITE_VERIFICATION=...`（百度搜索资源平台 HTML 验证码）
-- `NEXT_PUBLIC_BING_SITE_VERIFICATION=...`（Bing Webmaster Tools HTML 验证码）
-
-## 注意事项
-
-- 不需要在服务器上运行 Node.js、pnpm 或 Docker。
-- `/landing/` 和 `/home/` 是静态兼容跳转页，会在浏览器端跳转。
-- 首页 Hero、下载专区与底部 CTA 同时展示三个下载按钮：**国内服务器下载**（自建 OTA `https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64` 直连安装包，超时 6 秒或不可达时自动降级到 GitHub）、**GitHub 下载**（GitHub Releases 安装包直链）与**便携版下载**（GitHub Releases `*-portable.zip` 免安装便携版直链，未命中时跳转对应 Release 页面）；数据层并行拉取自建 OTA 与 GitHub Releases（依次尝试 `api.github.com`、`ungh.cc`），互不阻塞。
-- `boomflow-cadence-mcp` 姐妹项目保持从 GitHub Releases 读取。
-- 联系我们区块的微信用户交流群二维码仅在滚动接近 `#contact` 时从自建后端获取（`https://ota.flow.boooom.cn/api/public/community/wechat-group` 与带哈希版本的 `/api/public/community/wechat-group/image?v=<hash>`，图片自带 7 天 HTTP 强缓存），每 7 天在后端 `/admin` 的「微信群码」页面重新上传即可自动生效，无需重新构建或上传静态网站。
-- 可用以下命令确认 OTA 公开接口已正确返回 `Access-Control-Allow-Origin`：
-
-```bash
-curl -i "https://ota.flow.boooom.cn/api/public/releases/latest?channel=stable&platform=windows&arch=x86_64" \
-  -H "Origin: https://flow.boooom.cn"
-```
-
-- 如需覆盖默认下载源，可在构建前设置 `NEXT_PUBLIC_OTA_BASE_URL=https://your-ota-domain.example.com` 或 `NEXT_PUBLIC_GITHUB_REPO=your-org/BoomFlow`。
+- `NEXT_PUBLIC_SITE_URL`：站点域名，默认 `https://flow.boooom.cn`
+- `NEXT_PUBLIC_OTA_BASE_URL`：安装包国内加速源，默认 `https://ota.flow.boooom.cn`
+- `NEXT_PUBLIC_GITHUB_REPO`：主仓库，默认 `boooomkoko/BoomFlow`
+- `NEXT_PUBLIC_GITHUB_MCP_REPO`：MCP 姐妹仓库，默认 `boooomkoko/boomflow-cadence-mcp`
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BAIDU_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION`：站长平台验证码

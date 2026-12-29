@@ -186,8 +186,8 @@ export function HeroSection() {
 
           {/* Subheading */}
           <p className="mx-auto mb-8 max-w-2xl text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed text-pretty">
-            专为 <strong className="font-semibold text-foreground">OrCAD Capture &amp; Allegro PCB Editor（SPB 16.6 – 24.1）</strong>
-            打造的窄边栏 ↔ 宽屏双态桌面工作台。内置 Gerber V2 与大厂级制板工艺图、封装库工作台、iBOM、PCB 全层对比与立创一键建库等 21 款工具，零 Node.js / Python 依赖。
+            专为 <strong className="font-semibold text-foreground">OrCAD Capture &amp; Allegro PCB Editor（SPB 16.6 – 25.1）</strong>
+            打造的窄边栏 ↔ 宽屏桌面工作台。集成 Gerber V2 制板工艺图、封装库工作台、iBOM、PCB 对比、立创一键建库及开放插件体系，开箱即用。
           </p>
 
           {/* CTA Download Buttons (3 Channels: China OTA / GitHub / Portable) */}
@@ -197,7 +197,7 @@ export function HeroSection() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-muted-foreground">
             <span>Windows 10 / 11 (x64)</span>
             <span className="text-border">•</span>
-            <span className="font-medium text-foreground/90">Cadence SPB 16.6 – 24.1</span>
+            <span className="font-medium text-foreground/90">Cadence SPB 16.6 – 25.1</span>
             <span className="text-border">•</span>
             <span className="font-medium text-foreground/90">安装版 / 免安装便携版</span>
             <span className="text-border">•</span>

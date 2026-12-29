@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="原理图 BOM 与 Allegro 网表差异">
+  <defs>
+    <filter id="winShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#09090b" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="winClip">
+      <rect x="32" y="26" width="576" height="348" rx="12"/>
+    </clipPath>
+  </defs>
+  <rect width="640" height="400" fill="#f4f4f5"/>
+  <g filter="url(#winShadow)">
+    <rect x="32" y="26" width="576" height="348" rx="12" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  </g>
+  <g clip-path="url(#winClip)">
+    <rect x="32" y="26" width="576" height="40" fill="#fafafa"/>
+    <line x1="32" y1="66" x2="608" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <circle cx="52" cy="46" r="4.5" fill="#d4d4d8"/>
+    <circle cx="66" cy="46" r="4.5" fill="#d4d4d8"/>
+    <circle cx="80" cy="46" r="4.5" fill="#d4d4d8"/>
+    <text x="98" y="50" fill="#18181b" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="12.5" font-weight="600">原理图 BOM 与 Allegro 网表差异</text>
+    <text x="590" y="50" fill="#71717a" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11" text-anchor="end">Dual IR Snapshot</text>
+    
+          <!-- Snapshot Binding Strip -->
+          <rect x="52" y="84" width="258" height="46" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+          <text x="66" y="102" fill="#71717a" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5">OrCAD Capture 原理图快照</text>
+          <text x="66" y="120" fill="#18181b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="600">main_board.dsn · 184 parts</text>
+
+          <rect x="330" y="84" width="258" height="46" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+          <text x="344" y="102" fill="#71717a" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5">Allegro PCB 板卡快照</text>
+          <text x="344" y="120" fill="#18181b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="600">main_board.brd · 183 comps</text>
+
+          <!-- Diff Table -->
+          <rect x="52" y="146" width="536" height="206" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+          <rect x="52" y="146" width="536" height="32" rx="8" fill="#f4f4f5"/>
+          <line x1="52" y1="178" x2="588" y2="178" stroke="#e4e4e7"/>
+          <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#71717a">
+            <text x="68" y="166">位号</text>
+            <text x="142" y="166">原理图 BOM</text>
+            <text x="304" y="166">Allegro PCB</text>
+            <text x="488" y="166">状态</text>
+          </g>
+
+          <!-- Row 1: Matched -->
+          <line x1="52" y1="218" x2="588" y2="218" stroke="#f4f4f5"/>
+          <text x="68" y="203" fill="#18181b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600">U1</text>
+          <text x="142" y="203" fill="#52525b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">STM32H743 · LQFP100</text>
+          <text x="304" y="203" fill="#52525b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">STM32H743 · LQFP100</text>
+          <rect x="486" y="188" width="66" height="22" rx="11" fill="#f4f4f5"/>
+          <text x="519" y="203" fill="#52525b" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5" text-anchor="middle">一致</text>
+
+          <!-- Row 2: Value mismatch -->
+          <rect x="53" y="219" width="534" height="42" fill="#fef2f2"/>
+          <line x1="52" y1="261" x2="588" y2="261" stroke="#fee2e2"/>
+          <text x="68" y="244" fill="#991b1b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600">R12</text>
+          <text x="142" y="244" fill="#991b1b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">10k 1% · R0402</text>
+          <text x="304" y="244" fill="#991b1b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">4.7k 1% · R0402</text>
+          <rect x="486" y="229" width="76" height="22" rx="11" fill="#fee2e2"/>
+          <text x="524" y="244" fill="#b91c1c" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">参数不符</text>
+
+          <!-- Row 3: Footprint mismatch -->
+          <rect x="53" y="262" width="534" height="42" fill="#fffbeb"/>
+          <line x1="52" y1="304" x2="588" y2="304" stroke="#fef3c7"/>
+          <text x="68" y="287" fill="#92400e" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600">C24</text>
+          <text x="142" y="287" fill="#92400e" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">100nF · C0402</text>
+          <text x="304" y="287" fill="#92400e" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">100nF · C0603</text>
+          <rect x="486" y="272" width="76" height="22" rx="11" fill="#fef3c7"/>
+          <text x="524" y="287" fill="#b45309" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">封装不符</text>
+
+          <!-- Row 4: Missing -->
+          <text x="68" y="332" fill="#18181b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600">J4</text>
+          <text x="142" y="332" fill="#52525b" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">USB-C-16P</text>
+          <text x="304" y="332" fill="#a1a1aa" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="11.5">— (PCB 中缺失)</text>
+          <rect x="486" y="317" width="76" height="22" rx="11" fill="#18181b"/>
+          <text x="524" y="332" fill="#fafafa" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Segoe UI',sans-serif" font-size="10.5" text-anchor="middle">高亮定位</text>
+        
+  </g>
+</svg>

@@ -1,0 +1,1643 @@
+{
+  "schemaVersion": 1,
+  "serial": 4,
+  "issuedAtMs": 1798350500000,
+  "expiresAtMs": 1829886500000,
+  "authorCount": 1,
+  "pluginCount": 13,
+  "revocationCount": 0,
+  "plugins": [
+    {
+      "id": "boomflow.altium-dark-theme",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "Altium 经典暗色配色",
+        "en": "Altium Classic Dark Theme"
+      },
+      "description": {
+        "zh": "高对比度 Altium 风格 Allegro PCB 图层配色方案（红顶层、蓝底层、黄丝印、洋红板框），安装仅注册预设，应用前预览差异。",
+        "en": "High-contrast Altium-inspired Allegro PCB layer color palette (red Top, blue Bottom, yellow Silkscreen, magenta Outline)."
+      },
+      "category": "asset",
+      "slot": "colorTheme",
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "none"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "asset.registry.v1"
+      ],
+      "permissions": [],
+      "downloadUrl": "packages/boomflow.altium-dark-theme/1.0.0/boomflow.altium-dark-theme-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "9cab27af9146edefce43e5a2a059f2b00dbca336abc17cea0f29152237e23cde",
+      "sizeBytes": 3682,
+      "qualityScore": 98,
+      "tags": [
+        "theme",
+        "color",
+        "altium",
+        "dark",
+        "allegro",
+        "layers"
+      ],
+      "featured": true,
+      "order": 0,
+      "coverUrl": "/plugins/covers/boomflow.altium-dark-theme.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.altium-dark-theme.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.altium-dark-theme/1.0.0/boomflow.altium-dark-theme-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.altium-dark-theme",
+      "readme": "# boomflow.altium-dark-theme\r\n\r\nOfficial BoomFlow `colorTheme` data asset plugin providing a high-contrast Altium Classic Dark palette for Cadence Allegro / OrCAD PCB Editor (SPB 16.6 - 25.1).\r\n\r\n## Included Palette Highlights\r\n\r\n- **Canvas Background**: `#0B0E14` with subtle `#2A3241` grid\r\n- **Top / Bottom Etch**: Classic Altium Red (`#FF3B30`) and Blue (`#2D7FF9`)\r\n- **Inner Signal & Plane Layers**: Distinct amber, emerald, cyan, violet, teal, and coral hues (`INNER1`-`INNER4`, `GND`, `VCC`)\r\n- **Silkscreen & RefDes**: Bright yellow (`#FFEB3B` / `#FFF176`) on Top, warm tan (`#8D6E63`) on Bottom\r\n- **Board Outline & DRC**: Magenta outline (`#E040FB`) and bright green DRC markers (`#00E676`)\r\n\r\n## Security & Asset Contract\r\n\r\n- Zero executable code (`riskLevel: low`, `permissions: {}`).\r\n- Installing only registers the read-only preset into BoomFlow's `AssetRegistry<colorTheme>`.\r\n- BoomFlow previews affected layers before applying changes to an active `.brd` design.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（9cab27af9146…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "zero-code-asset",
+            "title": "零代码数据资产槽位",
+            "summary": "仅向宿主受控槽位（colorTheme）注册只读 JSON 预设，应用前预览差异，无任何可执行代码。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "asset.readonly",
+            "label": "仅注册只读数据预设",
+            "detail": "不请求任何 EDA 写入、文件系统或网络权限。",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 3682,
+          "downloadSha256": "9cab27af9146edefce43e5a2a059f2b00dbca336abc17cea0f29152237e23cde",
+          "downloadUrl": "/plugins/packages/boomflow.altium-dark-theme/1.0.0/boomflow.altium-dark-theme-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：Altium 经典暗色配色，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.ad-shortcuts-pack",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "Altium 风格快捷键包",
+        "en": "Altium Designer Shortcuts Pack"
+      },
+      "description": {
+        "zh": "面向从 Altium Designer 迁移至 Allegro 的受限会话快捷键预设，仅映射宿主审核过的标准命令 ID。",
+        "en": "Restricted session shortcut bindings for engineers migrating from Altium Designer to Allegro, mapped exclusively to audited host commandIds."
+      },
+      "category": "asset",
+      "slot": "envShortcuts",
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "none"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "asset.registry.v1"
+      ],
+      "permissions": [],
+      "downloadUrl": "packages/boomflow.ad-shortcuts-pack/1.0.0/boomflow.ad-shortcuts-pack-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "eec9c21e802ad78124a9db11197625ffb6a285f6ee7a766fb729764fcaed515a",
+      "sizeBytes": 3520,
+      "qualityScore": 96,
+      "tags": [
+        "shortcuts",
+        "hotkeys",
+        "env",
+        "altium",
+        "allegro"
+      ],
+      "featured": false,
+      "order": 1,
+      "coverUrl": "/plugins/covers/boomflow.ad-shortcuts-pack.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.ad-shortcuts-pack.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.ad-shortcuts-pack/1.0.0/boomflow.ad-shortcuts-pack-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.ad-shortcuts-pack",
+      "readme": "# boomflow.ad-shortcuts-pack\r\n\r\nOfficial BoomFlow `envShortcuts` data asset plugin offering Altium Designer-inspired session keybindings for Cadence Allegro / OrCAD PCB Editor (SPB 16.6 - 25.1).\r\n\r\n## Key Highlights\r\n\r\n- `w` -> `allegro.route.connect` (Interactive Routing)\r\n- `m` / `s` / `d` / `c` -> Move / Slide / Delete / Copy\r\n- `r` / `l` -> Rotate 90 / Mirror side\r\n- `q` / `g` / `f` -> Toggle units (mil/mm) / Cycle grid / Zoom fit\r\n- `Ctrl+m` -> Measure distance\r\n- `Shift+s` -> Single-layer focus mode toggle\r\n- `Shift+c` -> Clear highlight/filter\r\n\r\n## Security & Asset Contract\r\n\r\n- Strictly binds to host-audited `commandId` identifiers with `scope: \"session\"`.\r\n- Contains zero raw Allegro shell strings, zero compound macros, and zero executable scripts.\r\n- BoomFlow previews key conflicts and backs up `pcbenv/env` before any persistent write.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（eec9c21e802a…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "zero-code-asset",
+            "title": "零代码数据资产槽位",
+            "summary": "仅向宿主受控槽位（envShortcuts）注册只读 JSON 预设，应用前预览差异，无任何可执行代码。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "asset.readonly",
+            "label": "仅注册只读数据预设",
+            "detail": "不请求任何 EDA 写入、文件系统或网络权限。",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 3520,
+          "downloadSha256": "eec9c21e802ad78124a9db11197625ffb6a285f6ee7a766fb729764fcaed515a",
+          "downloadUrl": "/plugins/packages/boomflow.ad-shortcuts-pack/1.0.0/boomflow.ad-shortcuts-pack-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：Altium 风格快捷键包，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.jlc-hdi-fab-preset",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "嘉立创 6-10 层 HDI 制板预设",
+        "en": "JLCPCB 6-10L HDI Fabrication Preset"
+      },
+      "description": {
+        "zh": "面向嘉立创 6-10 层 HDI 高多层板的 Gerber 与钻孔导出预设（2:5/4:4 自适应精度、沉金 ENIG、IPC Class 2、盘中孔树脂塞孔电镀盖帽）。",
+        "en": "Structured Gerber and NC drill fabrication preset for JLCPCB 6-10 layer HDI boards (2:5/4:4 auto format, ENIG, IPC Class 2, resin-plugged VIPPO vias)."
+      },
+      "category": "asset",
+      "slot": "fabPreset",
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "none"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "asset.registry.v1"
+      ],
+      "permissions": [],
+      "downloadUrl": "packages/boomflow.jlc-hdi-fab-preset/1.0.0/boomflow.jlc-hdi-fab-preset-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "d76708555da338365a7e3968ce2516d08532da38139b5e693fdce031295b2e39",
+      "sizeBytes": 4006,
+      "qualityScore": 97,
+      "tags": [
+        "gerber",
+        "fab",
+        "jlcpcb",
+        "hdi",
+        "enig",
+        "drill",
+        "allegro"
+      ],
+      "featured": false,
+      "order": 2,
+      "coverUrl": "/plugins/covers/boomflow.jlc-hdi-fab-preset.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.jlc-hdi-fab-preset.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.jlc-hdi-fab-preset/1.0.0/boomflow.jlc-hdi-fab-preset-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.jlc-hdi-fab-preset",
+      "readme": "# boomflow.jlc-hdi-fab-preset\r\n\r\nOfficial BoomFlow `fabPreset` data asset plugin for JLCPCB 6-10 layer HDI PCB fabrication targeting Cadence Allegro Quick Export (SPB 16.6 - 25.1).\r\n\r\n## Included Parameters\r\n\r\n- **Stackup Scope**: 6 to 10 layers with impedance control enabled\r\n- **Gerber / Drill Precision**: RS-274X & Excellon2 with automatic `2:5` (imperial) / `4:4` (metric) formatting and leading-zero suppression\r\n- **Process Spec**: ENIG surface finish, IPC-6012 Class 2 acceptance, resin-plugged and copper-capped VIPPO vias\r\n- **HDI Drill Handling**: Separate PTH/NPTH, blind/buried drill spans, HDI drill legend arrangement, and IPC-D-356 netlist export\r\n\r\n## Security & Asset Contract\r\n\r\n- Declarative JSON parameters only (`riskLevel: low`, `permissions: {}`).\r\n- Contains zero post-processing commands, executables, or filesystem paths outside flat naming placeholders.\r\n- Export directory is always chosen interactively by the user inside BoomFlow Quick Export.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（d76708555da3…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "zero-code-asset",
+            "title": "零代码数据资产槽位",
+            "summary": "仅向宿主受控槽位（fabPreset）注册只读 JSON 预设，应用前预览差异，无任何可执行代码。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "asset.readonly",
+            "label": "仅注册只读数据预设",
+            "detail": "不请求任何 EDA 写入、文件系统或网络权限。",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 4006,
+          "downloadSha256": "d76708555da338365a7e3968ce2516d08532da38139b5e693fdce031295b2e39",
+          "downloadUrl": "/plugins/packages/boomflow.jlc-hdi-fab-preset/1.0.0/boomflow.jlc-hdi-fab-preset-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：嘉立创 6-10 层 HDI 制板预设，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.ipc-class3-qa-profile",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "IPC Class 3 高可靠体检阈值",
+        "en": "IPC Class 3 Design QA Profile"
+      },
+      "description": {
+        "zh": "面向航空、工业控制与车规等高可靠场景的 IPC-6012 Class 3 纯数值设计体检阈值预设（最小线宽线距、孔环、丝印阻焊间距、阻焊桥等）。",
+        "en": "Pure numeric IPC-6012 Class 3 high-reliability Design QA threshold profile (min trace/space, annular ring, silk-to-pad clearance, and solder mask bridge)."
+      },
+      "category": "asset",
+      "slot": "qaProfile",
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "none"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "asset.registry.v1"
+      ],
+      "permissions": [],
+      "downloadUrl": "packages/boomflow.ipc-class3-qa-profile/1.0.0/boomflow.ipc-class3-qa-profile-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "5740582e2bcdf83039c9ef31349b9a5f517536b999725ce120122009d4bb6f94",
+      "sizeBytes": 3686,
+      "qualityScore": 96,
+      "tags": [
+        "qa",
+        "drc",
+        "dfm",
+        "ipc-class3",
+        "reliability",
+        "allegro"
+      ],
+      "featured": false,
+      "order": 3,
+      "coverUrl": "/plugins/covers/boomflow.ipc-class3-qa-profile.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.ipc-class3-qa-profile.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.ipc-class3-qa-profile/1.0.0/boomflow.ipc-class3-qa-profile-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.ipc-class3-qa-profile",
+      "readme": "# boomflow.ipc-class3-qa-profile\r\n\r\nOfficial BoomFlow `qaProfile` data asset plugin providing IPC-6012 Class 3 high-reliability thresholds for BoomFlow Design QA (Allegro SPB 16.6 - 25.1).\r\n\r\n## Core Thresholds\r\n\r\n| Rule | Threshold | Unit | Severity |\r\n| :--- | :---: | :---: | :---: |\r\n| Min Trace Width | 5.0 | mil | error |\r\n| Min Trace Space | 5.0 | mil | error |\r\n| Min Via Annular Ring | 4.0 | mil | error |\r\n| Min PTH Annular Ring | 5.0 | mil | error |\r\n| Silk-to-Pad Clearance | 6.0 | mil | error |\r\n| Solder Mask Bridge | 4.0 | mil | error |\r\n| Silkscreen Min Line Width | 5.0 | mil | warning |\r\n| Max Drill Aspect Ratio | 8.0 | ratio | error |\r\n| Board Edge Component Clearance | 1.0 | mm | warning |\r\n\r\n## Security & Asset Contract\r\n\r\n- Pure numeric values with explicit units and severities (`riskLevel: low`, `permissions: {}`).\r\n- Contains zero embedded scripts, expressions, or overrides of mandatory enterprise policies.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（5740582e2bcd…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "zero-code-asset",
+            "title": "零代码数据资产槽位",
+            "summary": "仅向宿主受控槽位（qaProfile）注册只读 JSON 预设，应用前预览差异，无任何可执行代码。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "asset.readonly",
+            "label": "仅注册只读数据预设",
+            "detail": "不请求任何 EDA 写入、文件系统或网络权限。",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 3686,
+          "downloadSha256": "5740582e2bcdf83039c9ef31349b9a5f517536b999725ce120122009d4bb6f94",
+          "downloadUrl": "/plugins/packages/boomflow.ipc-class3-qa-profile/1.0.0/boomflow.ipc-class3-qa-profile-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：IPC Class 3 高可靠体检阈值，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.lcsc-smt-bom-template",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "立创 / 嘉立创 SMT BOM 映射模板",
+        "en": "LCSC / JLCPCB SMT BOM Template"
+      },
+      "description": {
+        "zh": "标准嘉立创 SMT 贴片 BOM 字段映射模板（Comment、Designator、Footprint、LCSC Part #、Quantity），纯文本映射零公式注入风险。",
+        "en": "Standard JLCPCB / LCSC SMT assembly BOM column mapping template (Comment, Designator, Footprint, LCSC Part #, Quantity) with zero spreadsheet formulas."
+      },
+      "category": "asset",
+      "slot": "bomTemplate",
+      "hosts": [
+        "allegro",
+        "capture"
+      ],
+      "runtimes": [
+        "none"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "asset.registry.v1"
+      ],
+      "permissions": [],
+      "downloadUrl": "packages/boomflow.lcsc-smt-bom-template/1.0.0/boomflow.lcsc-smt-bom-template-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "63f97e2554757db8f779762ea5fc3628015fb9ed019f145f5907b5947d9691aa",
+      "sizeBytes": 3415,
+      "qualityScore": 97,
+      "tags": [
+        "bom",
+        "smt",
+        "lcsc",
+        "jlcpcb",
+        "allegro",
+        "capture"
+      ],
+      "featured": false,
+      "order": 4,
+      "coverUrl": "/plugins/covers/boomflow.lcsc-smt-bom-template.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.lcsc-smt-bom-template.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.lcsc-smt-bom-template/1.0.0/boomflow.lcsc-smt-bom-template-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.lcsc-smt-bom-template",
+      "readme": "# boomflow.lcsc-smt-bom-template\r\n\r\nOfficial BoomFlow `bomTemplate` data asset plugin mapping Cadence Allegro / OrCAD Capture BOM properties to the standard JLCPCB / LCSC SMT assembly format.\r\n\r\n## Mapped Columns\r\n\r\n1. `Comment` (`value` with fallback to `partValue`, `device`, `partNumber`)\r\n2. `Designator` (`designators`, comma-joined)\r\n3. `Footprint` (`footprint` with fallback to `pcbFootprint`, `package`)\r\n4. `LCSC Part #` (`lcscPart` with fallback to `lcsc`, `supplierPart`, `mpn`)\r\n5. `Quantity` (`quantity`)\r\n\r\n## Security & Asset Contract\r\n\r\n- Pure declarative column mapping (`riskLevel: low`, `permissions: {}`).\r\n- Contains zero Excel/CSV formula characters (`=`, `+`, `-`, `@`), macros, or external references.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（63f97e255475…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "zero-code-asset",
+            "title": "零代码数据资产槽位",
+            "summary": "仅向宿主受控槽位（bomTemplate）注册只读 JSON 预设，应用前预览差异，无任何可执行代码。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "asset.readonly",
+            "label": "仅注册只读数据预设",
+            "detail": "不请求任何 EDA 写入、文件系统或网络权限。",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 3415,
+          "downloadSha256": "63f97e2554757db8f779762ea5fc3628015fb9ed019f145f5907b5947d9691aa",
+          "downloadUrl": "/plugins/packages/boomflow.lcsc-smt-bom-template/1.0.0/boomflow.lcsc-smt-bom-template-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：立创 / 嘉立创 SMT BOM 映射模板，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.quick-net-inspector",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "网络快速检视器",
+        "en": "Quick Net Inspector"
+      },
+      "description": {
+        "zh": "只读扫描当前 Allegro 板卡全部网络，快速统计引脚数、过孔数、分支数与孤立单脚网络，支持关键词过滤与排序。",
+        "en": "Read-only Allegro board net inspector that summarizes pin, via, branch, cline, and shape counts with filtering, sorting, and single-pin net detection."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "official",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read"
+      ],
+      "downloadUrl": "packages/boomflow.quick-net-inspector/1.0.0/boomflow.quick-net-inspector-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "c2d235b1bee2026eafe06d6da2e6de5e4433a23aa332abfeafe0b3b77ad02d71",
+      "sizeBytes": 7661,
+      "qualityScore": 95,
+      "tags": [
+        "net",
+        "inspector",
+        "pins",
+        "vias",
+        "skill",
+        "allegro",
+        "qa"
+      ],
+      "featured": false,
+      "order": 5,
+      "coverUrl": "/plugins/covers/boomflow.quick-net-inspector.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.quick-net-inspector.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.quick-net-inspector/1.0.0/boomflow.quick-net-inspector-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.quick-net-inspector",
+      "readme": "# boomflow.quick-net-inspector\r\n\r\nOfficial BoomFlow native Allegro SKILL plugin with a declarative shadcn `tool-page` surface for fast, read-only board net inspection across Cadence SPB 16.6 - 25.1.\r\n\r\n## Features\r\n\r\n- Scans `axlDBGetDesign()->nets` in read-only mode (`allegro.read` only; never modifies board geometry).\r\n- Summarizes `pinCount`, `viaCount`, `branchCount`, `clineCount`, and `shapeCount` per net plus board-wide totals and single-pin net counts.\r\n- Supports case-insensitive net name filtering, minimum pin threshold, unconnected net toggle, deterministic sorting (`pinCount`, `viaCount`, `name`), and row limits.\r\n- Cooperative cancellation via `bf_should_cancel()` and progress reporting via `bf_progress()` from `bf_sdk.il`.\r\n- Registers the safe interactive Allegro command `bf_boomflow_net_inspect`.\r\n\r\n## Security & Execution Boundary\r\n\r\n- **Execution Mode**: `native` (`runtime: \"skill\"`, host-assigned `riskLevel: \"high\"` as native Allegro process code).\r\n- **Permissions**: Requests `allegro.read` only; explicitly denies `allegro.write`, `fs.read`, `fs.write`, `network`, `clipboard`, and `process`.\r\n- **MCP**: `mcp.expose: false`, `mcp.requiresConfirm: true`.\r\n- **Source Transparency**: 100% pure 7-bit ASCII open-source SKILL (`isOpaque: false`).\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_quick_net_inspector_run",
+          "host": "allegro",
+          "runtime": "skill",
+          "execution": "native",
+          "operations": []
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（c2d235b1bee2…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "ascii-namespace",
+            "title": "纯 7-bit ASCII 与命名空间隔离",
+            "summary": "原生 SKILL/Tcl 源码严格纯 ASCII 兼容 SPB 16.6–25.1，使用独立前缀/命名空间并遵守宿主恢复声明。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Read active design net summary and pin count",
+            "level": "elevated"
+          },
+          {
+            "id": "native.eda.runtime",
+            "label": "原生 SKILL 脚本运行时",
+            "detail": "在 EDA 宿主进程中运行，安装和首次执行前桌面端会强制弹出高权限确认提示。",
+            "level": "elevated"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 7661,
+          "downloadSha256": "c2d235b1bee2026eafe06d6da2e6de5e4433a23aa332abfeafe0b3b77ad02d71",
+          "downloadUrl": "/plugins/packages/boomflow.quick-net-inspector/1.0.0/boomflow.quick-net-inspector-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：网络快速检视器，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.trace-length-report",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "叠层与网络走线长度报告",
+        "en": "Stackup & Trace Length Report"
+      },
+      "description": {
+        "zh": "基于只读 Board IR 与 QuickJS-ng 沙箱，精确计算每个网络的直线段与圆弧段平面走线长度，并依据叠层厚度单独统计过孔垂直 Z 轴长度（缺失厚度绝不按 0 处理），支持高亮最长网络。",
+        "en": "Managed QuickJS-ng plugin over read-only Board IR that computes exact planar line and arc trace lengths separately from via vertical Z-lengths using stackup thicknesses (never treating missing thickness as zero), with optional top-net highlight."
+      },
+      "category": "managed",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "ir.board.v1",
+        "sandbox.quickjs.v1"
+      ],
+      "permissions": [
+        "allegro.read"
+      ],
+      "downloadUrl": "packages/boomflow.trace-length-report/1.0.0/boomflow.trace-length-report-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "59d1a4c404cf662d944f61dbc100c3a19270195da07104a91a445e0e6b530ec4",
+      "sizeBytes": 10955,
+      "qualityScore": 98,
+      "tags": [
+        "trace",
+        "length",
+        "stackup",
+        "via",
+        "arc",
+        "quickjs",
+        "managed",
+        "allegro",
+        "qa"
+      ],
+      "featured": true,
+      "order": 6,
+      "coverUrl": "/plugins/covers/boomflow.trace-length-report.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.trace-length-report.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.trace-length-report/1.0.0/boomflow.trace-length-report-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.trace-length-report",
+      "readme": "# boomflow.trace-length-report\r\n\r\nOfficial BoomFlow P2 showcase plugin (`runtime: \"quickjs\"`, `execution: \"managed\"`) demonstrating read-only Canonical Board IR analysis, declarative `result-table` output, and view-only `highlightItems.v1` operations.\r\n\r\n## Features\r\n\r\n- Computes exact Euclidean length for straight line segments and exact circular arc length (`radius * |sweepDeg| * pi / 180`) for arc segments.\r\n- Computes via vertical Z-length separately by summing intermediate stackup layer `thicknessMm` values between `startLayer` and `endLayer`.\r\n- Never treats missing (`null`) stackup layer thickness as `0`; marks `verticalLengthUnknown: true`, sets `viaVerticalLengthMm: null`, and appends a structured warning naming the missing layer.\r\n- Emits a read-only `highlightItems.v1` operation for the longest matched net when `highlightTopNet` is enabled.\r\n- Safe for read-only Local MCP Gateway discovery (`mcp.expose: true`, `mcp.requiresConfirm: false`).\r\n\r\n## Offline Test Fixture\r\n\r\nSee [tests/fixtures/sample_board.fixture.json](./tests/fixtures/sample_board.fixture.json) for a 4-layer Board IR v1 sample containing line tracks, arc tracks, a blind via across known prepreg (`0.12 mm`), and a through via crossing a `CORE_1` layer with `thicknessMm: null`.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_trace_length_report_run",
+          "host": "allegro",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": [
+            "highlightItems.v1"
+          ]
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（59d1a4c404cf…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "quickjs-sandbox",
+            "title": "QuickJS-ng 受控沙箱执行",
+            "summary": "仅读取深度冻结的只读 EDA IR，无文件系统/网络/进程逃逸，写入变更严格经 Plan → Preview → Apply 冻结确认。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Read board stackup, tracks, and vias to compute trace length report",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 10955,
+          "downloadSha256": "59d1a4c404cf662d944f61dbc100c3a19270195da07104a91a445e0e6b530ec4",
+          "downloadUrl": "/plugins/packages/boomflow.trace-length-report/1.0.0/boomflow.trace-length-report-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：叠层与网络走线长度报告，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.refdes-align",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "位号智能对齐",
+        "en": "Refdes Smart Align"
+      },
+      "description": {
+        "zh": "基于只读 Board IR 与 QuickJS-ng 沙箱，将未锁定器件的位号丝印批量对齐至器件中心或指定偏移位置，生成带精确前置条件的 moveRefdes.v1 受控写入提案并经宿主 Plan -> Preview -> Apply 确认执行。",
+        "en": "Managed QuickJS-ng plugin that proposes validated moveRefdes.v1 MutationOps with exact coordinate and lock preconditions to align unlocked component refdes labels to component center or a configured unit-bearing offset."
+      },
+      "category": "managed",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "official",
+      "riskLevel": "medium",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "ir.board.v1",
+        "mutation.engine.v1",
+        "sandbox.quickjs.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "packages/boomflow.refdes-align/1.0.0/boomflow.refdes-align-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "17c654c3e38d5a2af74d1fcd6ea4455efe4662bc8099970bd81b4301634f0d6f",
+      "sizeBytes": 11337,
+      "qualityScore": 97,
+      "tags": [
+        "refdes",
+        "align",
+        "silkscreen",
+        "mutation",
+        "quickjs",
+        "managed",
+        "allegro"
+      ],
+      "featured": false,
+      "order": 7,
+      "coverUrl": "/plugins/covers/boomflow.refdes-align.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.refdes-align.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.refdes-align/1.0.0/boomflow.refdes-align-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.refdes-align",
+      "readme": "# boomflow.refdes-align\r\n\r\nOfficial BoomFlow P2 showcase plugin (`runtime: \"quickjs\"`, `execution: \"managed\"`) demonstrating managed `Plan -> Preview -> Apply` board writes via `moveRefdes.v1` MutationOps, `visibleWhen` declarative form predicates, and `number-unit` length conversion.\r\n\r\n## Features\r\n\r\n- Aligns unlocked component reference designators either to component center (`mode: \"center\"`) or to a unit-bearing offset (`mode: \"offset\"` with `offsetX` / `offsetY` in `mm`, `mil`, `inch`, or `um`).\r\n- Emits `moveRefdes.v1` MutationOps guarded by exact `{ xDb, yDb, locked: false }` preconditions so concurrent manual edits are detected by BoomFlow's host `MutationEngine`.\r\n- Automatically skips locked refdes texts and already-aligned labels to produce minimal, deterministic plans.\r\n- Supports `refdesPrefix`, `layerFilter`, and `onlySelected` scoping.\r\n- Declares `transaction: \"interactive_undo\"`, `backup: \"on_first_write\"`, and `mcp: { expose: true, requiresConfirm: true }`.\r\n\r\n## Declarative Form Highlights\r\n\r\n- `radio-card` mode switcher (`center` vs `offset`).\r\n- `number-unit` offset controls dynamically shown via `visibleWhen: { \"op\": \"eq\", \"field\": \"mode\", \"value\": \"offset\" }`.\r\n- `plan-diff-card` result view displaying frozen `moveRefdes.v1` proposals before user confirmation.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_refdes_align_plan",
+          "host": "allegro",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": [
+            "moveRefdes.v1"
+          ]
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（17c654c3e38d…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "quickjs-sandbox",
+            "title": "QuickJS-ng 受控沙箱执行",
+            "summary": "仅读取深度冻结的只读 EDA IR，无文件系统/网络/进程逃逸，写入变更严格经 Plan → Preview → Apply 冻结确认。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Read component and refdes coordinates",
+            "level": "standard"
+          },
+          {
+            "id": "allegro.write",
+            "label": "修改 Allegro PCB 设计（需预览确认）",
+            "detail": "Propose refdes text coordinate updates via host MutationEngine",
+            "level": "elevated"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 11337,
+          "downloadSha256": "17c654c3e38d5a2af74d1fcd6ea4455efe4662bc8099970bd81b4301634f0d6f",
+          "downloadUrl": "/plugins/packages/boomflow.refdes-align/1.0.0/boomflow.refdes-align-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：位号智能对齐，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.diffpair-auto-detect",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "差分对自动识别与创建",
+        "en": "Diff-Pair Auto Detect & Create"
+      },
+      "description": {
+        "zh": "基于只读 Board IR 与 QuickJS-ng 沙箱，按 _P/_N、_DP/_DN、+/- 命名规则识别板卡差分对并跳过已定义差分对；具备约束写入能力时生成 createDiffPair.v1 提案，否则自动降级为只读建议报告。",
+        "en": "Managed QuickJS-ng plugin that detects _P/_N, _DP/_DN, and +/- differential pairs from Board IR nets, skips existing diff pairs, proposes createDiffPair.v1 MutationOps when supported, and degrades gracefully to a read-only recommendation report otherwise."
+      },
+      "category": "managed",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "official",
+      "riskLevel": "medium",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "ir.board.v1",
+        "sandbox.quickjs.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "packages/boomflow.diffpair-auto-detect/1.0.0/boomflow.diffpair-auto-detect-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "29228d7e3033fe2a42e12340c820c271af4774daed60536bc195db7615b2792e",
+      "sizeBytes": 10684,
+      "qualityScore": 96,
+      "tags": [
+        "diffpair",
+        "constraints",
+        "routing",
+        "quickjs",
+        "managed",
+        "allegro"
+      ],
+      "featured": false,
+      "order": 8,
+      "coverUrl": "/plugins/covers/boomflow.diffpair-auto-detect.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.diffpair-auto-detect.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.diffpair-auto-detect/1.0.0/boomflow.diffpair-auto-detect-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.diffpair-auto-detect",
+      "readme": "# boomflow.diffpair-auto-detect\r\n\r\nOfficial BoomFlow P2 showcase plugin (`runtime: \"quickjs\"`, `execution: \"managed\"`) demonstrating `createDiffPair.v1` MutationOps proposals and graceful capability degradation when Constraint Manager write support is unavailable (e.g., SPB 16.6 or lower license tiers).\r\n\r\n## Features\r\n\r\n- Detects differential net pairs matching `_DP`/`_DN`, `_P`/`_N`, and `+`/`-` suffixes while ignoring unpaired active-low nets (such as `SPI_CS_N`).\r\n- Skips net pairs already declared in `ir.diffPairs` and guards against naming collisions and overlapping matches.\r\n- Checks both `args.applyCreate` / `args.allowWrite` and `ir.supportedFields` write capability tokens:\r\n  - When constraint write is available: emits deterministic `createDiffPair.v1` MutationOps for host `Plan -> Preview -> Apply`.\r\n  - When constraint write is unavailable or disabled: degrades cleanly to a read-only recommendation report with `operations: []` and an explanatory warning (never creating half-pairs).\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_diffpair_auto_detect_plan",
+          "host": "allegro",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": [
+            "createDiffPair.v1",
+            "highlightItems.v1"
+          ]
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（29228d7e3033…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "quickjs-sandbox",
+            "title": "QuickJS-ng 受控沙箱执行",
+            "summary": "仅读取深度冻结的只读 EDA IR，无文件系统/网络/进程逃逸，写入变更严格经 Plan → Preview → Apply 冻结确认。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Read board net names and existing diff pairs",
+            "level": "standard"
+          },
+          {
+            "id": "allegro.write",
+            "label": "修改 Allegro PCB 设计（需预览确认）",
+            "detail": "Propose new differential pair constraints via host MutationEngine",
+            "level": "elevated"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 10684,
+          "downloadSha256": "29228d7e3033fe2a42e12340c820c271af4774daed60536bc195db7615b2792e",
+          "downloadUrl": "/plugins/packages/boomflow.diffpair-auto-detect/1.0.0/boomflow.diffpair-auto-detect-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：差分对自动识别与创建，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.teardrop-assistant",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "泪滴一键助手",
+        "en": "Teardrop Assistant"
+      },
+      "description": {
+        "zh": "Allegro 原生 SKILL 泪滴工具，支持预览计数、一键添加与安全移除引脚/过孔泪滴；写前输出完整受影响对象预览统计，支持带外取消检查点、首次写入前快照与交互式 Ctrl+Z 撤销边界。",
+        "en": "Native Allegro SKILL teardrop assistant supporting read-only preview counts, tapered fillet addition, and safe teardrop removal on pins and vias with bf_should_cancel checkpoints and interactive_undo / on_first_write recovery declarations."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "allegro"
+      ],
+      "runtimes": [
+        "skill"
+      ],
+      "trustTier": "official",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": null
+      },
+      "requiresCapabilities": [
+        "allegro.native.skill",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "allegro.write"
+      ],
+      "downloadUrl": "packages/boomflow.teardrop-assistant/1.0.0/boomflow.teardrop-assistant-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "31947dbf835946c8b1bd9838cf1a78d9e14e89bf5c58af546ad4f599b1b62cc6",
+      "sizeBytes": 12094,
+      "qualityScore": 95,
+      "tags": [
+        "teardrop",
+        "fillet",
+        "routing",
+        "via",
+        "pad",
+        "skill",
+        "allegro"
+      ],
+      "featured": true,
+      "order": 9,
+      "coverUrl": "/plugins/covers/boomflow.teardrop-assistant.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.teardrop-assistant.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.teardrop-assistant/1.0.0/boomflow.teardrop-assistant-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.teardrop-assistant",
+      "readme": "# boomflow.teardrop-assistant\r\n\r\nOfficial BoomFlow P3 showcase plugin (`runtime: \"skill\"`, `execution: \"native\"`) demonstrating a native Allegro SKILL tool paired with a declarative shadcn form, explicit pre-write preview counts, `bf_should_cancel()` cooperative cancellation checkpoints, and `interactive_undo` + `on_first_write` recovery declarations.\r\n\r\n## Features\r\n\r\n- **Preview-First Safety (`mode: \"preview\"`)**: Scans all eligible pins, vias, cline junctions, and existing teardrops without modifying the board.\r\n- **Tapered Teardrop Generation (`mode: \"add\"`)**: Creates smooth polygon fillets at pin/via-to-cline junctions using SPB 16.6-25.1 compatible `axlPathStart`/`axlPathLine`/`axlDBCreateShape` APIs with unit-safe `bf_to_db_units` conversion.\r\n- **Safe Removal (`mode: \"remove\"`)**: Deletes existing fillet shapes or shapes tagged with `BOOMFLOW_TEARDROP` within the selected filter scope.\r\n- **Pure ASCII & Namespaced**: 100% pure 7-bit ASCII source with all global procedures strictly prefixed `boomflow_teardrop_assistant_*` and safe interactive command `bf_boomflow_teardrop`.\r\n\r\n## Security & Execution Boundary\r\n\r\n- **Execution Mode**: `native` (`riskLevel: \"high\"` as native Allegro SKILL code; requires explicit user consent).\r\n- **MCP**: `mcp.expose: false`, `mcp.requiresConfirm: true` (production MCP blocks native writes).\r\n- **Recovery**: Requests `transaction: \"interactive_undo\"` and `backup: \"on_first_write\"`; host negotiates actual SPB undo capability.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_teardrop_assistant_run",
+          "host": "allegro",
+          "runtime": "skill",
+          "execution": "native",
+          "operations": []
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（31947dbf8359…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "ascii-namespace",
+            "title": "纯 7-bit ASCII 与命名空间隔离",
+            "summary": "原生 SKILL/Tcl 源码严格纯 ASCII 兼容 SPB 16.6–25.1，使用独立前缀/命名空间并遵守宿主恢复声明。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Inspect pins, vias, and clines",
+            "level": "elevated"
+          },
+          {
+            "id": "allegro.write",
+            "label": "修改 Allegro PCB 设计（需预览确认）",
+            "detail": "Add or remove teardrops in active Allegro board",
+            "level": "elevated"
+          },
+          {
+            "id": "native.eda.runtime",
+            "label": "原生 SKILL 脚本运行时",
+            "detail": "在 EDA 宿主进程中运行，安装和首次执行前桌面端会强制弹出高权限确认提示。",
+            "level": "elevated"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 12094,
+          "downloadSha256": "31947dbf835946c8b1bd9838cf1a78d9e14e89bf5c58af546ad4f599b1b62cc6",
+          "downloadUrl": "/plugins/packages/boomflow.teardrop-assistant/1.0.0/boomflow.teardrop-assistant-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：泪滴一键助手，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.capture-pdf-smart-export",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "原理图 PDF 智能导出",
+        "en": "Capture Smart PDF Export"
+      },
+      "description": {
+        "zh": "基于 OrCAD Capture 原生 Tcl 8.4 托管 DBO 作用域，枚举层次化 DSN 页面与器件属性，生成带书签与属性索引的智能 PDF 导出任务；严格限定文件写入范围在 $designDir 与 $pluginData 内。",
+        "en": "Native Tcl 8.4 OrCAD Capture plugin using BoomFlow managed DBO scopes to enumerate hierarchical DSN schematic pages and part properties, producing bookmark-enriched PDF exports strictly scoped to $designDir and $pluginData."
+      },
+      "category": "script",
+      "slot": null,
+      "hosts": [
+        "capture"
+      ],
+      "runtimes": [
+        "tcl"
+      ],
+      "trustTier": "official",
+      "riskLevel": "high",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": null,
+        "capture": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "capture.native.tcl",
+        "bridge.dropbox.v1"
+      ],
+      "permissions": [
+        "capture.read",
+        "fs.write"
+      ],
+      "downloadUrl": "packages/boomflow.capture-pdf-smart-export/1.0.0/boomflow.capture-pdf-smart-export-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "572e6d578a27eef0a2f5c60b3fba561e2551d0bd5d6c57af64eb481e9a952a4b",
+      "sizeBytes": 10725,
+      "qualityScore": 95,
+      "tags": [
+        "pdf",
+        "export",
+        "schematic",
+        "bookmarks",
+        "tcl",
+        "capture"
+      ],
+      "featured": false,
+      "order": 10,
+      "coverUrl": "/plugins/covers/boomflow.capture-pdf-smart-export.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.capture-pdf-smart-export.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.capture-pdf-smart-export/1.0.0/boomflow.capture-pdf-smart-export-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.capture-pdf-smart-export",
+      "readme": "# boomflow.capture-pdf-smart-export\r\n\r\nOfficial BoomFlow P3 showcase plugin (`runtime: \"tcl\"`, `execution: \"native\"`) demonstrating OrCAD Capture Tcl 8.4 compatibility (SPB 16.6-25.1), managed DBO scoped iteration, declarative `capture-page-picker` forms, and scoped `fs.write` permissions (`$designDir`, `$pluginData`).\r\n\r\n## Features\r\n\r\n- **Managed DBO Scopes**: Enumerates hierarchical pages, reused schematics, and effective Occurrence-aware part properties exclusively through BoomFlow managed `withParts` iterators (zero raw DBO pointer leaks, zero global pointer purges).\r\n- **Strict Tcl 8.4 Compatibility**: Pure 7-bit ASCII source enclosed in `namespace eval ::BoomFlowPlugin::boomflow_capture_pdf_smart_export`, with top-level declarations limited strictly to `variable` and `proc`.\r\n- **Smart Bookmark & Property Sidecar**: Emits structured hierarchical page + part property bookmark manifests alongside Capture PDF export and supports `dryRun` preview mode.\r\n- **Scoped Filesystem Permission**: Requests `fs.write` restricted to `[\"$designDir\", \"$pluginData\"]`, rejecting path traversal and non-ASCII output paths.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_capture_pdf_smart_export_run",
+          "host": "capture",
+          "runtime": "tcl",
+          "execution": "native",
+          "operations": []
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（572e6d578a27…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "ascii-namespace",
+            "title": "纯 7-bit ASCII 与命名空间隔离",
+            "summary": "原生 SKILL/Tcl 源码严格纯 ASCII 兼容 SPB 16.6–25.1，使用独立前缀/命名空间并遵守宿主恢复声明。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "capture.read",
+            "label": "读取 OrCAD Capture 原理图数据",
+            "detail": "Enumerate DSN schematic pages and properties",
+            "level": "elevated"
+          },
+          {
+            "id": "fs.write",
+            "label": "在受限目录（$designDir / $pluginData）写入文件",
+            "detail": "Export schematic PDF to chosen output directory（范围：$designDir, $pluginData）",
+            "level": "elevated"
+          },
+          {
+            "id": "native.eda.runtime",
+            "label": "原生 TCL 脚本运行时",
+            "detail": "在 EDA 宿主进程中运行，安装和首次执行前桌面端会强制弹出高权限确认提示。",
+            "level": "elevated"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 10725,
+          "downloadSha256": "572e6d578a27eef0a2f5c60b3fba561e2551d0bd5d6c57af64eb481e9a952a4b",
+          "downloadUrl": "/plugins/packages/boomflow.capture-pdf-smart-export/1.0.0/boomflow.capture-pdf-smart-export-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：原理图 PDF 智能导出，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.erp-part-enricher",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "ERP 料号增强与质检",
+        "en": "ERP Part Enricher & QA"
+      },
+      "description": {
+        "zh": "基于 QuickJS-ng 受控沙箱与最小字段投影，为 OrCAD Capture 悬停卡片提供本地标准料号库 ERP 编码、生命周期与封装核验（enrich:capture.hoverCard），并在设计体检中自动标记缺失 MPN 与封装/参数不匹配问题（check:design_qa）。",
+        "en": "Managed QuickJS-ng plugin providing Capture hover card ERP enrichment from minimal {mpn, footprint, value} projection (enrich:capture.hoverCard) and automated Design QA part validation (check:design_qa) plus standalone catalog inspection."
+      },
+      "category": "managed",
+      "slot": null,
+      "hosts": [
+        "capture"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "official",
+      "riskLevel": "low",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": null,
+        "capture": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "sandbox.quickjs.v1",
+        "hooks.v1"
+      ],
+      "permissions": [
+        "capture.read"
+      ],
+      "downloadUrl": "packages/boomflow.erp-part-enricher/1.0.0/boomflow.erp-part-enricher-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "1bfa4f5a61da35aabfa48996ca4c6e1b9aa1b675a40a129a09237a38f7daf044",
+      "sizeBytes": 12724,
+      "qualityScore": 97,
+      "tags": [
+        "erp",
+        "mpn",
+        "avl",
+        "hovercard",
+        "qa",
+        "hooks",
+        "quickjs",
+        "managed",
+        "capture"
+      ],
+      "featured": false,
+      "order": 11,
+      "coverUrl": "/plugins/covers/boomflow.erp-part-enricher.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.erp-part-enricher.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.erp-part-enricher/1.0.0/boomflow.erp-part-enricher-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.erp-part-enricher",
+      "readme": "# boomflow.erp-part-enricher\r\n\r\nOfficial BoomFlow P3 showcase plugin (`runtime: \"quickjs\"`, `execution: \"managed\"`) demonstrating managed Hook contracts (`enrich:capture.hoverCard` and `check:design_qa`) with strict minimal field projections and zero outbound network access.\r\n\r\n## Features\r\n\r\n- **`enrich:capture.hoverCard` (priority `50`, `timeoutMs: 1500`)**: Receives minimal `{ mpn, footprint, value }` fields, queries an embedded offline approved vendor list (AVL), and returns structured `[{ label, value, badge, link }]` cards with ERP item code, lifecycle status, stock/price, and footprint/value verification.\r\n- **`check:design_qa` (priority `50`, `timeoutMs: 3000`)**: Audits schematic parts and emits structured `{ ruleId, severity, objectKey, message }` findings for missing MPNs (`ERP_MISSING_MPN`), obsolete/NRND components (`ERP_PART_OBSOLETE`, `ERP_PART_NRND`), catalog package/value conflicts (`ERP_FOOTPRINT_MISMATCH`, `ERP_VALUE_MISMATCH`), and passive package-vs-rating heuristics (`ERP_FOOTPRINT_VALUE_MISMATCH`).\r\n- **Standalone Inspection (`plan`)**: Exposes a declarative tool page and read-only MCP command (`mcp.expose: true`, `mcp.requiresConfirm: false`) for full-design or single-MPN offline ERP lookup.\r\n\r\n## Security & Privacy\r\n\r\n- Requests `capture.read` only; `network`, `fs.read`, `fs.write`, `process`, and `capture.write` are explicitly `false`.\r\n- Declares minimal `projection` arrays on every hook so unnecessary schematic data never enters the sandbox.\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_erp_part_enricher_inspect",
+          "host": "capture",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": []
+        },
+        {
+          "id": "boomflow_erp_part_enricher_hover",
+          "host": "capture",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": []
+        },
+        {
+          "id": "boomflow_erp_part_enricher_qa",
+          "host": "capture",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": []
+        }
+      ],
+      "hooks": [
+        {
+          "event": "enrich:capture.hoverCard",
+          "command": "boomflow_erp_part_enricher_hover"
+        },
+        {
+          "event": "check:design_qa",
+          "command": "boomflow_erp_part_enricher_qa"
+        }
+      ],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（1bfa4f5a61da…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "quickjs-sandbox",
+            "title": "QuickJS-ng 受控沙箱执行",
+            "summary": "仅读取深度冻结的只读 EDA IR，无文件系统/网络/进程逃逸，写入变更严格经 Plan → Preview → Apply 冻结确认。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "capture.read",
+            "label": "读取 OrCAD Capture 原理图数据",
+            "detail": "Read minimal part MPN/footprint/value fields for local catalog enrichment",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 12724,
+          "downloadSha256": "1bfa4f5a61da35aabfa48996ca4c6e1b9aa1b675a40a129a09237a38f7daf044",
+          "downloadUrl": "/plugins/packages/boomflow.erp-part-enricher/1.0.0/boomflow.erp-part-enricher-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：ERP 料号增强与质检，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    },
+    {
+      "id": "boomflow.bom-netlist-diff",
+      "publisher": "boomflow",
+      "publisherId": "official:boomflow",
+      "version": "1.0.0",
+      "displayName": {
+        "zh": "原理图 BOM 与 Allegro 网表差异",
+        "en": "BOM vs Netlist Diff"
+      },
+      "description": {
+        "zh": "基于隔离 WebUI iframe (@boomflow/sdk) 与 QuickJS-ng 受控沙箱，显式绑定 OrCAD Capture 原理图快照与 Allegro PCB 板卡快照，精准核验位号缺失、多出器件、封装不匹配与阻容参数差异，支持 DNP 过滤、差异高亮与大表格渲染预算。",
+        "en": "Isolated WebUI iframe (@boomflow/sdk) and managed QuickJS-ng plugin that explicitly binds OrCAD Capture Schematic IR and Allegro Board IR snapshots to compare refdes coverage, footprints, and component values with DNP filtering, mismatch highlighting, and large-table rendering budgets."
+      },
+      "category": "webui",
+      "slot": null,
+      "hosts": [
+        "allegro",
+        "capture"
+      ],
+      "runtimes": [
+        "quickjs"
+      ],
+      "trustTier": "official",
+      "riskLevel": "medium",
+      "isOpaque": false,
+      "license": "MIT",
+      "repository": "https://github.com/boomflow-eda/boomflow-plugins",
+      "engines": {
+        "boomflow": ">=0.3.28",
+        "pluginApi": 1,
+        "allegro": ">=16.6 <=25.1",
+        "capture": ">=16.6 <=25.1"
+      },
+      "requiresCapabilities": [
+        "ui.webui.iframe.v1",
+        "ir.board.v1",
+        "ir.schematic.v1",
+        "sandbox.quickjs.v1"
+      ],
+      "permissions": [
+        "allegro.read",
+        "capture.read"
+      ],
+      "downloadUrl": "packages/boomflow.bom-netlist-diff/1.0.0/boomflow.bom-netlist-diff-1.0.0.bfpkg",
+      "fallbackUrls": [],
+      "downloadSha256": "22d25d807612ad88caacb0219acb82dc43016390a86baf0326aedcaf25599bb1",
+      "sizeBytes": 28695,
+      "qualityScore": 98,
+      "tags": [
+        "bom",
+        "netlist",
+        "diff",
+        "webui",
+        "quickjs",
+        "managed",
+        "allegro",
+        "capture"
+      ],
+      "featured": true,
+      "order": 12,
+      "coverUrl": "/plugins/covers/boomflow.bom-netlist-diff.svg",
+      "screenshots": [
+        "/plugins/covers/boomflow.bom-netlist-diff.svg"
+      ],
+      "publicDownloadUrl": "/plugins/packages/boomflow.bom-netlist-diff/1.0.0/boomflow.bom-netlist-diff-1.0.0.bfpkg",
+      "sourceRepoUrl": "https://github.com/boooomkoko/BoomFlow/tree/main/plugins-catalog/plugins/boomflow.bom-netlist-diff",
+      "readme": "# boomflow.bom-netlist-diff\r\n\r\nOfficial BoomFlow P4 WebUI showcase plugin (`renderer: \"webui\"`, `runtime: \"quickjs\"`, `execution: \"managed\"`) demonstrating:\r\n\r\n- **Strict WebUI iframe isolation**: served exclusively from `ui/` under `sandbox=\"allow-scripts\"` with `connect-src 'none'`, zero inline scripts, zero forbidden browser storage or network APIs, communicating strictly via `@boomflow/sdk` (`bf.ready()`, `bf.storage.*`, `bf.ir.*`, `bf.command.plan()`, `bf.log()`).\r\n- **Explicit Dual-Snapshot Binding**: explicitly fetches and displays BOTH the Allegro Board IR `snapshotId` (`boardSnapshotId`) and the OrCAD Capture Schematic IR `snapshotId` (`schematicSnapshotId`) before running the diff.\r\n- **Managed QuickJS-ng Comparator (`src/index.js`)**: classifies `matched`, `missing_in_pcb`, `extra_in_pcb`, `footprint_mismatch`, and `value_mismatch`, skips DNP/DNR parts when `ignoreDnp` is enabled, enforces `maxRows` truncation (`truncated: true`), and proposes read-only `highlightItems.v1` operations for mismatched/extra PCB parts.\r\n- **Large-Table Rendering Budget**: caps visible DOM rows at 200 per page with pagination and host-synced CSS custom property theming across all BoomFlow light/dark styles from `400px` sidebar width to desktop workbench width.\r\n\r\n## Verification\r\n\r\n```pwsh\r\nbfpm check --json plugins-catalog/plugins/boomflow.bom-netlist-diff\r\nbfpm test --json plugins-catalog/plugins/boomflow.bom-netlist-diff\r\n```\r\n\r\n## License\r\n\r\nMIT\r\n",
+      "changelog": "",
+      "commands": [
+        {
+          "id": "boomflow_bom_netlist_diff_compare",
+          "host": "allegro",
+          "runtime": "quickjs",
+          "execution": "managed",
+          "operations": [
+            "highlightItems.v1"
+          ]
+        }
+      ],
+      "hooks": [],
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "scorecard": {
+        "healthScore": 4,
+        "healthLabel": "优秀",
+        "reviewStatus": "passed",
+        "reviewLabel": "已通过",
+        "reviewScore": 4,
+        "passed": [
+          {
+            "id": "integrity",
+            "title": "制品完整性校验",
+            "summary": "确定性 .bfpkg 归档与 SHA-256（22d25d807612…）一致。"
+          },
+          {
+            "id": "manifest-v1",
+            "title": "Manifest v1 契约合规",
+            "summary": "通过 bfpm check 静态安全扫描与安全解包边界校验（≤50 MB / ≤500 文件），SPDX 协议 MIT。"
+          },
+          {
+            "id": "transparency",
+            "title": "源码透明可审计",
+            "summary": "全明文开源代码，零加密二进制（.ile/.cxt/.dll）或混淆脚本。"
+          },
+          {
+            "id": "webui-isolation",
+            "title": "隔离 WebUI iframe + QuickJS-ng 沙箱",
+            "summary": "界面通过 bfplugin:// 协议与 sandbox=\"allow-scripts\" 隔离运行，禁用直连网络与本地存储，仅经 @boomflow/sdk RPC 通信。"
+          }
+        ],
+        "capabilities": [
+          {
+            "id": "allegro.read",
+            "label": "读取 Allegro PCB 板卡数据",
+            "detail": "Read Allegro PCB component refdes, footprint, and netlist summary",
+            "level": "standard"
+          },
+          {
+            "id": "capture.read",
+            "label": "读取 OrCAD Capture 原理图数据",
+            "detail": "Read Capture schematic BOM parts, footprints, and values",
+            "level": "standard"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-27",
+          "sizeBytes": 28695,
+          "downloadSha256": "22d25d807612ad88caacb0219acb82dc43016390a86baf0326aedcaf25599bb1",
+          "downloadUrl": "/plugins/packages/boomflow.bom-netlist-diff/1.0.0/boomflow.bom-netlist-diff-1.0.0.bfpkg",
+          "notes": "首发版本 v1.0.0：原理图 BOM 与 Allegro 网表差异，已通过 Manifest v1 契约校验与确定性 .bfpkg 打包。"
+        }
+      ]
+    }
+  ]
+}

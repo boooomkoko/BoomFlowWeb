@@ -12,15 +12,15 @@ import { DotPattern } from '@/components/dot-pattern'
 const stats = [
   {
     icon: Layers,
-    value: '16.6 – 24.1',
+    value: '16.6 – 25.1',
     label: '全系列 SPB 兼容',
-    description: '32 位 16.6 (Tcl 8.4 + step pkg map) 至 24.1 多版本隔离',
+    description: '32 位 16.6 (Tcl 8.4 + step pkg map) 至 25.1 多版本隔离',
   },
   {
     icon: Package,
-    value: '21 款',
-    label: '内置 EDA 效率工具',
-    description: 'Capture 5 款 + Allegro 17 款，覆盖建库、体检、对比到发板',
+    value: '全流程',
+    label: 'EDA 工具与插件生态',
+    description: '覆盖建库、建板、布局布线、体检对比到发板，支持插件扩展',
   },
   {
     icon: Cpu,

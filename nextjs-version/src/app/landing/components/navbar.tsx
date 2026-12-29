@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Download, Menu, Settings, X, Moon, Sun, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -25,12 +25,11 @@ import { useTheme } from '@/hooks/use-theme'
 import { GITHUB_REPO_URL, useLatestGithubRelease } from '@/lib/github-release'
 
 const navigationItems = [
-  { name: '首页', href: '#hero' },
-  { name: '核心亮点', href: '#features' },
-  { name: '21 款工具', href: '#toolbox' },
-  { name: 'MCP 生态', href: '#mcp' },
-  { name: '下载', href: '#pricing' },
-  { name: '常见问题', href: '#faq' },
+  { name: '首页', href: '/', matchPrefix: '/' },
+  { name: '插件', href: '/plugins/', matchPrefix: '/plugins' },
+  { name: '文档', href: '/docs/', matchPrefix: '/docs' },
+  { name: '更新日志', href: '/changelog/', matchPrefix: '/changelog' },
+  { name: '下载', href: '/download/', matchPrefix: '/download' },
 ]
 
 const smoothScrollTo = (targetId: string) => {
@@ -41,53 +40,79 @@ const smoothScrollTo = (targetId: string) => {
         behavior: 'smooth',
         block: 'start',
       })
+      return true
     }
   }
+  return false
 }
 
 export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => void }) {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
+  const isHomePage = pathname === '/' || pathname === '/landing' || pathname === '/landing/'
   const { setTheme, theme } = useTheme()
   const release = useLatestGithubRelease()
+
+  const isNavActive = (matchPrefix: string | null) => {
+    if (!matchPrefix) return false
+    if (matchPrefix === '/') return isHomePage
+    return Boolean(pathname?.startsWith(matchPrefix))
+  }
+
+  const resolveHref = (href: string) => {
+    if (href.startsWith('#') && !isHomePage) {
+      return `/${href}`
+    }
+    return href
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/65">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center">
           <Link
-            href="#hero"
+            href={isHomePage ? '#hero' : '/'}
             className="flex items-center gap-2.5 cursor-pointer group"
             onClick={(e) => {
-              e.preventDefault()
-              smoothScrollTo('#hero')
+              if (isHomePage && smoothScrollTo('#hero')) {
+                e.preventDefault()
+              }
             }}
           >
             <Logo size={30} className="transition-transform duration-300 group-hover:scale-105" />
             <span className="font-bold text-base tracking-tight">BoomFlow</span>
           </Link>
-          <Badge variant="secondary" className="hidden sm:inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full">
-            MIT 开源
-          </Badge>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation (Paseo-inspired clean top-level links) */}
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList className="gap-1">
-            {navigationItems.map((item) => (
-              <NavigationMenuItem key={item.name}>
-                <NavigationMenuLink
-                  href={item.href}
-                  className="group inline-flex h-9 w-max items-center justify-center rounded-md px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus:text-foreground focus:outline-none cursor-pointer"
-                  onClick={(e: React.MouseEvent) => {
-                    e.preventDefault()
-                    smoothScrollTo(item.href)
-                  }}
-                >
-                  {item.name}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
+            {navigationItems.map((item) => {
+              const targetHref = resolveHref(item.href)
+              const active = isNavActive(item.matchPrefix)
+              return (
+                <NavigationMenuItem key={item.name}>
+                  <NavigationMenuLink asChild>
+                    <Link
+                      href={targetHref}
+                      className={`group inline-flex h-9 w-max items-center justify-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:bg-muted/60 hover:text-foreground focus:text-foreground focus:outline-none cursor-pointer ${
+                        active ? 'bg-muted text-foreground' : 'text-muted-foreground'
+                      }`}
+                      onClick={(e) => {
+                        if (item.href === '/' && isHomePage && smoothScrollTo('#hero')) {
+                          e.preventDefault()
+                        } else if (item.href.startsWith('#') && isHomePage && smoothScrollTo(item.href)) {
+                          e.preventDefault()
+                        }
+                      }}
+                    >
+                      {item.name}
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              )
+            })}
           </NavigationMenuList>
         </NavigationMenu>
 
@@ -112,13 +137,12 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
           <Button
             size="sm"
             className="cursor-pointer gap-1.5 px-4 shadow-xs"
-            onClick={(e) => {
-              e.preventDefault()
-              smoothScrollTo('#pricing')
-            }}
+            asChild
           >
-            <Download className="h-4 w-4" />
-            <span>免费下载</span>
+            <Link href="/download/">
+              <Download className="h-4 w-4" />
+              <span>免费下载</span>
+            </Link>
           </Button>
         </div>
 
@@ -168,39 +192,44 @@ export function LandingNavbar({ onSettingsClick }: { onSettingsClick?: () => voi
                 {/* Navigation Links */}
                 <div className="flex-1 overflow-y-auto">
                   <nav className="p-5 space-y-1">
-                    {navigationItems.map((item) => (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        className="flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors hover:bg-accent hover:text-accent-foreground cursor-pointer"
-                        onClick={(e) => {
-                          setIsOpen(false)
-                          if (item.href.startsWith('#')) {
-                            e.preventDefault()
-                            setTimeout(() => smoothScrollTo(item.href), 100)
-                          }
-                        }}
-                      >
-                        {item.name}
-                      </a>
-                    ))}
+                    {navigationItems.map((item) => {
+                      const targetHref = resolveHref(item.href)
+                      const active = isNavActive(item.matchPrefix)
+                      return (
+                        <Link
+                          key={item.name}
+                          href={targetHref}
+                          className={`flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors hover:bg-muted/70 hover:text-foreground cursor-pointer ${
+                            active ? 'bg-muted text-foreground' : 'text-muted-foreground'
+                          }`}
+                          onClick={(e) => {
+                            setIsOpen(false)
+                            if (item.href === '/' && isHomePage) {
+                              e.preventDefault()
+                              setTimeout(() => smoothScrollTo('#hero'), 100)
+                            } else if (item.href.startsWith('#') && isHomePage) {
+                              e.preventDefault()
+                              setTimeout(() => smoothScrollTo(item.href), 100)
+                            }
+                          }}
+                        >
+                          {item.name}
+                        </Link>
+                      )
+                    })}
                   </nav>
                 </div>
 
                 {/* Footer Actions */}
                 <div className="border-t p-5 space-y-3">
                   <Button size="lg" className="w-full cursor-pointer gap-2" asChild>
-                    <a
-                      href="#pricing"
-                      onClick={(e) => {
-                        setIsOpen(false)
-                        e.preventDefault()
-                        setTimeout(() => smoothScrollTo('#pricing'), 100)
-                      }}
+                    <Link
+                      href="/download/"
+                      onClick={() => setIsOpen(false)}
                     >
                       <Download className="h-4 w-4" />
                       <span>免费下载 Windows 版</span>
-                    </a>
+                    </Link>
                   </Button>
                   <Button size="lg" variant="outline" className="w-full cursor-pointer gap-2" asChild>
                     <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">

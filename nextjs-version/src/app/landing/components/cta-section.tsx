@@ -28,9 +28,9 @@ export function CTASection() {
                   MIT 协议开源
                 </span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
-                <span>SPB 16.6 – 24.1 全支持</span>
+                <span>SPB 16.6 – 25.1 全支持</span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
-                <span>21 款内置工具</span>
+                <span>全流程工具与插件</span>
                 <Separator orientation="vertical" className="!h-4 hidden sm:block" />
                 <span>免装 Node.js / Python</span>
               </div>
@@ -49,7 +49,7 @@ export function CTASection() {
               </h2>
 
               <p className="text-muted-foreground mx-auto max-w-2xl text-base sm:text-lg text-balance leading-relaxed">
-                一键安装，自动识别本机 Cadence SPB 16.6 – 24.1 路径并配置桥接；支持国内主源高速 OTA 与 GitHub Releases 自动回退，内置大厂级制板工艺图与四大宽屏工作台。
+                一键安装，自动识别本机 Cadence SPB 16.6 – 25.1 路径并配置桥接；支持国内主源高速 OTA 与 GitHub Releases 自动回退，内置大厂级制板工艺图、工程工作台与开放插件体系。
               </p>
             </div>
 

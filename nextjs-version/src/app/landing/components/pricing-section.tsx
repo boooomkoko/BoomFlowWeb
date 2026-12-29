@@ -26,8 +26,8 @@ import {
 } from '@/lib/github-release'
 
 const compatibilityItems = [
-  '内置 21 款效率工具（Capture 5 款 + Allegro 17 款），含 Gerber V2 制板工艺图与四大宽屏工作台',
-  'Cadence SPB 16.6 – 24.1 全支持（含 16.6 32 位 / Tcl 8.4 / step pkg map 与多版本隔离）',
+  '内置覆盖 OrCAD Capture 与 Allegro PCB 全流程的常用效率工具、工程工作台与开放插件体系',
+  'Cadence SPB 16.6 – 25.1 全支持（含 16.6 32 位 / Tcl 8.4 / step pkg map 与多版本隔离）',
   '提供 NSIS 一键安装版与免安装便携版（便携版数据独立存于同级 data/ 目录，解压即用不写 AppData）',
   'Windows 10 / 11（64 位），内置纯 Go 原生桥接，终端免装 Node.js / Python，全线支持透明加密兼容模式',
   '全部 SKILL / Tcl 明文开源，国内主源高速 OTA + GitHub 自动回退（便携版检测到新版后跳转 GitHub 下载更新）',

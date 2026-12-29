@@ -10,9 +10,9 @@ function normalizeSiteUrl(raw?: string): string {
 export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL)
 export const SITE_NAME = 'BoomFlow'
 export const SITE_TITLE =
-  'BoomFlow - 开源 Cadence SPB 16.6–24.1 OrCAD Capture & Allegro PCB 效率工作台'
+  'BoomFlow - 开源 Cadence SPB 16.6–25.1 OrCAD Capture & Allegro PCB 效率工作台'
 export const SITE_DESCRIPTION =
-  'BoomFlow 是一款基于 MIT 协议开源免费的 Windows 桌面效率工作台，原生兼容 Cadence SPB 16.6 – 24.1（Allegro PCB Editor & OrCAD Capture）。零 Node.js / Python 依赖，内置 Gerber 一键导出 V2 与大厂级制板工艺图套件、封装库工作台（Footprint Hub）、交互式位号图（iBOM）、PCB 全层对比、Capture 属性管理 & 真 .xlsx BOM、立创商城一键建库（100 mil 网格对齐 + 3D STEP 去标）与 ENV 快捷键管理等 21 款工具，并同源开源 boomflow-cadence-mcp 支持 AI 自动化设计。'
+  'BoomFlow 是一款基于 MIT 协议开源免费的 Windows 桌面效率工作台，原生兼容 Cadence SPB 16.6 – 25.1（Allegro PCB Editor & OrCAD Capture）。零 Node.js / Python 依赖，内置 Gerber 一键导出 V2 与大厂级制板工艺图套件、封装库工作台（Footprint Hub）、交互式位号图（iBOM）、PCB 全层对比、Capture 属性管理 & 真 .xlsx BOM、立创商城一键建库及开放插件生态，并同源开源 boomflow-cadence-mcp 支持 AI 自动化设计。'
 
 export const SITE_KEYWORDS = [
   'BoomFlow',
@@ -74,13 +74,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     value: 'item-1',
     question: 'BoomFlow 是完全免费且开源的吗？',
     answer:
-      '是的。BoomFlow 采用 MIT 协议在 GitHub 完全开源，包含前端、Rust 后端、Go 原生桥接服务以及全部明文 SKILL/Tcl 脚本，内置全部 21 款效率工具永久免费、无任何付费墙或功能限制，欢迎提交 PR 共建。',
+      '是的。BoomFlow 采用 MIT 协议在 GitHub 完全开源，包含前端、Rust 后端、Go 原生桥接服务以及全部明文 SKILL/Tcl 脚本，全部内置效率工具永久免费、无任何付费墙或功能限制，欢迎提交 PR 共建。',
   },
   {
     value: 'item-2',
     question: '支持哪些 Cadence SPB 版本（包括 16.6 吗）？多版本共存会冲突吗？',
     answer:
-      '全面支持 Windows 10 / 11（64 位）上的 Cadence SPB 16.6 – 24.1（含 SPB_16.6 / OrCAD_16.6 32 位 + Tcl 8.4，以及 17.2 / 17.4 / 22.1 / 23.1 / 24.1 64 位版本）。内置多版本自动探测、单版本 PATH / pcbenv / License 缓存隔离与 PE 位数自动配对，并为缺乏 axlStepSet 的 SPB 16.6 自动补齐 step pkg map 3D STEP 绑定，杜绝 0xC000007B 与退出报错。',
+      '全面支持 Windows 10 / 11（64 位）上的 Cadence SPB 16.6 – 25.1（含 SPB_16.6 / OrCAD_16.6 32 位 + Tcl 8.4，以及 17.2 / 17.4 / 22.1 / 23.1 / 24.1 / 25.1 64 位版本）。内置多版本自动探测、单版本 PATH / pcbenv / License 缓存隔离与 PE 位数自动配对，并为缺乏 axlStepSet 的 SPB 16.6 自动补齐 step pkg map 3D STEP 绑定，杜绝 0xC000007B 与退出报错。',
   },
   {
     value: 'item-3',

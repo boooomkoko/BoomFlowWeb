@@ -1,45 +1,39 @@
-name: Deploy Template to ShadcnStore
+name: Deploy BoomFlowWeb to Server
 
 on:
+  push:
+    branches:
+      - main
+  repository_dispatch:
+    types:
+      - boomflow-content-updated
   workflow_dispatch:
     inputs:
-      environment:
-        description: 'Environment to deploy template to'
-        required: true
-        default: 'production'
-        type: choice
-        options:
-          - production
-          - staging
+      boomflow_ref:
+        description: "BoomFlow repo branch or tag to sync content from"
+        required: false
+        default: "main"
+
+concurrency:
+  group: deploy-boomflowweb
+  cancel-in-progress: false
 
 jobs:
-  deploy-template:
+  build-and-deploy:
     runs-on: ubuntu-latest
-
-    # Determine environment
-    env:
-      DEPLOY_ENV: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.environment || 'production' }}
-      TEMPLATE_NAME: shadcn-dashboard-landing-template
-      TEMPLATE_TYPE: dashboard
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout code
+      - name: Checkout BoomFlowWeb
         uses: actions/checkout@v4
 
-      - name: Setup deployment variables
-        id: deploy-vars
-        run: |
-          echo "RELEASE_NAME=template_$(date +%Y%m%d_%H%M%S)" >> $GITHUB_OUTPUT
-          echo "BASE_URL=/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}/" >> $GITHUB_OUTPUT
-          echo "BASENAME=/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}" >> $GITHUB_OUTPUT
-          echo "TEMPLATE_DIR=/var/www/shadcnstore/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}" >> $GITHUB_OUTPUT
-
-          if [[ "${{ env.DEPLOY_ENV }}" == "production" ]]; then
-            echo "DOMAIN=shadcnstore.com" >> $GITHUB_OUTPUT
-          else
-            echo "DOMAIN=staging.shadcnstore.com" >> $GITHUB_OUTPUT
-            echo "TEMPLATE_DIR=/var/www/shadcnstore/templates-staging/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}" >> $GITHUB_OUTPUT
-          fi
+      - name: Checkout BoomFlow content source (plugins, releases, SDK & Skill)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.BOOMFLOW_SOURCE_REPO || 'boooomkoko/BoomFlow' }}
+          ref: ${{ github.event.inputs.boomflow_ref || github.event.client_payload.ref || 'main' }}
+          path: _boomflow_src
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -49,179 +43,121 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Setup pnpm cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          node-version: "20"
+          cache: "pnpm"
+          cache-dependency-path: nextjs-version/pnpm-lock.yaml
 
       - name: Install dependencies
-        working-directory: ./vite-version
-        run: |
-          pnpm install --frozen-lockfile
+        working-directory: nextjs-version
+        run: pnpm install --frozen-lockfile
 
-      - name: Build template
-        working-directory: ./vite-version
+      - name: Sync content, typecheck & build static export
+        working-directory: nextjs-version
         env:
-          BASE_URL: ${{ steps.deploy-vars.outputs.BASE_URL }}
-          BASENAME: ${{ steps.deploy-vars.outputs.BASENAME }}
-          VITE_GTM_ID: ${{ secrets.VITE_GTM_ID }}
+          BOOMFLOW_REPO_DIR: ${{ github.workspace }}/_boomflow_src
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://flow.boooom.cn' }}
+          NEXT_PUBLIC_GITHUB_REPO: ${{ vars.NEXT_PUBLIC_GITHUB_REPO || 'boooomkoko/BoomFlow' }}
+          NEXT_PUBLIC_GITHUB_MCP_REPO: ${{ vars.NEXT_PUBLIC_GITHUB_MCP_REPO || 'boooomkoko/boomflow-cadence-mcp' }}
+          NEXT_PUBLIC_OTA_BASE_URL: ${{ vars.NEXT_PUBLIC_OTA_BASE_URL || 'https://ota.flow.boooom.cn' }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BAIDU_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
         run: |
-          echo "🔨 Building template with configuration:"
-          echo "  Base URL: $BASE_URL"
-          echo "  Basename: $BASENAME"
-          echo "  Environment: ${{ env.DEPLOY_ENV }}"
-          echo "  GTM ID: ${VITE_GTM_ID:0:7}***" # Show only first 7 chars for security
+          pnpm run sync:content
+          pnpm exec tsc --noEmit
+          pnpm run build
 
-          # Clean previous build
-          rm -rf dist/
-
-          # Build with deployment configuration
-          VITE_BASENAME="$BASENAME" VITE_GTM_ID="$VITE_GTM_ID" pnpm exec vite build --base="$BASE_URL"
-
-          # Verify build output
-          echo "📁 Build output:"
-          ls -la dist/ | head -10
-
-          # Create build info file
-          echo "Template: ${{ env.TEMPLATE_NAME }}" > dist/build-info.txt
-          echo "Type: ${{ env.TEMPLATE_TYPE }}" >> dist/build-info.txt
-          echo "Release: ${{ steps.deploy-vars.outputs.RELEASE_NAME }}" >> dist/build-info.txt
-          echo "Environment: ${{ env.DEPLOY_ENV }}" >> dist/build-info.txt
-          echo "Base URL: $BASE_URL" >> dist/build-info.txt
-          echo "Commit: ${{ github.sha }}" >> dist/build-info.txt
-          echo "Built at: $(date -u)" >> dist/build-info.txt
-
-      - name: Configure SSH
+      - name: Verify static export artifacts
+        working-directory: nextjs-version
         run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
+          set -e
+          for f in \
+            out/index.html \
+            out/plugins/index.html \
+            out/plugins/index.json \
+            out/docs/index.html \
+            out/docs/plugin-sdk/index.html \
+            out/docs/plugin-sdk/SKILL.md \
+            out/docs/plugin-sdk/llms.txt \
+            out/schemas/plugin/v1.json \
+            out/changelog/index.html \
+            out/download/index.html \
+            out/sitemap.xml; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required static artifact: $f" >&2
+              exit 1
+            fi
+          done
+          echo "All required static artifacts verified."
 
-          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-
-          ssh-keyscan -p 1705 46.202.179.245 >> ~/.ssh/known_hosts
-
-          cat >>~/.ssh/config <<EOF
-          Host deploy-server
-            HostName 46.202.179.245
-            Port 1705
-            User github-deploy
-            IdentityFile ~/.ssh/deploy_key
-            StrictHostKeyChecking no
-            IdentitiesOnly yes
-          EOF
-
-          chmod 600 ~/.ssh/config
-
-      - name: Deploy template to server
+      - name: Validate deployment secrets
         env:
-          TEMPLATE_DIR: ${{ steps.deploy-vars.outputs.TEMPLATE_DIR }}
-          RELEASE_NAME: ${{ steps.deploy-vars.outputs.RELEASE_NAME }}
-          DOMAIN: ${{ steps.deploy-vars.outputs.DOMAIN }}
-        working-directory: ./vite-version
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_REMOTE_DIR: ${{ secrets.DEPLOY_REMOTE_DIR }}
         run: |
-          echo "🚀 Starting template deployment to ${{ env.DEPLOY_ENV }} environment..."
-
-          # Create template directory structure on server
-          ssh deploy-server "
-            set -e
-            echo '📁 Setting up template directory structure...'
-
-            # Ensure template directory structure exists
-            sudo mkdir -p $TEMPLATE_DIR/{releases,shared}
-            sudo chown -R github-deploy:github-deploy $TEMPLATE_DIR
-
-            # Create new release directory
-            RELEASE_DIR=$TEMPLATE_DIR/releases/$RELEASE_NAME
-            mkdir -p \$RELEASE_DIR
-
-            echo '✅ Release directory created: \$RELEASE_DIR'
-          "
-
-          # Upload built template
-          echo "📤 Uploading built template..."
-          rsync -avz --delete \
-            --exclude='.git' \
-            --exclude='node_modules' \
-            --exclude='src' \
-            --exclude='public' \
-            --exclude='*.config.*' \
-            --exclude='package*.json' \
-            dist/ deploy-server:$TEMPLATE_DIR/releases/$RELEASE_NAME/
-
-          # Complete deployment on server
-          ssh deploy-server "
-            set -e
-            RELEASE_DIR=$TEMPLATE_DIR/releases/$RELEASE_NAME
-
-            echo '🔗 Updating current symlink...'
-
-            # Update current symlink
-            if [ -L '$TEMPLATE_DIR/current' ] || [ -e '$TEMPLATE_DIR/current' ]; then
-              rm -rf $TEMPLATE_DIR/current
+          missing=0
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_REMOTE_DIR; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub Secret: $name" >&2
+              missing=1
             fi
-            ln -sfn $TEMPLATE_DIR/releases/$RELEASE_NAME $TEMPLATE_DIR/current
-
-            # Set proper permissions
-            chmod -R 755 $TEMPLATE_DIR/current
-
-            echo '🧹 Cleaning up old releases...'
-            # Keep last 3 template releases only
-            cd $TEMPLATE_DIR/releases
-            if [ \$(ls -1 | wc -l) -gt 3 ]; then
-              ls -t | tail -n +4 | xargs -I {} rm -rf {}
-              echo '✅ Old releases cleaned up'
-            else
-              echo 'ℹ️  No old releases to clean up'
-            fi
-
-            echo '✅ Template deployment completed!'
-            echo '📂 Template location: $TEMPLATE_DIR/current'
-            echo '🔗 Accessible at: https://$DOMAIN/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}/'
-          "
-
-      - name: Health check
-        run: |
-          sleep 5
-          echo "🏥 Performing health check..."
-
-          TEMPLATE_URL="https://${{ steps.deploy-vars.outputs.DOMAIN }}/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}/"
-
-          response=$(curl -s -o /dev/null -w "%{http_code}" "$TEMPLATE_URL")
-          if [ $response -eq 200 ]; then
-            echo "✅ Template is healthy and responding!"
-            echo "🌐 Template URL: $TEMPLATE_URL"
-          else
-            echo "❌ Health check failed with status: $response"
-            echo "🔍 Checking template directory on server..."
-            ssh deploy-server "ls -la ${{ steps.deploy-vars.outputs.TEMPLATE_DIR }}/current/ | head -10" || true
-            echo "🔍 Checking nginx error logs..."
-            ssh deploy-server "sudo tail -20 /var/log/nginx/error.log" || true
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Configure DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_REMOTE_DIR (and optional DEPLOY_PORT) in Repository Settings -> Secrets and variables -> Actions." >&2
             exit 1
           fi
 
-      - name: Notify deployment status
-        if: always()
+      - name: Deploy static site to 1Panel server via rsync over SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_REMOTE_DIR: ${{ secrets.DEPLOY_REMOTE_DIR }}
         run: |
-          TEMPLATE_URL="https://${{ steps.deploy-vars.outputs.DOMAIN }}/templates/${{ env.TEMPLATE_TYPE }}/${{ env.TEMPLATE_NAME }}/"
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
 
-          if [ "${{ job.status }}" == "success" ]; then
-            echo "🎉 Template deployment to ${{ env.DEPLOY_ENV }} completed successfully!"
-            echo "🌐 Template: $TEMPLATE_URL"
-            echo "📦 Release: ${{ steps.deploy-vars.outputs.RELEASE_NAME }}"
-            echo "📋 Template Type: ${{ env.TEMPLATE_TYPE }}"
-            echo "🏷️  Template Name: ${{ env.TEMPLATE_NAME }}"
-          else
-            echo "❌ Template deployment to ${{ env.DEPLOY_ENV }} failed!"
-            echo "🔍 Check the logs above for detailed error information"
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+          # Normalize remote directory without trailing slash for mkdir, add trailing slash for rsync target
+          REMOTE_DIR="${DEPLOY_REMOTE_DIR%/}"
+          if [ -z "$REMOTE_DIR" ] || [ "$REMOTE_DIR" = "/" ]; then
+            echo "Refusing to deploy to root directory '/'!" >&2
+            exit 1
           fi
+
+          SSH_CMD="ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT} -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
+
+          $SSH_CMD "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${REMOTE_DIR}'"
+
+          # Preserve 1Panel ACME SSL challenge dir and protected dotfiles while syncing cleanly
+          rsync -az --delete --delay-updates --human-readable --stats \
+            --exclude='.well-known' \
+            --exclude='.well-known/**' \
+            --exclude='.user.ini' \
+            --exclude='.htaccess' \
+            -e "$SSH_CMD" \
+            nextjs-version/out/ \
+            "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_DIR}/"
+
+      - name: Post-deploy HTTP health check
+        env:
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://flow.boooom.cn' }}
+        run: |
+          set -e
+          BASE="${SITE_URL%/}"
+          for path in "/" "/plugins/index.json" "/docs/plugin-sdk/SKILL.md" "/changelog/" "/download/"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "${BASE}${path}")
+            echo "GET ${BASE}${path} -> HTTP ${code}"
+            if [ "$code" != "200" ]; then
+              echo "Health check failed for ${BASE}${path} (HTTP ${code})" >&2
+              exit 1
+            fi
+          done
