@@ -410,7 +410,7 @@ BoomFlow 内置纯 Go 原生桥接程序，**终端电脑无需安装 Node.js、
 
 - **全局快搜**：按下 <kbd>Ctrl</kbd>+<kbd>K</kbd> 支持中文名、英文缩写与拼音首字母检索工具。
 - **宽窄窗口切换**：平时以 \`400px\` 侧边栏贴边使用，随时点击顶栏按钮展开宽屏工作台。
-- **开启插件市场**：在 **设置页 → 插件市场与运行时 (Beta)** 开启后，首页解锁「插件市场」标签，支持在线安装 [插件广场](/plugins/) 扩展或导入本地 \`.bfpkg\` 包。
+- **开启插件市场**：\`v0.4.2+\` 默认开启首页「插件市场」标签，支持在线安装 [插件广场](/plugins/) 扩展、导入本地 \`.bfpkg\` 包，或点击 **「挂载开发目录」** 一键热重载调试本地插件（也可在设置页随时关闭）。
 - **安全模式排障**：如第三方原生脚本出现异常，可启动时按住 <kbd>Shift</kbd>、附加 \`--safe-mode\`，或在系统托盘选择「以安全模式重启」临时禁用插件。
 `
 }
@@ -482,6 +482,7 @@ bfpm init --template declarative --publisher yourname --name via-audit
 用你的 AI Agent 打开 \`yourname.via-audit\` 目录，像跟同事沟通一样直接说业务需求即可，例如：
 
 - 「统计当前 Allegro PCB 所有过孔的钻孔尺寸分布，支持按阈值筛选并高亮超限过孔，补齐测试夹具后跑通 \`bfpm check\`、\`bfpm test\` 并打包成 \`.bfpkg\`」
+- 「做一个隔离 WebUI 插件，点击按钮通过 \`bf.command.invoke()\` 调用本插件声明的 OrCAD Capture 原生 Tcl 脚本批量检查并定位器件，用 \`bf.dialog.saveFile()\` 导出报告」
 - 「把这份 Allegro 配色方案做成零代码 \`asset\` 插件并打包成 \`.bfpkg\`」
 
 Agent 会自动按 Skill 规则走完标准自检闭环：
@@ -495,11 +496,10 @@ bfpm pack ./yourname.via-audit -o dist/yourname.via-audit-0.1.0.bfpkg --json
 
 ---
 
-## 第 4 步：在 BoomFlow 桌面端导入本地 \`.bfpkg\` 试跑
+## 第 4 步：在 BoomFlow 桌面端本地联调热重载与验收（\`v0.4.6+\`）
 
-1. 打开 BoomFlow 桌面端 → **设置页** → 开启 **插件市场与运行时 (Beta)**。
-2. 切到首页 **插件市场** 标签页，点击 **从本地 \`.bfpkg\` 安装**，选中 \`dist/*.bfpkg\`。
-3. 核对权限提示后确认安装，即可在运行中的 Allegro / OrCAD Capture 里实机验收。
+1. **开发期免打包热重载（推荐）**：切到首页 **插件市场** 标签页，点击 **挂载开发目录（Mount Dev Folder）** 选中插件源码目录并确认权限；修改前端 UI、脚本或清单后，点击 WebUI 顶栏 **热重载 Dev（Hot Reload Dev）** 一键刷新——若权限/风险/作用域未升级则免重弹窗授权，若发生升级则自动回到确认流。
+2. **发布前打包验收**：运行 \`bfpm pack\` 生成 \`.bfpkg\`，通过 **从本地 \`.bfpkg\` 安装** 实机走一遍完整打包与权限体验。
 
 ---
 
@@ -529,7 +529,7 @@ function buildPluginArchitectureDoc() {
 | :--- | :--- | :--- | :--- |
 | **数据资产（\`asset\`）** | 零代码纯 JSON | 往 5 大槽位注册预设：\`colorTheme\`（配色）、\`envShortcuts\`（快捷键）、\`fabPreset\`（板厂预设）、\`qaProfile\`（QA 阈值）、\`bomTemplate\`（BOM 模板） | 最低（只读预设，应用前预览差异） |
 | **受控沙箱（\`logic-quickjs\`）** | QuickJS-ng 沙箱 + 声明式表单 | 读取标准化 **Board IR / Schematic IR** 输出统计报告，或提出 \`MutationOps[]\` 交给宿主「预览 → 备份 → 确认落盘」 | 低（无文件/网络/进程权限） |
-| **隔离界面（\`webui\`）** | \`bfplugin://\` 沙箱 iframe + \`@boomflow/sdk\` | 需要自定义复杂表格或双快照对比面板的交互工作台（自动同步 7 套 shadcn 主题） | 低（仅走受控 \`postMessage\` RPC） |
+| **隔离界面（\`webui\`）** | \`bfplugin://\` 全视口沙箱 iframe + \`@boomflow/sdk\` v1.1 | 自定义交互工作台（无 \`540px\` 高度上限、自动同步 7 套 shadcn 主题）；支持 \`bf.command.invoke\` 直调本插件声明的 Capture Tcl / Allegro SKILL、宿主确认落盘、高亮、文件/对话框、实时会话事件、画布拾取与热重载 | 低（仅走受控 \`postMessage\` RPC） |
 | **原生脚本（\`script-skill\` / \`script-tcl\`）** | Allegro SKILL / Capture Tcl 8.4 | 仅在 Canonical IR 无法覆盖时使用，调用 \`bf_sdk.il\` / \`bf_sdk.tcl\` 宿主辅助库 | 高（运行在 EDA 进程内，安装时显式提示） |
 
 ---
@@ -602,17 +602,27 @@ yourname.my-tool/
 
 ---
 
-## 4. 隔离 WebUI（\`@boomflow/sdk\`）与原生宿主库
+## 4. 隔离 WebUI（\`@boomflow/sdk\` v1.1）、四大宿主 Hook 与原生宿主库
 
-- **WebUI 插件**：在 \`ui/index.html\` 中使用 \`@boomflow/sdk\`（完整类型见 [\`boomflow-sdk.d.ts\`](/docs/plugin-sdk/boomflow-sdk.d.ts)），通过 \`bf.ready()\`、\`bf.ir.getBoard()\`、\`bf.ir.getSchematic()\`、\`bf.command.plan()\`、\`bf.storage\` 与宿主安全交互，自动同步 7 套 shadcn 主题。
-- **原生 SKILL / Tcl 插件**：宿主预置了 \`bf_sdk.il\` 与 \`bf_sdk.tcl\` 辅助库（完整函数签名见 [\`host-sdk-api.md\`](/docs/plugin-sdk/host-sdk-api.md)），提供统一单位换算、取消轮询、事务封装、备份与托管 DBO 迭代器。
+- **WebUI 插件完整 RPC（\`v0.4.6+\`）**：在 \`ui/index.html\` 中使用 \`@boomflow/sdk\`（完整类型见 [\`boomflow-sdk.d.ts\`](/docs/plugin-sdk/boomflow-sdk.d.ts)），全视口弹性布局并自动同步 7 套 shadcn 主题与中英文语言：
+  - **IR 与持久化**：\`bf.ready()\`、\`bf.ir.getBoard()\`、\`bf.ir.getSchematic()\`、\`bf.storage.{get,set,delete,list,usage}\`
+  - **命令直调、确认落盘与高亮**：\`bf.command.invoke(commandId, args, options)\`（直调本插件声明的 OrCAD Capture 原生 Tcl / Allegro 原生 SKILL / 只读托管命令）、\`bf.command.cancel(requestId?)\`（联动 \`bf_should_cancel()\`）、\`bf.command.plan()\` + \`bf.command.getPlan()\` + \`bf.command.requestApply(planId)\`（由桌面宿主弹出 \`PlanPreviewDialog\` 经用户审核确认后才落盘）、\`bf.view.highlight(objectKeys, options)\`（免写确认直接定位高亮）
+  - **原生文件对话框与作用域文件代理**：\`bf.dialog.{openFile,saveFile}\` 与 \`bf.fs.{readText,writeText,listDir,stat}\`（路径限定 \`$designDir\` / \`$pluginData\` / \`$tempDir\`，防穿越、重解析点拦截与配额限制）
+  - **实时 EDA 会话与异步画布拾取**：\`bf.eda.{getSessions,getContext,onEvent}\`、\`bf.pick.{start,cancel,onEvent}\`
+  - **桌面交互与开发效率**：\`bf.clipboard.{readText,writeText}\`、\`bf.ui.toast()\`、\`bf.locale.{get,onChange}\`、\`bf.host.{openExternal,revealInExplorer}\`；桌面端内置「挂载开发目录」与 WebUI 顶栏一键「热重载 Dev」
+- **四大宿主生命周期 Hook（\`v0.4.6+\` 全部实装）**：
+  - \`check:design_qa\`：在 Design QA 体检台执行检查时聚合插件自定义规则结果
+  - \`before:gerber.export\`：在 Gerber / 钻孔导出前执行插件预检与可选阻断
+  - \`before:bom.export\`：在 OrCAD Capture BOM 导出前执行插件合规核验
+  - \`enrich:capture.hoverCard\`：在 OrCAD Capture 悬浮属性卡中异步注入插件扩展元信息
+- **原生 SKILL / Tcl 插件**：宿主预置了 \`bf_sdk.il\` 与 \`bf_sdk.tcl\` 辅助库（完整函数签名见 [\`host-sdk-api.md\`](/docs/plugin-sdk/host-sdk-api.md)），提供统一单位换算、取消轮询、多命令合并注册、事务封装、备份与托管 DBO 迭代器。
 
 ---
 
 ## 5. 五条硬性安全与兼容红线（\`bfpm check\` 自动强制）
 
 1. **沙箱隔离**：QuickJS 禁止 \`fs\`/\`os\`/\`process\`/\`fetch\`/\`require\`，受控命令禁止声明 \`applyFunction\`；叠层 \`thicknessMm === null\` 绝不按 \`0\` 伪造。
-2. **WebUI 隔离**：禁止 \`localStorage\`/\`sessionStorage\`/\`indexedDB\`、禁止直连 \`fetch\` 或 \`localhost\`/\`__TAURI_INTERNALS__\`，持久化一律走 \`bf.storage\`。
+2. **WebUI 隔离**：禁止 \`localStorage\`/\`sessionStorage\`/\`indexedDB\`、禁止直连 \`fetch\` 或 \`localhost\`/\`__TAURI_INTERNALS__\`；状态、命令、文件、剪贴板与外链一律走 \`@boomflow/sdk\`（\`bf.storage\` / \`bf.command.*\` / \`bf.dialog.*\` / \`bf.fs.*\` / \`bf.host.openExternal\`），且仅允许调用自身清单声明的命令。
 3. **纯 7-bit ASCII**：所有 \`.il\`/\`.ils\`/\`.tcl\` 文件（含注释）严格纯 ASCII 兼容 SPB 16.6，中文文案放 \`locales/zh.json\`。
 4. **命名空间与 Tcl 8.4**：SKILL 符号前缀 \`<publisher>_<name>_\`、长循环轮询 \`bf_should_cancel()\`；Capture Tcl 包在 \`namespace eval ::BoomFlowPlugin::<publisher>_<name>\` 且兼容 Tcl 8.4（禁用 \`{*}\` 与 \`clock milliseconds\`）。
 5. **最小权限**：每项权限写清用途，命令级 \`permissions\` 必须是包级权限的子集。
@@ -683,13 +693,13 @@ module.exports = { plan };
 
 ---
 
-## 场景 4：自定义 WebUI 面板 与 原生 SKILL / Tcl 插件
+## 场景 4：自定义 WebUI 面板（含直调 Capture Tcl / Allegro SKILL）与原生脚本
 
-- **自定义交互页面（\`webui\`）**：  
-  直接让 Agent 按 \`webui\` 模板结合 [\`boomflow-sdk.d.ts\`](/docs/plugin-sdk/boomflow-sdk.d.ts) 构建 \`ui/index.html\`，并跑 \`bfpm preview --no-screenshot --json\` 校验 7 套主题与 \`400px\` / \`1080px\` 布局。  
+- **自定义交互页面（\`webui\`，\`v0.4.6+\` 全能力开放）**：  
+  直接让 Agent 按 \`webui\` 模板结合 [\`boomflow-sdk.d.ts\`](/docs/plugin-sdk/boomflow-sdk.d.ts) 构建 \`ui/index.html\`：支持在按钮事件中通过 \`bf.command.invoke()\` 直接触发同插件声明的 **OrCAD Capture 原生 Tcl** 或 **Allegro 原生 SKILL**（搭配 \`bf.command.cancel()\` 取消）、通过 \`bf.command.requestApply()\` 唤起宿主确认弹窗安全落盘、通过 \`bf.view.highlight()\` 免确认聚焦、通过 \`bf.dialog.*\` / \`bf.fs.*\` 读写设计目录文件，以及通过 \`bf.eda.*\` / \`bf.pick.*\` 实时联动画布；开发期可在插件市场直接 **挂载开发目录** 并用顶栏 **热重载 Dev** 快速调试，再跑 \`bfpm preview --no-screenshot --json\` 校验 7 套主题与 \`400px\` / \`1080px\` 布局。  
   官方参考：[\`boomflow.bom-netlist-diff\`](${GITHUB_TREE_BASE}/plugins-catalog/plugins/boomflow.bom-netlist-diff)
 - **原生 SKILL / Tcl（\`script-skill\` / \`script-tcl\`）**：  
-  Skill 已内置 [\`spb-api-matrix.v1.json\`](/docs/plugin-sdk/spb-api-matrix.v1.json) 和 [\`host-sdk-api.md\`](/docs/plugin-sdk/host-sdk-api.md)，Agent 会自动核验 SPB 16.6–25.1 兼容性并保持纯 7-bit ASCII 与 Tcl 8.4 规范。  
+  Skill 已内置 [\`spb-api-matrix.v1.json\`](/docs/plugin-sdk/spb-api-matrix.v1.json) 和 [\`host-sdk-api.md\`](/docs/plugin-sdk/host-sdk-api.md)，Agent 会自动核验 SPB 16.6–25.1 兼容性并保持纯 7-bit ASCII 与 Tcl 8.4 规范；Capture Tcl 插件支持同插件多命令合并注册与提交后自动刷新 IR 缓存。  
   官方参考：[\`boomflow.teardrop-assistant\`](${GITHUB_TREE_BASE}/plugins-catalog/plugins/boomflow.teardrop-assistant)、[\`boomflow.quick-net-inspector\`](${GITHUB_TREE_BASE}/plugins-catalog/plugins/boomflow.quick-net-inspector)、[\`boomflow.capture-pdf-smart-export\`](${GITHUB_TREE_BASE}/plugins-catalog/plugins/boomflow.capture-pdf-smart-export)
 `
 }
@@ -807,7 +817,7 @@ function syncDocs(repoRoot) {
     title: 'SDK 能力与形态速查',
     shortTitle: 'SDK 能力与形态速查',
     description:
-      '一页看懂 4 种插件形态选型、boomflow-plugin.json 结构、QuickJS 沙箱、MutationOps、@boomflow/sdk 与 5 条安全红线。',
+      '一页看懂 4 种插件形态选型、boomflow-plugin.json 结构、QuickJS 沙箱、MutationOps、@boomflow/sdk v1.1 完整 RPC、4 大宿主 Hook 与 5 条安全红线。',
     sourceUrl: `${GITHUB_BLOB_BASE}/docs/plugin-sdk/llms.txt`,
     rawUrl: '/docs/plugin-sdk/llms-full.txt',
     body: buildPluginArchitectureDoc(),

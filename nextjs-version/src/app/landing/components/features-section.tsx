@@ -131,9 +131,9 @@ const lcscHighlights = [
   },
   {
     icon: Sparkles,
-    title: '100 mil 网格严格对齐',
+    title: '100 mil 网格对齐 & 引脚规范化',
     description:
-      '参照 OrCAD 原生库规范将 SymbolBBox 锚定至 (0,0) 并向上取整至 100 mil 格点，8 种旋转/镜像朝向下阻容感与 IC 引脚 100% 落格不断线。',
+      '参照 OrCAD 原生库规范将 SymbolBBox 锚定至 (0,0) 并向上取整至 100 mil 格点；支持引脚属性统一设为 Passive 与跨单元重名引脚自动追加编号后缀。',
   },
   {
     icon: ShieldCheck,
@@ -199,9 +199,9 @@ const envHighlights = [
   },
   {
     icon: Layers,
-    title: 'SPB 16.6 – 24.1 多版本严格隔离',
+    title: 'SPB 16.6 – 25.1 多版本严格隔离',
     description:
-      '自动发现 16.6 (32 位 Tcl 8.4) 至 24.1 (64 位 Tcl 8.6) 全部版本，隔离 PATH / pcbenv / License 缓存并动态适配 olb.xsd 与 16.6 step pkg map。',
+      '自动发现 16.6 (32 位 Tcl 8.4) 至 25.1 (64 位 Tcl 8.6) 全部版本，隔离 PATH / pcbenv / License 缓存并动态适配 olb.xsd 与 16.6 step pkg map。',
   },
   {
     icon: ShieldCheck,
@@ -232,7 +232,7 @@ const allegroTools: ToolboxItem[] = [
     keywords: '.olb · 封装 · 3D',
     badge: '双端',
     description:
-      '立创商城与器件库检索、四宫格预览、编译 .dra/.psm/.pad/.ssm + 去 Logo 3D STEP 绑定，支持 SPB 16.6–24.1 与加密兼容模式。',
+      '立创商城与器件库检索、四宫格预览、编译 .dra/.psm/.pad/.ssm + 去 Logo 3D STEP 绑定，支持 SPB 16.6–25.1 与加密兼容模式。',
   },
   {
     icon: FileDown,
@@ -358,7 +358,7 @@ const captureTools: ToolboxItem[] = [
     keywords: '.olb · 封装 · 3D',
     badge: '双端',
     description:
-      '搜索立创商城与器件库，100 mil 网格对齐编译合并或独立 .olb（兼容 SPB 16.6 – 24.1），一键放入当前活动原理图页面。',
+      '搜索立创商城与器件库，100 mil 网格对齐、支持引脚统一 Passive 与重名自动追加编号，编译合并或独立 .olb（SPB 16.6–25.1），一键放入原理图。',
   },
   {
     icon: TableProperties,
